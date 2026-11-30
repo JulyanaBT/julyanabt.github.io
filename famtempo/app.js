@@ -113,7 +113,7 @@ function fitCalendarEvents(){
  const hiddenCounts=new Map();
  for(const band of grid.querySelectorAll('.calendar-band')){
   band.hidden=false;band.style.removeProperty('height');band.style.removeProperty('line-height');band.style.removeProperty('margin-top');const dates=band.dataset.dates.split(','),cell=cells.get(dates[0]);
-  if(cell&&cell.getBoundingClientRect().height<38){const height=14,top=16+Number(band.dataset.lane)*17;band.style.height=height+'px';band.style.lineHeight=(band.classList.contains('imperative-band')?height-4:height)+'px';band.style.marginTop=top+'px';}
+  if(cell&&cell.getBoundingClientRect().height<56){const rowHeight=cell.getBoundingClientRect().height,baseTop=rowHeight<38?16:21,height=rowHeight<38?14:Math.min(22,Math.floor(rowHeight-baseTop-1)),top=baseTop+Number(band.dataset.lane)*(height+3);band.style.height=height+'px';band.style.lineHeight=(band.classList.contains('imperative-band')?height-4:height)+'px';band.style.marginTop=top+'px';}
   if(cell&&band.getBoundingClientRect().bottom>cell.getBoundingClientRect().bottom-.5){band.hidden=true;for(const date of dates)hiddenCounts.set(date,(hiddenCounts.get(date)||0)+1)}
  }
  for(const [date,count] of hiddenCounts){const more=element('button','+'+count,'more-events');more.type='button';more.setAttribute('aria-label','Voir toutes les périodes du '+date);more.onclick=()=>openDay(date);cells.get(date)?.querySelector('.number').append(more)}
