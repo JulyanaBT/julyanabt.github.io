@@ -131,6 +131,7 @@ function openEvent(event=null,{kind='event',date=null}={}){
  const custody=isCustody(formCalendar());
  $('event-heading').textContent=custody?(event?(formCanEdit?'Modifier la garde':'Détail de la garde'):'Ajouter une garde'):(event?'Détail de la période':'Nouvel événement');
  $('edit-note').textContent=formCanEdit?(custody?(event?.series_id?'Cette semaine peut être modifiée seule : le reste de l’alternance reste en place.':'Cette garde reste une proposition partagée avec les personnes autorisées.'):'La proposition sera enregistrée dans le calendrier partagé.'):(event?.status==='confirmed'?'Cette période est confirmée. Sa modification nécessitera un accord.':'Ce profil peut consulter cette garde, mais seuls les parents concernés peuvent la modifier.');
+ if(event?.exception_reason)$('edit-note').textContent+=' '+event.exception_reason;
  $('event-error').textContent='';$('event-dialog').showModal();
 }
 $('event-calendar').onchange=()=>updateCustodyForm();
