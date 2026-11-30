@@ -1,3 +1,4 @@
+import {initWeekly} from './weekly.mjs?v=1';
 import {togetherStatistics} from './presence.mjs?v=2';
 import {calendarBands} from './calendar-bands.mjs?v=1';
 import {readAuthReturn} from './auth-return.mjs?v=5';
@@ -55,12 +56,20 @@ async function sync(manual=false){
  finally{busy=false}
 }
 function element(tag,text,cls){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;if(cls)el.className=cls;return el}
+const availableViews=views[profile].filter(x=>x!=='all');
+let activeViews=new Set(profile==='jules'?availableViews:[profile==='sophie'?'agathe':'melodie']);
+try{const saved=JSON.parse(storageGet('famtempo.calendars.v2.'+profile)||'null');if(Array.isArray(saved))activeViews=new Set(saved.filter(v=>availableViews.includes(v)))}catch{}
+function primaryView(){return activeViews.size===1?[...activeViews][0]:'all'}
 function render(){
- const tabs=$('calendar-tabs');tabs.replaceChildren();
- for(const id of views[profile]){const b=element('button',labels[id]);b.type='button';b.setAttribute('aria-pressed',String(selected===id));b.onclick=()=>{selected=id;render()};tabs.append(b)}
+ selected=primaryView();const tabs=$('calendar-tabs');tabs.replaceChildren();
+ for(const id of views[profile]){const pressed=id==='all'?activeViews.size===availableViews.length:activeViews.has(id),b=element('button',labels[id]);b.type='button';b.setAttribute('aria-pressed',String(pressed));b.onclick=()=>{if(id==='all'){activeViews=new Set(pressed?[]:availableViews)}else{if(activeViews.has(id))activeViews.delete(id);else activeViews.add(id)}storageSet('famtempo.calendars.v2.'+profile,JSON.stringify([...activeViews]));render()};tabs.append(b)}
  $('proposal-toolbar').hidden=!planningState.proposal;$('stats-year').hidden=!planningState.proposal;renderCalendar();renderStatistics();
 }
 function shownEntries(){
+ const result=profile==='jules'&&activeViews.size===availableViews.length?entriesForSelection('all'):[...activeViews].flatMap(id=>entriesForSelection(id));
+ return [...new Map(result.map(e=>[e.id,e])).values()];
+}
+function entriesForSelection(selected){
  let result=[];
  const child=(slug,parent)=>{const c=calendars.find(c=>c.slug===slug);if(c)result.push(...events.filter(e=>e.calendar_id===c.id&&(!parent||e.custodian===parent)).map(e=>({...e,label:c.name+' · '+names[e.custodian]+(custodyNote(e)?' · '+custodyNote(e):''),short:custodyShort(c.name,e),color:e.custodian,calendar:c})));};
  const personal=person=>{
@@ -92,15 +101,19 @@ function renderCalendar(){
   const number=element('div',String(d),'number');cell.append(number);if(date===new Date().toLocaleDateString('sv-SE'))cell.classList.add('today');
   const entries=shown.filter(e=>e.first_day<=date&&date<e.end_day);
   const holidays=(planningState.holidays||[]).filter(h=>h.first_day<=date&&date<h.end_day);
-  for(const h of holidays){cell.classList.add('holiday-'+h.region);const badge=element('span',h.region==='guyane'?'G':'A','holiday-badge '+h.region);badge.title='Vacances '+(h.region==='guyane'?'Guyane':'Aix')+' · '+h.label;number.append(badge);entries.push({...h,label:badge.title+(h.note?' · '+h.note:''),holiday:true})}
+  const ownChild=profile==='marine'||profile==='mathieu'?'melodie':'agathe',ownCalendar=calendars.find(c=>c.slug===ownChild),ownGuard=activeViews.size&&events.some(e=>e.calendar_id===ownCalendar?.id&&e.custodian===profile&&e.first_day<=date&&date<e.end_day);
+  if(ownGuard){cell.classList.add('own-custody');cell.style.background=parentColors(profile)[1]}
+  for(const h of holidays){const holidayLabel='Vacances '+(h.region==='guyane'?'Guyane':'Aix')+' · '+h.label;entries.push({...h,label:holidayLabel+(h.note?' · '+h.note:''),holiday:true})}
   if(holidays.length){const open=element('button',String(d),'holiday-day-button');open.type='button';open.setAttribute('aria-label','Détails du '+date);open.onclick=()=>openDay(date);number.firstChild.replaceWith(open)}
   dayItems.set(date,entries);
   grid.append(cell);
  }
- const bands=calendarBands(shown,month.toISOString().slice(0,10),count,offset,Object.keys(names).includes(selected)?(showProposal&&planningState.proposal?'proposal:':'presence:')+selected:null);
+ const holidayEntries=(planningState.holidays||[]).map(h=>({...h,id:'holiday:'+h.id,lane:'holiday:'+h.region,color:'holiday-'+h.region,short:(h.region==='guyane'?'G · ':'A · ')+h.label,label:'Vacances '+(h.region==='guyane'?'Guyane':'Aix')+' · '+h.label,holiday:true}));
+ const bands=calendarBands([...shown,...holidayEntries],month.toISOString().slice(0,10),count,offset,Object.keys(names).includes(selected)?(showProposal&&planningState.proposal?'proposal:':'presence:')+selected:null);
  for(const band of bands){
-  const e=band.entry,b=element('button',e.short,'calendar-band'+(e.rule?' imperative-band':'')+(e.proposal?' proposal-band':''));b.type='button';
+  const e=band.entry,b=element('button',e.short,'calendar-band'+(e.rule?' imperative-band':'')+(e.proposal?' proposal-band':'')+(e.holiday?' holiday-band '+e.region:''));b.type='button';
   b.style.gridRow=String(band.week+2);b.style.gridColumn=String(band.start+1)+' / '+String(band.end+1);b.style.setProperty('--lane',band.lane);b.style.setProperty('--band-color',parentColors(e.color)[0]);
+  if(e.holiday){b.dataset.holiday='true';const regions=[...new Set(bands.filter(x=>x.week===band.week&&x.entry.holiday).map(x=>x.entry.region))].sort();b.dataset.holidaySlot=String(regions.indexOf(e.region));}
   b.dataset.dates=band.dates.join(',');b.dataset.lane=String(band.lane);b.title=e.label;b.setAttribute('aria-label',e.label+' · '+dateFmt.format(new Date(band.dates[0]+'T00:00:00Z'))+' au '+dateFmt.format(new Date(band.dates.at(-1)+'T00:00:00Z')));if(band.end-band.start===1)b.classList.add('single-day');
   b.onclick=()=>openDay(band.dates[0]);grid.append(b);
  }
@@ -122,11 +135,13 @@ function fitCalendarEvents(){
  if($('view-home').hidden||$('app').hidden)return;
  const grid=$('grid'),cells=new Map([...grid.querySelectorAll('.day[data-date]')].map(cell=>[cell.dataset.date,cell]));
  for(const cell of cells.values())cell.querySelector('.more-events')?.remove();
- const hiddenCounts=new Map();const rowHeight=cells.values().next().value?.getBoundingClientRect().height||100;grid.classList.toggle('ultra-compact',rowHeight<32);
- for(const band of grid.querySelectorAll('.calendar-band')){
+ const hiddenCounts=new Map(),reserves=new Map();const rowHeight=cells.values().next().value?.getBoundingClientRect().height||100;grid.classList.toggle('ultra-compact',rowHeight<32);
+ const holidayHeight=rowHeight<50?10:14;
+ for(const band of grid.querySelectorAll('.holiday-band')){band.hidden=false;const slot=Number(band.dataset.holidaySlot);band.style.height=holidayHeight+'px';band.style.lineHeight=holidayHeight+'px';band.style.margin='0 1px '+(1+slot*(holidayHeight+1))+'px';band.style.alignSelf='end';for(const date of band.dataset.dates.split(','))reserves.set(date,Math.max(reserves.get(date)||0,(slot+1)*(holidayHeight+1)+2))}
+ for(const band of grid.querySelectorAll('.calendar-band:not(.holiday-band)')){
   band.hidden=false;band.style.removeProperty('height');band.style.removeProperty('line-height');band.style.removeProperty('margin-top');const dates=band.dataset.dates.split(','),cell=cells.get(dates[0]);
   if(cell&&cell.getBoundingClientRect().height<56){const rowHeight=cell.getBoundingClientRect().height,baseTop=rowHeight<28?13:rowHeight<32?14:rowHeight<38?16:21,height=rowHeight<28?11:rowHeight<32?13:rowHeight<38?14:Math.min(22,Math.floor(rowHeight-baseTop-1)),top=baseTop+Number(band.dataset.lane)*(height+3);band.style.height=height+'px';band.style.lineHeight=(band.classList.contains('imperative-band')?height-4:height)+'px';band.style.marginTop=top+'px';}
-  if(cell&&band.getBoundingClientRect().bottom>cell.getBoundingClientRect().bottom-.5){band.hidden=true;for(const date of dates)hiddenCounts.set(date,(hiddenCounts.get(date)||0)+1)}
+  if(cell&&band.getBoundingClientRect().bottom>cell.getBoundingClientRect().bottom-Math.max(...dates.map(d=>reserves.get(d)||0))-.5){band.hidden=true;for(const date of dates)hiddenCounts.set(date,(hiddenCounts.get(date)||0)+1)}
  }
  for(const [date,count] of hiddenCounts){const more=element('button','+'+count,'more-events');more.type='button';more.setAttribute('aria-label','Voir toutes les périodes du '+date);more.onclick=()=>openDay(date);cells.get(date)?.querySelector('.number').append(more)}
 }
@@ -166,7 +181,7 @@ function renderStatistics(){
 }
 $('stats-month').value=month.toISOString().slice(0,7);$('stats-first').value=month.toISOString().slice(0,10);$('stats-last').value=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).toISOString().slice(0,10);
 for(const id of ['stats-period','stats-month','stats-first','stats-last'])$(id).onchange=()=>{$('stats-custom').hidden=$('stats-period').value!=='custom';$('stats-month-label').hidden=$('stats-period').value==='custom';renderStatistics()};
-for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{const tab=button.dataset.tab;document.body.dataset.view=tab;for(const view of document.querySelectorAll('.tab-view'))view.hidden=view.id!=='view-'+tab;for(const item of document.querySelectorAll('[data-tab]')){if(item===button)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}if(tab==='home')requestAnimationFrame(fitCalendarEvents);if(tab==='statistics')renderStatistics()};
+for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{const tab=button.dataset.tab;document.body.dataset.view=tab;for(const view of document.querySelectorAll('.tab-view'))view.hidden=view.id!=='view-'+tab;for(const item of document.querySelectorAll('[data-tab]')){if(item===button)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}if(tab==='home')requestAnimationFrame(fitCalendarEvents);if(tab==='statistics')renderStatistics();if(tab==='validation')weekly.open()};
 $('prev').onclick=()=>{month=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()-1,1));renderCalendar()};$('next').onclick=()=>{month=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,1));renderCalendar()};$('today').onclick=()=>{const date=new Date();month=new Date(Date.UTC(date.getFullYear(),date.getMonth(),1));renderCalendar()};
 $('day-close').onclick=()=>$('day-dialog').close();$('refresh').onclick=()=>sync(true);$('install-open').onclick=()=>$('install-dialog').showModal();$('install-close').onclick=()=>$('install-dialog').close();
 new ResizeObserver(()=>requestAnimationFrame(fitCalendarEvents)).observe($('grid'));
@@ -174,6 +189,8 @@ new ResizeObserver(()=>requestAnimationFrame(fitCalendarEvents)).observe($('grid
 $('proposal-toggle').onclick=()=>{showProposal=!showProposal;renderCalendar()};
 $('proposal-jump').onclick=()=>{month=new Date('2027-01-01T00:00:00Z');showProposal=true;renderCalendar()};
 $('stats-year').onclick=()=>{$('stats-period').value='custom';$('stats-custom').hidden=false;$('stats-month-label').hidden=true;$('stats-first').value='2027-01-01';$('stats-last').value='2027-12-31';renderStatistics()};
+
+const weekly=initWeekly({profile,names,parentColors,calendars:()=>calendars,request:async(action,data)=>{await refreshSession();return call('/rest/v1/rpc/ft_weekly_review',{method:'POST',body:JSON.stringify({p_action:action,p_data:data})})}});
 $('auth-form').onsubmit=async e=>{e.preventDefault();$('signin').disabled=true;try{const data=await call('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});saveSession(data);$('password').value='';await sync(true)}catch(error){say('Connexion impossible. Vérifie ton mot de passe et la confirmation de ton compte.',true)}finally{$('signin').disabled=false}};
 $('forgot-password').onclick=()=>{$('recovery-email').value=$('email').value.trim();$('recovery-status').textContent='';$('recovery-dialog').showModal()};
 $('recovery-close').onclick=()=>$('recovery-dialog').close();
