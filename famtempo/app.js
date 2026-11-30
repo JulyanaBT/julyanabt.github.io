@@ -73,6 +73,13 @@ function renderCalendar(){
  const start=new Date(Date.UTC(year,m,1)).toISOString().slice(0,10),end=new Date(Date.UTC(year,m+1,1)).toISOString().slice(0,10);
  const list=$('agenda');list.replaceChildren();
  const monthly=shown.filter(e=>e.first_day<end&&e.end_day>start);
+ $('month-empty').hidden=monthly.length>0;
+ const planned=shown.filter(e=>!e.external).sort((a,b)=>a.first_day.localeCompare(b.first_day));
+ const upcoming=planned.find(e=>e.first_day>=start)||planned.at(-1);
+ $('month-empty-text').textContent='Aucune période ce mois-ci.';
+ $('show-planned').hidden=!upcoming;
+ if(upcoming){const target=upcoming.first_day.slice(0,7);$('show-planned').textContent='Voir '+monthFmt.format(new Date(target+'-01T00:00:00Z'));$('show-planned').onclick=()=>{month=new Date(target+'-01T00:00:00Z');renderCalendar()}}
+
  if(!monthly.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucun événement ce mois-ci. Ajoute une proposition pour tester la synchronisation.';list.append(p)}
  for(const e of monthly){const c=calendars.find(c=>c.id===e.calendar_id),wrap=document.createElement('div'),b=document.createElement('button');wrap.className='agenda-item';b.textContent=dateFmt.format(new Date(e.first_day))+' – '+dateFmt.format(new Date(e.end_day))+' · '+c.name+' · '+eventLabel(e,c)+(isCustody(c)?' · '+nights(e.first_day,e.end_day)+' nuit'+(nights(e.first_day,e.end_day)>1?'s':''):'')+(e.is_exception?' · Vacances / exception':'')+' · '+(e.status==='confirmed'?'Confirmé':'Proposé');b.onclick=()=>e.external?openExternal(e):openEvent(e);wrap.append(b);list.append(wrap)}
  requestAnimationFrame(fitCalendarEvents);
