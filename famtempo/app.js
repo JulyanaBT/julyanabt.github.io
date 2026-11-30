@@ -36,6 +36,8 @@ async function refreshSession(){
  saveSession(data);
 }
 function saveSession(data){session=data;storageSet(sessionKey,JSON.stringify(data))}
+function custodyNote(e){return /^Chez (Mamie|les grands-parents)/.test(e.exception_reason||'')?e.exception_reason:''}
+function custodyShort(name,e){const note=custodyNote(e);return name+(note?' · '+(note.includes('Mamie')?'Mamie & Papi':'👴'):'')}
 const views={jules:['all','melodie','agathe','jules','marine','sophie','mathieu'],marine:['melodie','jules','marine'],mathieu:['melodie','marine','mathieu'],sophie:['agathe','sophie','jules']};
 const labels={all:'Tous',melodie:'Mélodie',agathe:'Agathe',...names};
 async function sync(manual=false){
@@ -59,11 +61,11 @@ function render(){
 }
 function shownEntries(){
  let result=[];
- const child=(slug,parent)=>{const c=calendars.find(c=>c.slug===slug);if(c)result.push(...events.filter(e=>e.calendar_id===c.id&&(!parent||e.custodian===parent)).map(e=>({...e,label:c.name+' · '+names[e.custodian],short:c.name,color:e.custodian,calendar:c})));};
+ const child=(slug,parent)=>{const c=calendars.find(c=>c.slug===slug);if(c)result.push(...events.filter(e=>e.calendar_id===c.id&&(!parent||e.custodian===parent)).map(e=>({...e,label:c.name+' · '+names[e.custodian]+(custodyNote(e)?' · '+custodyNote(e):''),short:custodyShort(c.name,e),color:e.custodian,calendar:c})));};
  const personal=person=>{
   if(person==='jules'){
    // Scoped RPC contains only Jules' nights with Agathe, never Sophie's nights.
-   result.push(...summary.map(e=>({...e,label:'Jules · Agathe',short:'Agathe',color:'jules'})));
+   result.push(...summary.map(e=>({...e,label:'Jules · Agathe'+(custodyNote(e)?' · '+custodyNote(e):''),short:custodyShort('Agathe',e),color:'jules'})));
   }
   const allowedRules=requirements.filter(r=>r.active&&r.parent_id===person);
   for(const r of allowedRules){const c=calendars.find(c=>c.id===r.calendar_id);if(c)result.push({id:r.id,first_day:r.first_day,end_day:nextDay(r.last_day),label:names[person]+' · '+(r.kind==='unavailable'?'Indisponible':'Garde à assurer')+' · '+c.name+(r.note?' · '+r.note:''),short:r.kind==='unavailable'?'Indispo.':'◆ '+c.name,color:person,rule:true});}
