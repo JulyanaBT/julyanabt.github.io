@@ -14,6 +14,8 @@ let session=null, access='',calendars=[],events=[],busy=false,loaded=false,stamp
 const now=new Date();
 let month=new Date(Date.UTC(now.getFullYear(),now.getMonth(),1));
 let deferredPrompt=null;
+let dayItems=new Map();
+let appleCalendars=[],appleEvents=[],appleLoadedMonth='',appleBusy=false,integrationReady=false;
 const dateFmt=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
 const monthFmt=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
 function storageGet(k){try{return localStorage.getItem(k)}catch{return null}}
@@ -39,8 +41,8 @@ async function sync(manual=false){
  await refreshSession();
  const [ws,cs,es]=await Promise.all([call('/rest/v1/ft_workspaces?select=id,label'),call('/rest/v1/ft_calendars?select=*&order=slug'),call('/rest/v1/ft_events?select=*&order=first_day')]);
  if(!ws.length)throw new Error(profile==='jules'?'Ton compte ne dispose pas encore de cet espace. Vérifie ton adresse e-mail et sa confirmation.':'Ce lien de simulation est invalide ou a expiré.');
- calendars=cs;events=es;
- const next=JSON.stringify([cs,es]);if(next!==stamp){stamp=next;render()}
+ calendars=[...cs,...appleCalendars];events=[...es,...appleEvents];
+ const next=JSON.stringify([calendars,events]);if(next!==stamp){stamp=next;render()}
  $('auth').hidden=true;$('app').hidden=false;$('logout').hidden=profile!=='jules';
  loaded=true;$('sync').textContent='Synchronisé à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
  $('sync').className='sync ok';if(manual)say('');
@@ -57,6 +59,8 @@ function render(){
 }
 function visibleEvents(){const ids=new Set(calendars.filter(c=>selected==='all'?!hidden.has(c.id):selected===c.id).map(c=>c.id));return events.filter(e=>ids.has(e.calendar_id))}
 function renderCalendar(){
+ dayItems=new Map();
+ if(integrationReady)loadAppleMonth();
  $('month').textContent=monthFmt.format(month);$('agenda-month').textContent='Les périodes de '+monthFmt.format(month);const grid=$('grid');grid.replaceChildren();
  for(const day of ['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.']){const el=document.createElement('div');el.className='weekday';el.textContent=day;grid.append(el)}
  const year=month.getUTCFullYear(),m=month.getUTCMonth(),offset=(month.getUTCDay()+6)%7,count=new Date(Date.UTC(year,m+1,0)).getUTCDate(),shown=visibleEvents();grid.style.setProperty('--weeks',Math.ceil((offset+count)/7));
@@ -64,13 +68,14 @@ function renderCalendar(){
  const day=i-offset+1,cell=document.createElement('div');cell.className='day';
  if(day<1||day>count){cell.classList.add('empty');grid.append(cell);continue}
  const date=new Date(Date.UTC(year,m,day)).toISOString().slice(0,10),num=document.createElement('div');num.className='number';if(date===new Date().toLocaleDateString('sv-SE'))cell.classList.add('today');const canAdd=calendars.some(c=>editable(c)&&isCustody(c)&&(selected==='all'||selected===c.id));if(canAdd){const add=document.createElement('button');add.type='button';add.className='day-add';add.textContent=day;add.setAttribute('aria-label','Ajouter une garde le '+dateFmt.format(new Date(date)));add.onclick=()=>openEvent(null,{kind:'custody',date});num.append(add)}else num.textContent=day;cell.append(num);
- for(const e of shown.filter(e=>e.first_day<=date&&date<e.end_day).sort((a,b)=>{const ac=calendars.find(c=>c.id===a.calendar_id),bc=calendars.find(c=>c.id===b.calendar_id);return Number(isCustody(bc))-Number(isCustody(ac))||ac.name.localeCompare(bc.name,'fr')})){const c=calendars.find(c=>c.id===e.calendar_id),b=document.createElement('button');b.type='button';b.className='event '+e.status+(isCustody(c)?' custody-event':'');b.style.setProperty('--event-color',isCustody(c)?parentColors(e.custodian)[0]:c.color);if(isCustody(c)){b.style.setProperty('--parent-bg',parentColors(e.custodian)[1]);b.style.setProperty('--parent-ink',parentColors(e.custodian)[0]);}b.textContent=(e.is_exception?'Vacances / exception · ':'')+(isCustody(c)?c.name+' · ':'')+eventLabel(e,c);b.title=c.name+' · '+eventLabel(e,c);b.setAttribute('aria-label',b.title+(e.is_exception?' · Vacances ou exception':''));const full=document.createElement('span');full.className='event-full';full.textContent=b.textContent;const compact=document.createElement('span');compact.className='event-compact';compact.textContent=(isCustody(c)?c.name:e.title);if(e.is_exception)b.classList.add('holiday');b.replaceChildren(full,compact);b.onclick=()=>openEvent(e);cell.append(b)}grid.append(cell);
+ for(const e of shown.filter(e=>e.first_day<=date&&date<e.end_day).sort((a,b)=>{const ac=calendars.find(c=>c.id===a.calendar_id),bc=calendars.find(c=>c.id===b.calendar_id);return Number(isCustody(bc))-Number(isCustody(ac))||ac.name.localeCompare(bc.name,'fr')})){const c=calendars.find(c=>c.id===e.calendar_id),b=document.createElement('button');b.type='button';b.className='event '+e.status+(isCustody(c)?' custody-event':'');b.style.setProperty('--event-color',isCustody(c)?parentColors(e.custodian)[0]:c.color);if(isCustody(c)){b.style.setProperty('--parent-bg',parentColors(e.custodian)[1]);b.style.setProperty('--parent-ink',parentColors(e.custodian)[0]);}b.textContent=(e.is_exception?'Vacances / exception · ':'')+(isCustody(c)?c.name+' · ':'')+eventLabel(e,c);b.title=c.name+' · '+eventLabel(e,c);b.setAttribute('aria-label',b.title+(e.is_exception?' · Vacances ou exception':''));const full=document.createElement('span');full.className='event-full';full.textContent=b.textContent;const compact=document.createElement('span');compact.className='event-compact';compact.textContent=(isCustody(c)?c.name:e.title);if(e.is_exception)b.classList.add('holiday');b.replaceChildren(full,compact);b.onclick=()=>e.external?openExternal(e):openEvent(e);if(!dayItems.has(date))dayItems.set(date,[]);dayItems.get(date).push(e);cell.dataset.date=date;cell.append(b)}grid.append(cell);
  }
  const start=new Date(Date.UTC(year,m,1)).toISOString().slice(0,10),end=new Date(Date.UTC(year,m+1,1)).toISOString().slice(0,10);
  const list=$('agenda');list.replaceChildren();
  const monthly=shown.filter(e=>e.first_day<end&&e.end_day>start);
  if(!monthly.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucun événement ce mois-ci. Ajoute une proposition pour tester la synchronisation.';list.append(p)}
- for(const e of monthly){const c=calendars.find(c=>c.id===e.calendar_id),wrap=document.createElement('div'),b=document.createElement('button');wrap.className='agenda-item';b.textContent=dateFmt.format(new Date(e.first_day))+' – '+dateFmt.format(new Date(e.end_day))+' · '+c.name+' · '+eventLabel(e,c)+(isCustody(c)?' · '+nights(e.first_day,e.end_day)+' nuit'+(nights(e.first_day,e.end_day)>1?'s':''):'')+(e.is_exception?' · Vacances / exception':'')+' · '+(e.status==='confirmed'?'Confirmé':'Proposé');b.onclick=()=>openEvent(e);wrap.append(b);list.append(wrap)}
+ for(const e of monthly){const c=calendars.find(c=>c.id===e.calendar_id),wrap=document.createElement('div'),b=document.createElement('button');wrap.className='agenda-item';b.textContent=dateFmt.format(new Date(e.first_day))+' – '+dateFmt.format(new Date(e.end_day))+' · '+c.name+' · '+eventLabel(e,c)+(isCustody(c)?' · '+nights(e.first_day,e.end_day)+' nuit'+(nights(e.first_day,e.end_day)>1?'s':''):'')+(e.is_exception?' · Vacances / exception':'')+' · '+(e.status==='confirmed'?'Confirmé':'Proposé');b.onclick=()=>e.external?openExternal(e):openEvent(e);wrap.append(b);list.append(wrap)}
+ requestAnimationFrame(fitCalendarEvents);
  $('filters').hidden=selected!=='all';
  const legend=$('calendar-key');legend.replaceChildren();
  const activeCalendars=calendars.filter(c=>selected==='all'?!hidden.has(c.id):selected===c.id),parents=new Map();
@@ -140,7 +145,7 @@ $('event-form').onsubmit=async e=>{
  $('event-dialog').close();say(custody?'Garde enregistrée et partagée.':'Événement enregistré et partagé.');stamp='';await sync();
  }catch(error){const message=error.code==='23P01'?'Une autre garde occupe déjà ces nuits. Actualise le calendrier avant de réessayer.':error.message;$('event-error').textContent=!$('custody-warning').hidden&&$('custody-warning').textContent===message?'':message}finally{button.disabled=false}
 };
-$('auth-form').onsubmit=async e=>{e.preventDefault();$('signin').disabled=true;try{const data=await call('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});saveSession(data);$('password').value='';await sync(true)}catch(error){say('Connexion impossible. Vérifie ton mot de passe et la confirmation de ton compte.',true)}finally{$('signin').disabled=false}};
+$('auth-form').onsubmit=async e=>{e.preventDefault();$('signin').disabled=true;try{const data=await call('/auth/v1/token?grant_type=password',{method:'POST',body:JSON.stringify({email:$('email').value.trim(),password:$('password').value})});saveSession(data);$('password').value='';await sync(true);initIntegrations()}catch(error){say('Connexion impossible. Vérifie ton mot de passe et la confirmation de ton compte.',true)}finally{$('signin').disabled=false}};
 $('forgot-password').onclick=()=>{$('recovery-email').value=$('email').value.trim();$('recovery-status').textContent='';$('recovery-dialog').showModal()};
 $('recovery-close').onclick=()=>$('recovery-dialog').close();
 $('recovery-form').onsubmit=async e=>{e.preventDefault();$('recovery-send').disabled=true;$('recovery-status').textContent='Envoi en cours…';try{await call('/auth/v1/recover?redirect_to='+encodeURIComponent('https://julyanabt.fr/famtempo/'),{method:'POST',body:JSON.stringify({email:$('recovery-email').value.trim()})});$('recovery-status').textContent='Si un compte correspond à cette adresse, un e-mail de réinitialisation a été envoyé. Vérifie aussi les indésirables. Le lien est à usage unique.'}catch(error){$('recovery-status').textContent=error.status===429?'Un lien vient déjà d’être demandé. Patiente une minute avant de réessayer.':'L’e-mail n’a pas pu être envoyé. Réessaie dans un instant. Si cela persiste, le service d’envoi doit être vérifié.'}finally{$('recovery-send').disabled=false}};
@@ -149,7 +154,7 @@ $('logout').onclick=async()=>{try{await call('/auth/v1/logout',{method:'POST'})}
 $('calendar-view').onchange=e=>{selected=e.target.value;renderCalendar()};
 $('prev').onclick=()=>{month=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()-1,1));renderCalendar()};
 $('next').onclick=()=>{month=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,1));renderCalendar()};
-$('new-event').onclick=()=>openEvent();$('new-custody').onclick=()=>openEvent(null,{kind:'custody'});$('refresh').onclick=()=>sync(true);
+$('new-event').onclick=()=>openEvent();$('new-custody').onclick=()=>openEvent(null,{kind:'custody'});$('refresh').onclick=()=>{sync(true);if(integrationReady){appleLoadedMonth='';loadAppleMonth()}};
 $('close-event').onclick=()=>$('event-dialog').close();$('install-open').onclick=()=>$('install-dialog').showModal();$('install-close').onclick=()=>$('install-dialog').close();
 const installedKey='famtempo.installed.'+profile;
 const standaloneQuery=matchMedia('(display-mode: standalone)');
@@ -165,7 +170,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(storageG
 $('native-install').onclick=async()=>{if(deferredPrompt){await deferredPrompt.prompt();const result=await deferredPrompt.userChoice;if(result.outcome==='accepted'){storageSet(installedKey,'1');updateInstallVisibility()}deferredPrompt=null;$('native-install').hidden=true}};
 for(const button of document.querySelectorAll('[data-tab]'))button.onclick=()=>{
  const tab=button.dataset.tab;document.body.dataset.view=tab;
- for(const view of document.querySelectorAll('.tab-view'))view.hidden=view.id!=='view-'+tab;
+ for(const view of document.querySelectorAll('.tab-view'))view.hidden=view.id!=='view-'+tab;if(tab==='home')requestAnimationFrame(fitCalendarEvents);
  for(const item of document.querySelectorAll('[data-tab]')){if(item===button)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current')}
 };
 $('today').onclick=()=>{const date=new Date();month=new Date(Date.UTC(date.getFullYear(),date.getMonth(),1));renderCalendar()};
@@ -190,6 +195,7 @@ async function boot(){
  if(!session){$('auth').hidden=false;return}
  }
  await sync(true);
+ if(profile==='jules'&&session)initIntegrations();
 }
 $('password-form').onsubmit=async e=>{e.preventDefault();$('set-password').disabled=true;try{if($('new-password').value!==$('confirm-password').value)throw new Error('Les deux mots de passe doivent être identiques.');await refreshSession();await call('/auth/v1/user',{method:'PUT',body:JSON.stringify({password:$('new-password').value})});$('new-password').value='';$('confirm-password').value='';$('password-dialog').close();say('Mot de passe enregistré. Ton compte est prêt.')}catch(error){$('password-error').textContent=error.message}finally{$('set-password').disabled=false}};
 window.addEventListener('online',()=>sync(true));window.addEventListener('focus',()=>sync());document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
@@ -249,3 +255,37 @@ $('planning-form').onsubmit=async e=>{
   month=new Date(plan.first+'T00:00:00Z');month=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth(),1));hidden.delete(plan.calendar.id);selected=plan.calendar.id;stamp='';$('planning-dialog').close();say(planningMode==='alternance'?'Alternance créée et partagée. Les périodes existantes ont été conservées.':'Vacances enregistrées et partagées. Les gardes hors vacances ont été conservées.');await sync();
  }catch(error){$('planning-error').textContent=error.code==='23P01'||error.code==='40001'?'Le calendrier a changé. Ferme cette fenêtre, actualise puis vérifie une nouvelle prévisualisation.':error.message}finally{button.disabled=false}
 };
+
+// Personal iCloud connection; external events never enter the shared family tables.
+async function integrationCall(action,extra={}){await refreshSession();return call('/functions/v1/famtempo-calendar',{method:'POST',body:JSON.stringify({action,...extra})})}
+function openExternal(e){const format=(v)=>dateFmt.format(new Date(v.slice(0,10)))+(v.includes('T')?' à '+v.slice(11,16):'');$('external-heading').textContent=e.title;let end=e.source_end;if(e.all_day)end=addDays(end.slice(0,10),-1);$('external-description').textContent=e.source_name+' · '+format(e.source_start)+' – '+format(end);$('external-dialog').showModal()}
+$('external-close').onclick=()=>$('external-dialog').close();
+function integrationMessage(text,error=false){$('integration-status').textContent=text;$('integration-status').className=error?'error':'ok'}
+function choiceList(target,list,selectedIds){target.replaceChildren();for(const c of list){const label=document.createElement('label'),check=document.createElement('input');check.type='checkbox';check.value=c.id;check.checked=selectedIds.includes(c.id);label.append(check,' '+c.name);target.append(label)}}
+async function initIntegrations(){if(profile!=='jules'||!session)return;$('integration-entry').hidden=false;try{const state=await integrationCall('status');integrationReady=true;applyAppleState(state);loadAppleMonth()}catch{integrationReady=false}}
+function applyAppleState(state){
+ $('icloud-connect-form').hidden=state.connected;$('icloud-connected').hidden=!state.connected;$('icloud-account').textContent=state.email||'';$('feed-revoke').hidden=!state.feed_active;
+ const choices=state.calendars||[];choiceList($('icloud-choices'),choices,choices.filter(c=>c.enabled).map(c=>c.id));
+ appleCalendars=choices.filter(c=>c.enabled).map(c=>({id:'icloud:'+c.id,name:c.name+' · iCloud',color:c.color,external:true,editors:[],viewers:['jules']}));
+ calendars=calendars.filter(c=>!c.external).concat(appleCalendars);if(!state.connected){appleEvents=[];events=events.filter(e=>!e.external)}
+ choiceList($('feed-choices'),calendars.filter(isCustody),state.feed_calendars||[]);render();
+}
+async function loadAppleMonth(){
+ if(!integrationReady||profile!=='jules'||appleBusy)return;
+ const key=month.toISOString().slice(0,7);if(appleLoadedMonth===key)return;appleLoadedMonth=key;
+ if(!appleCalendars.length){appleEvents=[];events=events.filter(e=>!e.external);return}
+ appleBusy=true;try{const data=await integrationCall('month',{month:key});if(month.toISOString().slice(0,7)!==key)return;appleEvents=data.events;events=events.filter(e=>!e.external).concat(appleEvents);renderCalendar();integrationMessage('Calendriers iCloud à jour.')}catch(error){appleEvents=[];events=events.filter(e=>!e.external);renderCalendar();integrationMessage(error.message,true);say('iCloud n’a pas pu être actualisé. Ouvre Calendriers pour vérifier la connexion.',true)}finally{appleBusy=false;if(month.toISOString().slice(0,7)!==key)loadAppleMonth()}
+}
+$('integration-open').onclick=async()=>{$('integration-dialog').showModal();integrationMessage('Chargement…');try{applyAppleState(await integrationCall('status'));integrationMessage('')}catch(error){integrationMessage(error.message,true)}};
+$('integration-close').onclick=()=>$('integration-dialog').close();
+$('icloud-connect-form').onsubmit=async e=>{e.preventDefault();$('icloud-connect').disabled=true;integrationMessage('Connexion à iCloud…');try{await integrationCall('connect',{email:$('icloud-email').value.trim(),password:$('icloud-password').value});$('icloud-password').value='';appleLoadedMonth='';integrationReady=true;applyAppleState(await integrationCall('status'));integrationMessage('Choisis maintenant les calendriers à afficher.')}catch(error){integrationMessage(error.message,true)}finally{$('icloud-password').value='';$('icloud-connect').disabled=false}};
+$('icloud-save').onclick=async()=>{const ids=[...$('icloud-choices').querySelectorAll('input:checked')].map(c=>c.value);$('icloud-save').disabled=true;try{await integrationCall('select',{ids});appleEvents=[];events=events.filter(e=>!e.external);appleLoadedMonth='';applyAppleState(await integrationCall('status'));await loadAppleMonth();integrationMessage('Sélection enregistrée.')}catch(error){integrationMessage(error.message,true)}finally{$('icloud-save').disabled=false}};
+$('icloud-disconnect').onclick=async()=>{try{await integrationCall('disconnect');appleLoadedMonth='';applyAppleState(await integrationCall('status'));integrationMessage('iCloud déconnecté. Le mot de passe enregistré a été supprimé.')}catch(error){integrationMessage(error.message,true)}};
+$('feed-create').onclick=async()=>{$('feed-create').disabled=true;try{const ids=[...$('feed-choices').querySelectorAll('input:checked')].map(c=>c.value);if(!ids.length)throw Error('Choisis au moins un calendrier de garde.');const data=await integrationCall('feed_create',{ids});$('feed-url').value=data.url;$('feed-subscribe').href=data.url.replace(/^https:/,'webcal:');$('feed-result').hidden=false;$('feed-revoke').hidden=false;integrationMessage('Lien créé. Ajoute-le dans Calendrier sur ton iPhone.')}catch(error){integrationMessage(error.message,true)}finally{$('feed-create').disabled=false}};
+$('feed-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('feed-url').value);integrationMessage('Lien copié.')}catch{integrationMessage('Sélectionne le lien pour le copier.')}};
+$('feed-revoke').onclick=async()=>{try{await integrationCall('feed_revoke');$('feed-url').value='';$('feed-result').hidden=true;$('feed-revoke').hidden=true;integrationMessage('Lien révoqué. Les anciennes copies déjà téléchargées dans Calendrier ne sont pas effacées.')}catch(error){integrationMessage(error.message,true)}};
+
+function fitCalendarEvents(){if($('view-home').hidden)return;for(const cell of $('grid').querySelectorAll('.day')){cell.querySelector('.more-events')?.remove();const buttons=[...cell.querySelectorAll('.event')];for(const b of buttons)b.hidden=false;let count=0;for(const b of buttons){if(b.getBoundingClientRect().bottom>cell.getBoundingClientRect().bottom-1){b.hidden=true;count++}}if(count){const more=document.createElement('button');more.className='more-events';more.type='button';more.textContent='+'+count;more.setAttribute('aria-label','Voir les '+(dayItems.get(cell.dataset.date)||[]).length+' événements du '+cell.dataset.date);more.onclick=()=>openDay(cell.dataset.date);cell.querySelector('.number').append(more)}}}
+function openDay(date){$('day-heading').textContent=dateFmt.format(new Date(date));$('day-events').replaceChildren();for(const e of dayItems.get(date)||[]){const c=calendars.find(c=>c.id===e.calendar_id),b=document.createElement('button');b.type='button';b.className='day-event-detail';b.textContent=c.name+' · '+eventLabel(e,c);b.onclick=()=>{$('day-dialog').close();e.external?openExternal(e):openEvent(e)};$('day-events').append(b)}$('day-dialog').showModal()}
+$('day-close').onclick=()=>$('day-dialog').close();
+new ResizeObserver(()=>requestAnimationFrame(fitCalendarEvents)).observe($('grid'));
