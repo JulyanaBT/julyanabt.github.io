@@ -1,5 +1,6 @@
+import {requirementConflicts,requirementWarning,requirementMessage,rulesOnDay,dayRequirementProblem} from './requirements.mjs?v=1';
 import {readAuthReturn} from './auth-return.mjs?v=5';
-import {isCustody,nights,nextDay,eventLabel,validateCustody,addDays,alternatingWeeks,recurrencePreview} from './custody.mjs?v=4';
+import {isCustody,nights,nextDay,eventLabel,validateCustody,addDays,alternatingWeeks,recurrencePreview} from './custody.mjs?v=5';
 const $=id=>document.getElementById(id);
 const profile=document.body.dataset.profile;
 const names={jules:'Jules',marine:'Marine',sophie:'Sophie',mathieu:'Mathieu'};
@@ -14,7 +15,7 @@ let session=null, access='',calendars=[],events=[],busy=false,loaded=false,stamp
 const now=new Date();
 let month=new Date(Date.UTC(now.getFullYear(),now.getMonth(),1));
 let deferredPrompt=null;
-let dayItems=new Map();
+let requirements=[],dayItems=new Map(),dayRules=new Map();
 let appleCalendars=[],appleEvents=[],appleLoadedMonth='',appleBusy=false,integrationReady=false;
 const dateFmt=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
 const monthFmt=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
@@ -25,7 +26,7 @@ function headers(){const h={apikey:KEY,'Content-Type':'application/json'};if(pro
 async function call(path,options={}){
  const response=await fetch(API+path,{...options,headers:{...headers(),...options.headers},cache:'no-store'});
  const data=await response.json().catch(()=>null);
- if(!response.ok){const error=new Error(data?.msg||data?.message||'Connexion au service impossible.');error.status=response.status;error.code=data?.code;throw error}return data;
+ if(!response.ok){const error=new Error(data?.code==='40P01'?'Le planning a changé. Actualise puis réessaie.':data?.msg||data?.message||'Connexion au service impossible.');error.status=response.status;error.code=data?.code;throw error}return data;
 }
 async function refreshSession(){
  if(profile!=='jules'||!session)return;
@@ -39,10 +40,10 @@ async function sync(manual=false){
  if(busy||document.hidden)return;busy=true;
  try{
  await refreshSession();
- const [ws,cs,es]=await Promise.all([call('/rest/v1/ft_workspaces?select=id,label'),call('/rest/v1/ft_calendars?select=*&order=slug'),call('/rest/v1/ft_events?select=*&order=first_day')]);
+ const [ws,cs,es,rs]=await Promise.all([call('/rest/v1/ft_workspaces?select=id,label'),call('/rest/v1/ft_calendars?select=*&order=slug'),call('/rest/v1/ft_events?select=*&order=first_day'),call('/rest/v1/ft_custody_requirements?select=*&order=first_day')]);
  if(!ws.length)throw new Error(profile==='jules'?'Ton compte ne dispose pas encore de cet espace. Vérifie ton adresse e-mail et sa confirmation.':'Ce lien de simulation est invalide ou a expiré.');
- calendars=[...cs,...appleCalendars];events=[...es,...appleEvents];
- const next=JSON.stringify([calendars,events]);if(next!==stamp){stamp=next;render()}
+ calendars=[...cs,...appleCalendars];events=[...es,...appleEvents];requirements=rs;
+ const next=JSON.stringify([calendars,events,requirements]);if(next!==stamp){stamp=next;render();if($('event-dialog').open)updateSummary();if($('planning-dialog').open)previewPlanning();if($('rules-dialog').open)renderRules()}
  $('auth').hidden=true;$('app').hidden=false;$('logout').hidden=profile!=='jules';
  loaded=true;$('sync').textContent='Synchronisé à '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
  $('sync').className='sync ok';if(manual)say('');
@@ -59,7 +60,7 @@ function render(){
 }
 function visibleEvents(){const ids=new Set(calendars.filter(c=>selected==='all'?!hidden.has(c.id):selected===c.id).map(c=>c.id));return events.filter(e=>ids.has(e.calendar_id))}
 function renderCalendar(){
- dayItems=new Map();
+ dayItems=new Map();dayRules=new Map();
  if(integrationReady)loadAppleMonth();
  $('month').textContent=monthFmt.format(month);$('agenda-month').textContent='Les périodes de '+monthFmt.format(month);const grid=$('grid');grid.replaceChildren();
  for(const day of ['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.']){const el=document.createElement('div');el.className='weekday';el.textContent=day;grid.append(el)}
@@ -68,7 +69,10 @@ function renderCalendar(){
  const day=i-offset+1,cell=document.createElement('div');cell.className='day';
  if(day<1||day>count){cell.classList.add('empty');grid.append(cell);continue}
  const date=new Date(Date.UTC(year,m,day)).toISOString().slice(0,10),num=document.createElement('div');num.className='number';if(date===new Date().toLocaleDateString('sv-SE'))cell.classList.add('today');const canAdd=calendars.some(c=>editable(c)&&isCustody(c)&&(selected==='all'||selected===c.id));if(canAdd){const add=document.createElement('button');add.type='button';add.className='day-add';add.textContent=day;add.setAttribute('aria-label','Ajouter une garde le '+dateFmt.format(new Date(date)));add.onclick=()=>openEvent(null,{kind:'custody',date});num.append(add)}else num.textContent=day;cell.append(num);
- for(const e of shown.filter(e=>e.first_day<=date&&date<e.end_day).sort((a,b)=>{const ac=calendars.find(c=>c.id===a.calendar_id),bc=calendars.find(c=>c.id===b.calendar_id);return Number(isCustody(bc))-Number(isCustody(ac))||ac.name.localeCompare(bc.name,'fr')})){const c=calendars.find(c=>c.id===e.calendar_id),b=document.createElement('button');b.type='button';b.className='event '+e.status+(isCustody(c)?' custody-event':'');b.style.setProperty('--event-color',isCustody(c)?parentColors(e.custodian)[0]:c.color);if(isCustody(c)){b.style.setProperty('--parent-bg',parentColors(e.custodian)[1]);b.style.setProperty('--parent-ink',parentColors(e.custodian)[0]);}b.textContent=(e.is_exception?'Vacances / exception · ':'')+(isCustody(c)?c.name+' · ':'')+eventLabel(e,c);b.title=c.name+' · '+eventLabel(e,c);b.setAttribute('aria-label',b.title+(e.is_exception?' · Vacances ou exception':''));const full=document.createElement('span');full.className='event-full';full.textContent=b.textContent;const compact=document.createElement('span');compact.className='event-compact';compact.textContent=(isCustody(c)?c.name:e.title);if(e.is_exception)b.classList.add('holiday');b.replaceChildren(full,compact);b.onclick=()=>e.external?openExternal(e):openEvent(e);if(!dayItems.has(date))dayItems.set(date,[]);dayItems.get(date).push(e);cell.dataset.date=date;cell.append(b)}grid.append(cell);
+ for(const e of shown.filter(e=>e.first_day<=date&&date<e.end_day).sort((a,b)=>{const ac=calendars.find(c=>c.id===a.calendar_id),bc=calendars.find(c=>c.id===b.calendar_id);return Number(isCustody(bc))-Number(isCustody(ac))||ac.name.localeCompare(bc.name,'fr')})){const c=calendars.find(c=>c.id===e.calendar_id),b=document.createElement('button');b.type='button';b.className='event '+e.status+(isCustody(c)?' custody-event':'');b.style.setProperty('--event-color',isCustody(c)?parentColors(e.custodian)[0]:c.color);if(isCustody(c)){b.style.setProperty('--parent-bg',parentColors(e.custodian)[1]);b.style.setProperty('--parent-ink',parentColors(e.custodian)[0]);}b.textContent=(e.is_exception?'Vacances / exception · ':'')+(isCustody(c)?c.name+' · ':'')+eventLabel(e,c);b.title=c.name+' · '+eventLabel(e,c);b.setAttribute('aria-label',b.title+(e.is_exception?' · Vacances ou exception':''));const full=document.createElement('span');full.className='event-full';full.textContent=b.textContent;const compact=document.createElement('span');compact.className='event-compact';compact.textContent=(isCustody(c)?c.name:e.title);if(e.is_exception)b.classList.add('holiday');b.replaceChildren(full,compact);b.onclick=()=>e.external?openExternal(e):openEvent(e);if(!dayItems.has(date))dayItems.set(date,[]);dayItems.get(date).push(e);cell.dataset.date=date;cell.append(b)}
+ const relevant=calendars.filter(c=>isCustody(c)&&(selected==='all'?!hidden.has(c.id):selected===c.id)).flatMap(c=>rulesOnDay(requirements,c.id,date));
+ if(relevant.length){dayRules.set(date,relevant);cell.dataset.date=date;const problems=calendars.filter(c=>isCustody(c)).map(c=>dayRequirementProblem(relevant.filter(r=>r.calendar_id===c.id),Object.keys(c.custody_parents),(dayItems.get(date)||[]).find(e=>e.calendar_id===c.id))).filter(Boolean);const flag=document.createElement('button');flag.type='button';flag.className='rule-marker'+(problems.length?' conflict':'');flag.textContent=problems.length?'!':'◆';flag.setAttribute('aria-label',(problems.length?problems.join(' '):'Impératif de garde')+' le '+dateFmt.format(new Date(date)));flag.onclick=()=>openDay(date);num.append(flag);if(problems.length)cell.classList.add('has-rule-conflict')}
+ grid.append(cell);
  }
  const start=new Date(Date.UTC(year,m,1)).toISOString().slice(0,10),end=new Date(Date.UTC(year,m+1,1)).toISOString().slice(0,10);
  const list=$('agenda');list.replaceChildren();
@@ -112,7 +116,7 @@ function updateSummary(){
  const data={id:$('event-id').value,calendar_id:calendar.id,custodian:$('custody-parent').value,first_day:$('event-start').value,end_day:$('event-end').value};
  const count=nights(data.first_day,data.end_day),parent=calendar.custody_parents[data.custodian];
  $('custody-summary').textContent=count?(count+' nuit'+(count>1?'s':'')+(parent?' chez '+parent:'')+'. Le jour de retour n’est pas compté comme une nuit.'):'Choisis les dates de début et de retour.';
- const error=formCanEdit?validateCustody(events,data,calendar):'';
+ const error=formCanEdit?validateCustody(events,data,calendar,requirements):'';
  $('custody-warning').textContent=error;$('custody-warning').hidden=!error;
 }
 function openEvent(event=null,{kind='event',date=null}={}){
@@ -142,7 +146,7 @@ $('event-form').onsubmit=async e=>{
  await refreshSession();
  const id=$('event-id').value,calendar=formCalendar(),custody=isCustody(calendar);
  const data={title:$(custody?'custody-parent':'event-title').value.trim(),first_day:$('event-start').value,end_day:$('event-end').value,handoff_start:$('event-start-time').value||null,handoff_end:$('event-end-time').value||null};
- if(custody){data.custodian=$('custody-parent').value;data.title='Chez '+(calendar.custody_parents[data.custodian]||'');const error=validateCustody(events,{...data,id,calendar_id:calendar.id},calendar);if(error)throw new Error(error)}
+ if(custody){data.custodian=$('custody-parent').value;data.title='Chez '+(calendar.custody_parents[data.custodian]||'');const error=validateCustody(events,{...data,id,calendar_id:calendar.id},calendar,requirements);if(error)throw new Error(error)}
  else if(!data.title||data.end_day<=data.first_day)throw new Error('La fin doit se situer après le début.');
  let result;
  if(id)result=await call('/rest/v1/ft_events?id=eq.'+encodeURIComponent(id)+'&revision=eq.'+$('event-revision').value,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(data)});
@@ -237,11 +241,12 @@ function previewPlanning(){
  const calendar=planningCalendar(),first=$('planning-start').value,end=$('planning-end').value,parent=$('planning-parent').value,time=$('planning-time').value||null;
  if(!parent||!first||!end){$('planning-count').textContent='Choisis le parent et les dates pour prévisualiser.';return}
  if(planningMode==='alternance'){
-  const weeks=alternatingWeeks(calendar,first,end,parent,time),plan=recurrencePreview(events,weeks);
-  planningSnapshot={calendar,first,end,parent,time,...plan};$('planning-count').textContent=plan.create.length+' semaine(s) à créer · '+plan.keep.length+' semaine(s) non créée(s) car une garde y existe déjà.';
-  for(const w of weeks){const li=document.createElement('li');const skip=plan.keep.includes(w);li.textContent=dateFmt.format(new Date(w.first_day))+' – '+dateFmt.format(new Date(w.end_day))+' : '+(skip?'non créée · chevauche une garde existante':'chez '+calendar.custody_parents[w.custodian]);$('planning-preview').append(li)}
+  const weeks=alternatingWeeks(calendar,first,end,parent,time),plan=recurrencePreview(events,weeks,requirements);
+  planningSnapshot={calendar,first,end,parent,time,...plan};$('planning-count').textContent=plan.create.length+' semaine(s) à créer · '+plan.keep.length+' déjà occupée(s) · '+plan.blocked.length+' incompatible(s) avec un impératif.';
+  for(const w of weeks){const li=document.createElement('li');const skip=plan.keep.includes(w),blocked=plan.blocked.includes(w);li.textContent=dateFmt.format(new Date(w.first_day))+' – '+dateFmt.format(new Date(w.end_day))+' : '+(skip?'non créée · garde existante':blocked?'non créée · impératif incompatible':'chez '+calendar.custody_parents[w.custodian]);$('planning-preview').append(li)}
  }else{
   if(!nights(first,end)||nights(first,end)>366)throw new Error('Choisis une plage de vacances de 1 à 366 nuits.');
+  const ruleError=requirementWarning(requirements,{calendar_id:calendar.id,custodian:parent,first_day:first,end_day:end},calendar);if(ruleError)throw new Error(ruleError);
   const affected=events.filter(e=>e.calendar_id===calendar.id&&e.first_day<end&&first<e.end_day);
   if(affected.some(e=>e.status==='confirmed'))throw new Error('Une garde confirmée couvre cette plage. Un accord est nécessaire avant de la modifier.');
   planningSnapshot={calendar,first,end,parent,time,expected:affected.map(e=>({id:e.id,revision:e.revision}))};
@@ -257,7 +262,7 @@ $('planning-form').onsubmit=async e=>{
  try{
   const plan=planningSnapshot;if(!plan)throw new Error('Complète les champs et vérifie la prévisualisation.');await refreshSession();
   if(planningMode==='alternance'){
-   if(!plan.create.length)throw new Error('Aucune semaine ne peut être ajoutée sans chevaucher une garde existante. Aucune garde n’a été modifiée.');
+   if(!plan.create.length)throw new Error('Aucune semaine ne peut être ajoutée sans chevaucher une garde ou contredire un impératif.');
    const series=crypto.randomUUID();await call('/rest/v1/ft_events',{method:'POST',body:JSON.stringify(plan.create.map(w=>({...w,series_id:series})))});
   }else await call('/rest/v1/rpc/ft_apply_vacation',{method:'POST',body:JSON.stringify({p_calendar:plan.calendar.id,p_first:plan.first,p_end:plan.end,p_parent:plan.parent,p_start_time:plan.time,p_end_time:plan.time,p_expected:plan.expected})});
   month=new Date(plan.first+'T00:00:00Z');month=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth(),1));hidden.delete(plan.calendar.id);selected=plan.calendar.id;stamp='';$('planning-dialog').close();say(planningMode==='alternance'?'Alternance créée et partagée. Les périodes existantes ont été conservées.':'Vacances enregistrées et partagées. Les gardes hors vacances ont été conservées.');await sync();
@@ -293,7 +298,45 @@ $('feed-create').onclick=async()=>{$('feed-create').disabled=true;try{const ids=
 $('feed-copy').onclick=async()=>{try{await navigator.clipboard.writeText($('feed-url').value);integrationMessage('Lien copié.')}catch{integrationMessage('Sélectionne le lien pour le copier.')}};
 $('feed-revoke').onclick=async()=>{try{await integrationCall('feed_revoke');$('feed-url').value='';$('feed-result').hidden=true;$('feed-revoke').hidden=true;integrationMessage('Lien révoqué. Les anciennes copies déjà téléchargées dans Calendrier ne sont pas effacées.')}catch(error){integrationMessage(error.message,true)}};
 
-function fitCalendarEvents(){if($('view-home').hidden)return;for(const cell of $('grid').querySelectorAll('.day')){cell.querySelector('.more-events')?.remove();const buttons=[...cell.querySelectorAll('.event')];for(const b of buttons)b.hidden=false;let count=0;for(const b of buttons){if(b.getBoundingClientRect().bottom>cell.getBoundingClientRect().bottom-1){b.hidden=true;count++}}if(count){const more=document.createElement('button');more.className='more-events';more.type='button';more.textContent='+'+count;more.setAttribute('aria-label','Voir les '+(dayItems.get(cell.dataset.date)||[]).length+' événements du '+cell.dataset.date);more.onclick=()=>openDay(cell.dataset.date);cell.querySelector('.number').append(more)}}}
-function openDay(date){$('day-heading').textContent=dateFmt.format(new Date(date));$('day-events').replaceChildren();for(const e of dayItems.get(date)||[]){const c=calendars.find(c=>c.id===e.calendar_id),b=document.createElement('button');b.type='button';b.className='day-event-detail';b.textContent=c.name+' · '+eventLabel(e,c);b.onclick=()=>{$('day-dialog').close();e.external?openExternal(e):openEvent(e)};$('day-events').append(b)}$('day-dialog').showModal()}
+function fitCalendarEvents(){if($('view-home').hidden)return;for(const cell of $('grid').querySelectorAll('.day')){cell.querySelector('.more-events')?.remove();const buttons=[...cell.querySelectorAll('.event')];for(const b of buttons)b.hidden=false;let count=0;for(const b of buttons){if(b.getBoundingClientRect().bottom>cell.getBoundingClientRect().bottom-1){b.hidden=true;count++}}if(count){const more=document.createElement('button');more.className='more-events';more.type='button';more.textContent='+'+count;more.setAttribute('aria-label','Voir les '+(dayItems.get(cell.dataset.date)||[]).length+' événements du '+cell.dataset.date);more.onclick=()=>openDay(cell.dataset.date);if(!cell.querySelector('.rule-marker'))cell.querySelector('.number').append(more)}}}
+function openDay(date){$('day-heading').textContent=dateFmt.format(new Date(date));$('day-events').replaceChildren();for(const e of dayItems.get(date)||[]){const c=calendars.find(c=>c.id===e.calendar_id),b=document.createElement('button');b.type='button';b.className='day-event-detail';b.textContent=c.name+' · '+eventLabel(e,c);b.onclick=()=>{$('day-dialog').close();e.external?openExternal(e):openEvent(e)};$('day-events').append(b)}for(const r of dayRules.get(date)||[]){const c=calendars.find(c=>c.id===r.calendar_id),b=document.createElement('button');b.type='button';b.className='day-event-detail';b.textContent='Impératif · '+c.name+' · '+requirementMessage(r,c);b.onclick=()=>{$('day-dialog').close();openRule(r)};$('day-events').append(b)}$('day-dialog').showModal()}
 $('day-close').onclick=()=>$('day-dialog').close();
 new ResizeObserver(()=>requestAnimationFrame(fitCalendarEvents)).observe($('grid'));
+
+// Shared custody requirements, with reversible deactivation and optimistic revisions.
+let ruleCanEdit=false;
+function ruleCalendar(){return calendars.find(c=>c.id===$('rule-calendar').value)}
+function ruleDates(r){return dateFmt.format(new Date(r.first_day))+' – '+dateFmt.format(new Date(r.last_day))+' inclus'}
+function ruleTitle(r,c){return c.name+' · '+(c.custody_parents[r.parent_id]||r.parent_id)+' · '+(r.kind==='unavailable'?'Indisponible':'Garde à assurer')}
+function ruleAffected(r){return events.filter(e=>e.custodian&&requirementConflicts([r],e).length)}
+function ruleContradiction(r){const c=calendars.find(c=>c.id===r.calendar_id);if(!c)return '';for(let date=r.first_day;date<=r.last_day;date=nextDay(date)){const active=rulesOnDay(requirements.filter(x=>x.id!==r.id),r.calendar_id,date).concat(r);const problem=dayRequirementProblem(active,Object.keys(c.custody_parents),null);if(problem.startsWith('Impératifs incompatibles'))return problem}return ''}
+function renderRules(){
+ const previous=$('rules-filter').value;$('rules-filter').replaceChildren(option('all','Tous les enfants'),...calendars.filter(isCustody).map(c=>option(c.id,c.name)));$('rules-filter').value=previous||'all';if(!$('rules-filter').value)$('rules-filter').value='all';
+ const filter=$('rules-filter').value,archived=$('rules-archived').checked,list=$('rules-list');list.replaceChildren();
+ const editableChildren=calendars.filter(c=>isCustody(c)&&editable(c));$('rule-new').hidden=!editableChildren.length;
+ const rows=requirements.filter(r=>(r.active||archived)&&(filter==='all'||r.calendar_id===filter));
+ if(!rows.length){const p=document.createElement('p');p.className='muted';p.textContent='Aucun impératif pour cette sélection.';list.append(p)}
+ for(const r of rows){const c=calendars.find(c=>c.id===r.calendar_id);if(!c)continue;const wrap=document.createElement('div');wrap.className='rule-item'+(!r.active?' inactive':'');const title=document.createElement('strong');title.textContent=ruleTitle(r,c)+(r.active?'':' · Désactivé');const dates=document.createElement('p');dates.textContent=ruleDates(r);wrap.append(title,dates);if(r.note){const note=document.createElement('p');note.textContent=r.note;note.className='sub';wrap.append(note)}
+ const conflicts=r.active?ruleAffected(r):[],contradiction=r.active?ruleContradiction(r):'';if(conflicts.length||contradiction){const warning=document.createElement('p');warning.className='error sub';warning.textContent=[contradiction,conflicts.length?conflicts.length+' période(s) de garde à adapter.':''].filter(Boolean).join(' ');wrap.append(warning)}
+ const actions=document.createElement('div');actions.className='row';const edit=document.createElement('button');edit.type='button';edit.textContent=editable(c)?'Modifier':'Consulter';edit.onclick=()=>openRule(r);actions.append(edit);
+ if(editable(c)){const toggle=document.createElement('button');toggle.type='button';toggle.textContent=r.active?'Désactiver':'Réactiver';toggle.onclick=async()=>{toggle.disabled=true;try{await refreshSession();const result=await call('/rest/v1/ft_custody_requirements?id=eq.'+encodeURIComponent(r.id)+'&revision=eq.'+r.revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({active:!r.active})});if(!result?.length)throw Error('Cet impératif a changé. Actualise avant de réessayer.');stamp='';await sync();renderRules();$('rules-status').textContent=r.active?'Impératif désactivé. Il reste consultable et réactivable.':'Impératif réactivé.'}catch(error){$('rules-status').textContent=error.message}finally{toggle.disabled=false}};actions.append(toggle)}wrap.append(actions);list.append(wrap)}
+}
+$('rules-open').onclick=()=>{renderRules();if(calendars.some(c=>c.id===selected&&isCustody(c))){$('rules-filter').value=selected;renderRules()}$('rules-status').textContent='';$('rules-dialog').showModal()};
+$('rules-close').onclick=()=>$('rules-dialog').close();$('rules-filter').onchange=renderRules;$('rules-archived').onchange=renderRules;
+$('rule-new').onclick=()=>openRule();$('rule-close').onclick=()=>$('rule-dialog').close();
+function updateRuleParents(){const c=ruleCalendar();$('rule-parent').replaceChildren(...Object.entries(c?.custody_parents||{}).map(([id,name])=>option(id,name)));if(c?.custody_parents?.[profile])$('rule-parent').value=profile;previewRule()}
+function draftRule(){return {id:$('rule-id').value,calendar_id:$('rule-calendar').value,parent_id:$('rule-parent').value,kind:$('rule-kind').value,first_day:$('rule-first').value,last_day:$('rule-last').value,note:$('rule-note').value.trim(),active:true}}
+function previewRule(){
+ const r=draftRule(),count=nights(r.first_day,nextDay(r.last_day||'2000-01-01'));
+ $('rule-preview').textContent='';if(!r.first_day||!r.last_day||!r.parent_id)return;
+ if(r.last_day<r.first_day||!count||count>366){$('rule-preview').textContent='Choisis une période de 1 à 366 nuits, dates incluses.';return}
+ const affected=ruleAffected(r),contradiction=ruleContradiction(r);$('rule-preview').textContent=count+' nuit(s) concernée(s). '+(affected.length?affected.length+' période(s) existante(s) à adapter. Les gardes ne seront pas déplacées automatiquement.':'Aucune garde existante incompatible.')+(contradiction?' '+contradiction:'');$('rule-preview').className=affected.length||contradiction?'notice':'ok';
+}
+function openRule(r=null){
+ $('rule-form').reset();$('rule-id').value=r?.id||'';$('rule-revision').value=r?.revision||'';const available=calendars.filter(c=>isCustody(c)&&(r?c.id===r.calendar_id:editable(c)));if(!available.length)return;
+ $('rule-calendar').replaceChildren(...available.map(c=>option(c.id,c.name)));if(!r&&available.some(c=>c.id===$('rules-filter').value))$('rule-calendar').value=$('rules-filter').value;
+ ruleCanEdit=editable(ruleCalendar());updateRuleParents();if(r)$('rule-parent').value=r.parent_id;$('rule-kind').value=r?.kind||'unavailable';$('rule-first').value=r?.first_day||month.toISOString().slice(0,10);$('rule-last').value=r?.last_day||$('rule-first').value;$('rule-note').value=r?.note||'';
+ for(const el of $('rule-form').querySelectorAll('input,select'))el.disabled=!ruleCanEdit;$('rule-calendar').disabled=!!r||!ruleCanEdit;$('rule-save').hidden=!ruleCanEdit;$('rule-heading').textContent=ruleCanEdit?(r?'Modifier l’impératif':'Ajouter un impératif'):'Détail de l’impératif';$('rule-error').textContent='';previewRule();$('rule-dialog').showModal();
+}
+$('rule-calendar').onchange=()=>{ruleCanEdit=editable(ruleCalendar());updateRuleParents()};for(const id of ['rule-parent','rule-kind','rule-first','rule-last'])$(id).oninput=()=>{if(id==='rule-first'&&$('rule-last').value<$('rule-first').value)$('rule-last').value=$('rule-first').value;previewRule()};
+$('rule-form').onsubmit=async e=>{e.preventDefault();$('rule-save').disabled=true;try{if(!ruleCanEdit)throw Error('Ce profil peut seulement consulter cet impératif.');const r=draftRule(),count=nights(r.first_day,nextDay(r.last_day));if(!count||count>366)throw Error('Choisis une période de 1 à 366 nuits, dates incluses.');await refreshSession();const data={parent_id:r.parent_id,kind:r.kind,first_day:r.first_day,last_day:r.last_day,note:r.note};let result;if(r.id)result=await call('/rest/v1/ft_custody_requirements?id=eq.'+encodeURIComponent(r.id)+'&revision=eq.'+$('rule-revision').value,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify(data)});else result=await call('/rest/v1/ft_custody_requirements',{method:'POST',headers:{Prefer:'return=representation'},body:JSON.stringify({...data,calendar_id:r.calendar_id})});if(!result?.length)throw Error('Cet impératif a changé. Actualise et rouvre-le.');$('rule-dialog').close();stamp='';await sync();renderRules();$('rules-status').textContent='Impératif enregistré et partagé.'}catch(error){$('rule-error').textContent=error.message}finally{$('rule-save').disabled=false}};
