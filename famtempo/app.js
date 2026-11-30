@@ -1,10 +1,11 @@
+import {calendarBands} from './calendar-bands.mjs?v=1';
 import {readAuthReturn} from './auth-return.mjs?v=5';
 import {isCustody,nights,nextDay,eventLabel,addDays} from './custody.mjs?v=5';
 import {statistics,period} from './statistics.mjs?v=1';
 const $=id=>document.getElementById(id);
 const profile=document.body.dataset.profile;
 const names={jules:'Jules',marine:'Marine',sophie:'Sophie',mathieu:'Mathieu'};
-const parentPalette={jules:['#1d4ed8','#dbeafe'],marine:['#9d174d','#fce7f3'],sophie:['#6d28d9','#ede9fe'],mathieu:['#0f766e','#ccfbf1']};
+const parentPalette={jules:['#15803d','#dcfce7'],marine:['#c62838','#fee2e2'],sophie:['#be185d','#fce7f3'],mathieu:['#1d4ed8','#dbeafe']};
 function parentColors(key){return parentPalette[key]||['#475569','#e2e8f0']}
 
 const BASE='/famtempo/';
@@ -74,19 +75,25 @@ function shownEntries(){
   for(const c of calendars.filter(c=>!isCustody(c)))result.push(...events.filter(e=>e.calendar_id===c.id).map(e=>({...e,label:c.name+' · '+e.title,short:c.name,color:c.slug,calendar:c})));
  }else if(['melodie','agathe'].includes(selected))child(selected,profile==='marine'?'marine':null);
  else{personal(selected);if(profile==='jules'){const c=calendars.find(c=>c.slug===selected);if(c)result.push(...events.filter(e=>e.calendar_id===c.id).map(e=>({...e,label:e.title,short:labels[selected],color:selected,calendar:c})));}}
- return [...new Map(result.map(e=>[e.id,e])).values()];
+ return [...new Map(result.map(e=>[e.id,e])).values()].map(e=>({...e,lane:e.rule?'rule:'+e.color+':'+e.id:e.custodian?'child:'+(e.calendar?.slug||'agathe'):'personal:'+(e.calendar?.slug||e.color)+':'+e.id}));
 }
 function renderCalendar(){
  dayItems=new Map();$('month').textContent=monthFmt.format(month);const grid=$('grid');grid.replaceChildren();
- for(const d of ['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.'])grid.append(element('div',d,'weekday'));
+ for(const [i,d] of ['Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.','Dim.'].entries()){const el=element('div',d,'weekday');el.style.gridRow='1';el.style.gridColumn=String(i+1);grid.append(el)}
  const y=month.getUTCFullYear(),m=month.getUTCMonth(),offset=(month.getUTCDay()+6)%7,count=new Date(Date.UTC(y,m+1,0)).getUTCDate(),weeks=Math.ceil((offset+count)/7),shown=shownEntries();grid.style.setProperty('--weeks',weeks);
  for(let i=0;i<weeks*7;i++){
-  const d=i-offset+1,cell=element('div',undefined,'day');if(d<1||d>count){cell.classList.add('empty');grid.append(cell);continue}
+  const d=i-offset+1,cell=element('div',undefined,'day');cell.style.gridRow=String(Math.floor(i/7)+2);cell.style.gridColumn=String(i%7+1);if(i%7>=5)cell.classList.add('weekend');if(d<1||d>count){cell.classList.add('empty');grid.append(cell);continue}
   const date=new Date(Date.UTC(y,m,d)).toISOString().slice(0,10);cell.dataset.date=date;
   const number=element('div',String(d),'number');cell.append(number);if(date===new Date().toLocaleDateString('sv-SE'))cell.classList.add('today');
   const entries=shown.filter(e=>e.first_day<=date&&date<e.end_day);dayItems.set(date,entries);
-  for(const e of entries){const b=element('button',undefined,'event custody-event');b.type='button';const colors=parentColors(e.color);b.style.setProperty('--parent-bg',colors[1]);b.style.setProperty('--parent-ink',colors[0]);b.style.setProperty('--event-color',colors[0]);b.title=e.label;b.setAttribute('aria-label',date+' · '+e.label);b.append(element('span',e.label,'event-full'),element('span',e.short,'event-compact'));b.onclick=()=>openDay(date);cell.append(b)}
   grid.append(cell);
+ }
+ const bands=calendarBands(shown,month.toISOString().slice(0,10),count,offset);
+ for(const band of bands){
+  const e=band.entry,b=element('button',e.short,'calendar-band'+(e.rule?' imperative-band':''));b.type='button';
+  b.style.gridRow=String(band.week+2);b.style.gridColumn=String(band.start+1)+' / '+String(band.end+1);b.style.setProperty('--lane',band.lane);b.style.setProperty('--band-color',parentColors(e.color)[0]);
+  b.dataset.dates=band.dates.join(',');b.dataset.lane=String(band.lane);b.title=e.label;b.setAttribute('aria-label',e.label+' · '+dateFmt.format(new Date(band.dates[0]+'T00:00:00Z'))+' au '+dateFmt.format(new Date(band.dates.at(-1)+'T00:00:00Z')));if(band.end-band.start===1)b.classList.add('single-day');
+  b.onclick=()=>openDay(band.dates[0]);grid.append(b);
  }
  const first=month.toISOString().slice(0,10),end=new Date(Date.UTC(y,m+1,1)).toISOString().slice(0,10),monthly=shown.filter(e=>e.first_day<end&&first<e.end_day);
  $('month-empty').hidden=monthly.length>0;
@@ -95,11 +102,22 @@ function renderCalendar(){
  const target=shown.find(e=>e.first_day>=first)||shown.at(-1);$('show-planned').hidden=!target;
  if(target){$('show-planned').textContent='Voir '+monthFmt.format(new Date(target.first_day+'T00:00:00Z'));$('show-planned').onclick=()=>{month=new Date(target.first_day.slice(0,7)+'-01T00:00:00Z');renderCalendar()};}
  const key=$('calendar-key');key.replaceChildren();
- const parents=new Set(shown.map(e=>e.color).filter(p=>names[p]));for(const p of parents){const item=element('span',names[p],'legend-item parent-legend');item.style.setProperty('--event-color',parentColors(p)[0]);key.append(item)}
+ const parents=new Set(shown.map(e=>e.color).filter(p=>names[p]));for(const p of parents){const item=element('span','Chez '+names[p],'legend-item parent-legend');item.style.setProperty('--event-color',parentColors(p)[0]);key.append(item)}
  if(person){key.append(element('span',selected==='jules'&&profile!=='jules'?'Cayenne : à renseigner · gardes Agathe affichées.':selected==='marine'?'Aix : à renseigner · impératifs affichés.':'Présences à renseigner.','sub muted presence-note'));}
  requestAnimationFrame(fitCalendarEvents);
 }
-function fitCalendarEvents(){if($('view-home').hidden)return;for(const cell of $('grid').querySelectorAll('.day')){cell.querySelector('.more-events')?.remove();const buttons=[...cell.querySelectorAll('.event')];for(const b of buttons)b.hidden=false;let count=0;for(const b of buttons){if(b.getBoundingClientRect().bottom>cell.getBoundingClientRect().bottom-1){b.hidden=true;count++}}if(count){const more=element('button','+'+count,'more-events');more.type='button';more.setAttribute('aria-label','Voir toutes les périodes du '+cell.dataset.date);more.onclick=()=>openDay(cell.dataset.date);cell.querySelector('.number').append(more)}}}
+function fitCalendarEvents(){
+ if($('view-home').hidden||$('app').hidden)return;
+ const grid=$('grid'),cells=new Map([...grid.querySelectorAll('.day[data-date]')].map(cell=>[cell.dataset.date,cell]));
+ for(const cell of cells.values())cell.querySelector('.more-events')?.remove();
+ const hiddenCounts=new Map();
+ for(const band of grid.querySelectorAll('.calendar-band')){
+  band.hidden=false;band.style.removeProperty('height');band.style.removeProperty('line-height');band.style.removeProperty('margin-top');const dates=band.dataset.dates.split(','),cell=cells.get(dates[0]);
+  if(cell&&cell.getBoundingClientRect().height<38){const height=14,top=16+Number(band.dataset.lane)*17;band.style.height=height+'px';band.style.lineHeight=(band.classList.contains('imperative-band')?height-4:height)+'px';band.style.marginTop=top+'px';}
+  if(cell&&band.getBoundingClientRect().bottom>cell.getBoundingClientRect().bottom-.5){band.hidden=true;for(const date of dates)hiddenCounts.set(date,(hiddenCounts.get(date)||0)+1)}
+ }
+ for(const [date,count] of hiddenCounts){const more=element('button','+'+count,'more-events');more.type='button';more.setAttribute('aria-label','Voir toutes les périodes du '+date);more.onclick=()=>openDay(date);cells.get(date)?.querySelector('.number').append(more)}
+}
 function openDay(date){$('day-heading').textContent=dateFmt.format(new Date(date+'T00:00:00Z'));$('day-events').replaceChildren();for(const e of dayItems.get(date)||[]){const p=element('p',e.label,'day-event-detail');$('day-events').append(p)}$('day-dialog').showModal()}
 function renderStatistics(){
  const content=$('stats-content');content.replaceChildren();let first,end;
