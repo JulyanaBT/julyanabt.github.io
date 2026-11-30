@@ -1,8 +1,8 @@
 // Week segments retain stable rows for each child, even during a handoff.
-export function calendarBands(entries,first,count,offset){
+export function calendarBands(entries,first,count,offset,preferredLane=null){
  const day=n=>new Date(Date.parse(first+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
  const last=day(count),relevant=entries.filter(e=>e.first_day<last&&first<e.end_day);
- const priority=k=>k==='child:melodie'?0:k==='child:agathe'?1:2;
+ const priority=k=>k===preferredLane?-1:k==='child:melodie'?0:k==='child:agathe'?1:2;
  const lanes=[...new Set(relevant.map(e=>e.lane))].sort((a,b)=>priority(a)-priority(b)||a.localeCompare(b));
  const bands=[];
  for(const [lane,key]of lanes.entries()){

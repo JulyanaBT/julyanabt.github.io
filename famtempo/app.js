@@ -1,3 +1,4 @@
+import {togetherStatistics} from './presence.mjs?v=1';
 import {calendarBands} from './calendar-bands.mjs?v=1';
 import {readAuthReturn} from './auth-return.mjs?v=5';
 import {isCustody,nights,nextDay,eventLabel,addDays} from './custody.mjs?v=5';
@@ -17,7 +18,7 @@ const now=new Date();
 let month=new Date(Date.UTC(now.getFullYear(),now.getMonth(),1));
 let deferredPrompt=null;
 let requirements=[],dayItems=new Map(),dayRules=new Map();
-let summary=[];
+let summary=[],presenceState={periods:[],together:null};
 const dateFmt=new Intl.DateTimeFormat('fr-FR',{day:'numeric',month:'short',timeZone:'UTC'});
 const monthFmt=new Intl.DateTimeFormat('fr-FR',{month:'long',year:'numeric',timeZone:'UTC'});
 function storageGet(k){try{return localStorage.getItem(k)}catch{return null}}
@@ -44,10 +45,10 @@ async function sync(manual=false){
  if(busy||document.hidden)return;busy=true;
  try{
  await refreshSession();
- const [ws,cs,es,rs,ss]=await Promise.all([call('/rest/v1/ft_workspaces?select=id,label'),call('/rest/v1/ft_calendars?select=*&order=slug'),call('/rest/v1/ft_events?select=*&order=first_day'),call('/rest/v1/ft_custody_requirements?select=*&order=first_day'),call('/rest/v1/rpc/ft_jules_custody_summary',{method:'POST',body:'{}'})]);
+ const [ws,cs,es,rs,ss,ps]=await Promise.all([call('/rest/v1/ft_workspaces?select=id,label'),call('/rest/v1/ft_calendars?select=*&order=slug'),call('/rest/v1/ft_events?select=*&order=first_day'),call('/rest/v1/ft_custody_requirements?select=*&order=first_day'),call('/rest/v1/rpc/ft_jules_custody_summary',{method:'POST',body:'{}'}),call('/rest/v1/rpc/ft_presence_summary',{method:'POST',body:'{}'})]);
  if(!ws.length)throw Error(profile==='jules'?'Ton compte ne dispose pas encore de cet espace.':'Ce lien de simulation est invalide ou a expiré.');
- calendars=cs;events=es;requirements=rs;summary=ss||[];
- const next=JSON.stringify([cs,es,rs,ss]);if(next!==stamp){stamp=next;render()}
+ calendars=cs;events=es;requirements=rs;summary=ss||[];presenceState=ps||{periods:[],together:null};
+ const next=JSON.stringify([cs,es,rs,ss,ps]);if(next!==stamp){stamp=next;render()}
  $('auth').hidden=true;$('app').hidden=false;$('logout').hidden=profile!=='jules';loaded=true;
  $('sync').textContent='À jour · '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});$('sync').className='sync ok';if(manual)say('');requestAnimationFrame(fitCalendarEvents);
  }catch(error){$('sync').textContent='Synchronisation interrompue';$('sync').className='sync error';if(manual||!loaded)say(error.message,true);if(profile==='jules'&&error.status===401){session=null;localStorage.removeItem(sessionKey);$('auth').hidden=false;$('app').hidden=true;}}
@@ -69,7 +70,8 @@ function shownEntries(){
   }
   const allowedRules=requirements.filter(r=>r.active&&r.parent_id===person);
   for(const r of allowedRules){const c=calendars.find(c=>c.id===r.calendar_id);if(c)result.push({id:r.id,first_day:r.first_day,end_day:nextDay(r.last_day),label:names[person]+' · '+(r.kind==='unavailable'?'Indisponible':'Garde à assurer')+' · '+c.name+(r.note?' · '+r.note:''),short:r.kind==='unavailable'?'Indispo.':'◆ '+c.name,color:person,rule:true});}
-  // Locations are intentionally unknown until supplied by Jules. Demo personal events are not locations.
+  const stays=(presenceState.periods||[]).filter(p=>p.parent_id===person&&(person==='jules'?p.city==='cayenne':['aix','metropole'].includes(p.city)));
+  for(const p of stays)result.push({...p,id:'presence:'+p.id,label:names[person]+(person==='jules'?' à Cayenne':' en métropole')+(p.city==='aix'?' · Aix':'')+(p.source==='manual'?' · '+p.note.split(' ; ')[0]:''),short:names[person]+(person==='jules'?' · Cayenne':' · Métropole'),color:person,presence:true});
  };
  if(selected==='all'){
   child('melodie');child('agathe');for(const p of Object.keys(names))personal(p);
@@ -77,7 +79,7 @@ function shownEntries(){
   for(const c of calendars.filter(c=>!isCustody(c)))result.push(...events.filter(e=>e.calendar_id===c.id).map(e=>({...e,label:c.name+' · '+e.title,short:c.name,color:c.slug,calendar:c})));
  }else if(['melodie','agathe'].includes(selected))child(selected,profile==='marine'?'marine':null);
  else{personal(selected);if(profile==='jules'){const c=calendars.find(c=>c.slug===selected);if(c)result.push(...events.filter(e=>e.calendar_id===c.id).map(e=>({...e,label:e.title,short:labels[selected],color:selected,calendar:c})));}}
- return [...new Map(result.map(e=>[e.id,e])).values()].map(e=>({...e,lane:e.rule?'rule:'+e.color+':'+e.id:e.custodian?'child:'+(e.calendar?.slug||'agathe'):'personal:'+(e.calendar?.slug||e.color)+':'+e.id}));
+ return [...new Map(result.map(e=>[e.id,e])).values()].map(e=>({...e,lane:e.presence?'presence:'+e.parent_id:e.rule?'rule:'+e.color+':'+e.id:e.custodian?'child:'+(e.calendar?.slug||'agathe'):'personal:'+(e.calendar?.slug||e.color)+':'+e.id}));
 }
 function renderCalendar(){
  dayItems=new Map();$('month').textContent=monthFmt.format(month);const grid=$('grid');grid.replaceChildren();
@@ -90,7 +92,7 @@ function renderCalendar(){
   const entries=shown.filter(e=>e.first_day<=date&&date<e.end_day);dayItems.set(date,entries);
   grid.append(cell);
  }
- const bands=calendarBands(shown,month.toISOString().slice(0,10),count,offset);
+ const bands=calendarBands(shown,month.toISOString().slice(0,10),count,offset,Object.keys(names).includes(selected)?'presence:'+selected:null);
  for(const band of bands){
   const e=band.entry,b=element('button',e.short,'calendar-band'+(e.rule?' imperative-band':''));b.type='button';
   b.style.gridRow=String(band.week+2);b.style.gridColumn=String(band.start+1)+' / '+String(band.end+1);b.style.setProperty('--lane',band.lane);b.style.setProperty('--band-color',parentColors(e.color)[0]);
@@ -100,12 +102,12 @@ function renderCalendar(){
  const first=month.toISOString().slice(0,10),end=new Date(Date.UTC(y,m+1,1)).toISOString().slice(0,10),monthly=shown.filter(e=>e.first_day<end&&first<e.end_day);
  $('month-empty').hidden=monthly.length>0;
  const person=Object.keys(names).includes(selected);
- $('month-empty-text').textContent=person?'Présences à renseigner.':'Aucune garde renseignée ce mois.';
+ $('month-empty-text').textContent=person?'Aucun séjour ou impératif renseigné ce mois.':'Aucune garde renseignée ce mois.';
  const target=shown.find(e=>e.first_day>=first)||shown.at(-1);$('show-planned').hidden=!target;
  if(target){$('show-planned').textContent='Voir '+monthFmt.format(new Date(target.first_day+'T00:00:00Z'));$('show-planned').onclick=()=>{month=new Date(target.first_day.slice(0,7)+'-01T00:00:00Z');renderCalendar()};}
  const key=$('calendar-key');key.replaceChildren();
- const parents=new Set(shown.map(e=>e.color).filter(p=>names[p]));for(const p of parents){const item=element('span','Chez '+names[p],'legend-item parent-legend');item.style.setProperty('--event-color',parentColors(p)[0]);key.append(item)}
- if(person){key.append(element('span',selected==='jules'&&profile!=='jules'?'Cayenne : à renseigner · gardes Agathe affichées.':selected==='marine'?'Aix : à renseigner · impératifs affichés.':'Présences à renseigner.','sub muted presence-note'));}
+ const parents=new Set(shown.map(e=>e.color).filter(p=>names[p]));for(const p of parents){const item=element('span',(Object.keys(names).includes(selected)?'':'Chez ')+names[p],'legend-item parent-legend');item.style.setProperty('--event-color',parentColors(p)[0]);key.append(item)}
+ if(person){key.append(element('span',selected==='jules'?'Jules à Cayenne · gardes Agathe':selected==='marine'?'Marine en métropole · impératifs':'Présences et impératifs','sub muted presence-note'));}
  requestAnimationFrame(fitCalendarEvents);
 }
 function fitCalendarEvents(){
@@ -136,7 +138,14 @@ function renderStatistics(){
   const weekends=stats.days.filter(d=>[5,6,0].includes(d.weekday));
   for(const d of weekends){const label={5:'Vendredi',6:'Samedi',0:'Dimanche'}[d.weekday];details.append(element('p',label+' '+dateFmt.format(new Date(d.date+'T00:00:00Z'))+' · '+(d.conflict?'À revoir':names[d.parent]||'Non renseigné'),'weekend-night'));}content.append(details);
  }
- if(['jules','marine'].includes(profile)){content.append(element('h2','Jules et Marine'));content.append(element('p','Jours ensemble : à renseigner.','together-total'));content.append(element('p','Objectif : maximiser vos jours ensemble en comparant les plannings. Le calcul utilisera vos présences communes à Cayenne ou à Aix, hors indisponibilités pour être ensemble. Vos périodes de présence seront renseignées plus tard.','sub muted'));}
+ if(['jules','marine'].includes(profile)){
+  const together=togetherStatistics(presenceState.together,first,end);content.append(element('h2','Jules et Marine'));
+  content.append(element('p',together.covered?together.count+' jour'+(together.count>1?'s':'')+' ensemble'+(together.covered<together.total?' identifiés · calcul partiel':''):'Présences à renseigner.','together-total'));
+  if(together.covered){content.append(element('p',together.cayenne+' à Cayenne · '+together.aix+' à Aix','sub'));}
+  content.append(element('p',together.covered+' / '+together.total+' jours renseignés. Hors séjours iCloud, Jules est à Aix et Marine à Cayenne, selon la règle confirmée. Un jour partagé, même partiel, compte une fois. Les jours hors période renseignée restent inconnus.','sub muted'));
+  if(together.ranges.length){const detail=element('details');detail.append(element('summary','Dates ensemble'));for(const r of together.ranges)detail.append(element('p',dateFmt.format(new Date(r.first_day+'T00:00:00Z'))+' – '+dateFmt.format(new Date(addDays(r.end_day,-1)+'T00:00:00Z'))+' · '+(r.city==='aix'?'Aix':'Cayenne'),'weekend-night'));content.append(detail)}
+ }
+
  if(!calendars.some(isCustody))content.prepend(element('p','Aucun calendrier de garde accessible.'));
 }
 $('stats-month').value=month.toISOString().slice(0,7);$('stats-first').value=month.toISOString().slice(0,10);$('stats-last').value=new Date(Date.UTC(month.getUTCFullYear(),month.getUTCMonth()+1,0)).toISOString().slice(0,10);
