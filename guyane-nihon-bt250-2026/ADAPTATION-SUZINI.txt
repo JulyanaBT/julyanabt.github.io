@@ -120,7 +120,7 @@ DIFFÉRENCES VOLONTAIRES
 FONCTIONS AVANCÉES QUI RESTENT DISTINCTES ET À REVOIR ENSEMBLE
 Ces fonctions ne sont pas présentées comme déjà identiques :
 - La reconnaissance/import automatique des classements FFT depuis les PDF des modèles Suzini ; les classements sont actuellement saisis avec les équipes ou importés par CSV.
-- Le suivi du service par joueur et la délégation à des arbitres distincts restent à examiner. La saisie point par point, le comptage 0/15/30/40 avec point décisif, tie-breaks, annulation du dernier point, validation et correction par set, confirmation finale et WO sont maintenant intégrés. Les états enregistrés restent dans l’historique organisateur existant.
+- Le suivi du service par joueur et la délégation à des arbitres distincts restent à examiner. La saisie des jeux par boutons + et −, validation et correction par set, super tie-break, confirmation finale et WO sont intégrés comme sur Suzini. Les états enregistrés restent dans l’historique organisateur existant.
 - Les invitations de gestionnaires et les niveaux de droits Club/Admin/arbitre ; l’accès reste limité aux administrateurs déjà autorisés, sans ouvrir de nouveaux droits.
 - La gestion du mot de passe et des comptes n’est pas recopiée dans cette intervention.
 - Les fonctions de paiement, rapprochement automatique des e-mails et réception ne sont pas reprises, le parcours d’inscription public ayant été retiré.
@@ -136,5 +136,5 @@ Affiche officielle du tournoi fournie dans la conversation.
 Menu « beach guyane nihon (2).pdf », une page, fourni le 5 décembre 2026.
 
 
-MISE À JOUR SCORES — 5 DÉCEMBRE 2026
-Saisie point par point avec enregistrement après chaque action, reprise des scores enregistrés, brouillon local de secours en cas d’échec réseau et bouton de nouvelle tentative. Correction d’un set : les suivants sont à revalider. Matchs dépendants commencés : correction verrouillée. Test des formats 3/4, point décisif, tie-break 8–6 et super tie-break 11–9, annulation et compatibilité des classements.
+MISE À JOUR SCORES — SAISIE SUZINI
+Compteurs + et − pour les jeux. Validation du set 1, puis du set 2, puis super tie-break si nécessaire. Confirmation finale du résultat. Aucun comptage 15/30/40. Correction d’un set : les suivants sont à revalider. Matchs dépendants commencés : correction verrouillée.
