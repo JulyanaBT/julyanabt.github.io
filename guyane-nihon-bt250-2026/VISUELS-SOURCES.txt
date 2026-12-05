@@ -19,3 +19,5 @@ L’icône installable utilise le nom BT250 - GN - 2026 et des fichiers dédiés
 MISE À JOUR
 - La Maison du Bien-Être by Marcia : logo actuel fourni directement par l’organisateur le 5 décembre 2026 ; remplace l’ancien logo Belle Chez Elle dans le bandeau.
 - Urban Jap : logo repris du tournoi Suzini étape 4, assets/img/sponsor-urban-jap-hd.webp (dépôt JulyanaBT/vendredis-bt-suzini-etape-4-2026).
+
+- LT SAP Services : PNG couleur original du fichier LOGO_LT SAP SERVICES.zip fourni par l’organisateur.
