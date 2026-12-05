@@ -1,0 +1,136 @@
+ANALYSE D’ADAPTATION — GUYANE NIHON / SUZINI ÉTAPES 3 ET 4
+Date : 5 décembre 2026
+
+PÉRIMÈTRE
+Comparaison des fichiers publics et Club des étapes 3 et 4 Suzini avec la version Guyane Nihon avant cette intervention. L’étape 3 sert de référence pour les doubles dames/hommes et les formules de 4 à 8 équipes. L’étape 4 apporte les évolutions d’organisation et les formules jusqu’à 12 équipes. Les vues de clôture des anciens tournois ne sont pas copiées comme état du tournoi à venir.
+
+CORRECTIONS RÉALISÉES
+
+1. Inscriptions publiques
+Avant : bouton Google Form sur l’accueil et lien dans la page Équipes.
+Après : aucun bouton ni formulaire d’inscription public. Les équipes sont ajoutées ou importées par l’organisation. Le document officiel du tournoi reste inchangé : ses mentions imprimées d’inscription restent visibles dans l’onglet Flyer.
+
+2. Navigation publique
+Avant : Accueil, Équipes, Matchs, Classement, Infos.
+Après : Accueil, Équipes, Matchs, Restauration, Infos, avec les icônes du principe Suzini. Le classement est accessible dans Matchs. L’ancien lien direct #classement reste compatible.
+
+3. Accès organisateur
+Avant : lien explicite en pied de page.
+Après : clic sur le logo en haut à droite. En espace Club, ce logo permet de revenir au site public. L’accès nécessite toujours l’authentification ; le caractère discret du bouton ne remplace pas le contrôle des droits.
+
+4. Pied de page
+Avant : partenaires sur une ligne, heure de Guyane et lien organisateur.
+Après : partenaires sur deux lignes de trois logos ; suppression de l’heure et du lien organisateur. Les heures de référence restent expliquées dans les infos sportives.
+
+5. Logos partenaires
+Avant : les logos renvoyaient à l’affiche entière.
+Après : agrandissement du logo en fenêtre, selon le principe Suzini.
+Limite : les visuels sont issus de l’affiche fournie ; des fichiers de logos séparés amélioreraient la netteté. La CTG est identifiée par son nom abrégé.
+
+6. Accueil mobile
+Le cadre sans défilement, l’image en fond, les accès rapides, les zones sûres iPhone et le bandeau partenaires sont conservés. Le bouton principal présente désormais le programme. Les accès rapides sont Équipes, Matchs, Restauration et Infos. Le suivi du tournoi n’est pas transformé en page de clôture avant les résultats.
+
+7. Installation et mises à jour
+La proposition d’ajout à l’écran d’accueil est conservée. Le refus reste mémorisé et le raccourci se masque en mode installé. Sur iPhone, la confirmation manuelle d’ajout reste disponible. Les liens depuis JulyanaBT et les ressources sont versionnés ; le contrôle de version au retour dans l’application est conservé.
+
+8. Infos pratiques
+Avant : page longue unique, différente de Suzini.
+Après : quatre sous-onglets Accès, Règlement, Flyer, Contacts, identiques dans leur organisation à Suzini.
+
+9. Accès
+Lieu, adresse, carte, itinéraire, accueil et stationnement ont leur propre vue. Ces textes sont éditables depuis Club. Les précisions d’adresse ou de stationnement qui n’ont pas été fournies ne sont pas inventées.
+
+10. Règlement
+Commandes Français / Português et Résumé / Règlement complet. Contenu adapté à Guyane Nihon : date, Don Bosco, deux épreuves, six terrains, formats, formules, repos, départages, résultats et comportement. Les noms et les coordonnées Suzini ne sont pas recopiés.
+Le texte adapté doit être validé par Boris avant le tournoi. Il ne constitue pas une attestation d’homologation ; les textes fédéraux applicables font référence.
+
+11. Flyer
+Vue dédiée à l’affiche officielle, avec affichage ajusté et ouverture en grand.
+
+12. Contacts
+Organisation : Mathias, +594 694 36 43 40.
+Juge-arbitre : Boris, +594 694 37 40 36.
+Support technique : Jul’Yana, +594 694 40 60 99, contact@julyanabt.fr.
+Regroupement par rubriques Organisation / Juge-arbitre / Support technique. Liens d’appel, WhatsApp et e-mail. Affichage international +594 ou +33 selon le numéro. Les champs comité et suppléant restent disponibles sans attribuer des noms non confirmés.
+
+13. Restauration
+Avant : absente de la navigation.
+Après : rubrique propre, avec le menu fourni « La cuisine du Petit Prince » du 6 décembre 2026.
+Plat 1 à 12 € : poulet moutarde au four, écrasée de pomme de terre et haricots verts à l’ail.
+Plat 2 à 12 € : poulet ou poisson façon thaï, cuisson vapeur, riz, haricots verts à l’ail et banane frite.
+Menu complet à 17 € : duo de tartelettes lardon et acoupa avec salade, plat au choix, trio pancakes.
+Le menu visuel est consultable en grand ; aucune modalité de réservation ou de paiement non fournie n’est ajoutée.
+
+14. Équipes publiques
+Sélecteur dames/hommes conservé, classements individuels ajoutés en complément du poids de la paire, badges TS1/TS2 et tri des équipes conservés. La liste publique reste soumise à publication par l’organisation.
+
+15. Navigation des matchs
+Avant : Chrono, Tableau, Poules, Tirage ; classement séparé.
+Après : Chrono, Finales, Poules, Tirage, Classement, comme Suzini. Le choix de l’épreuve est mémorisé.
+
+16. Finales
+Vues graphiques par tours et branches de classement : places 1–4, puis 5–8, 5–9 ou 5–10 selon l’effectif, et 9–11/9–12 si nécessaire. Sur petit écran, seul le tableau peut défiler horizontalement ; le cadre du site et le pied de page restent en place.
+
+17. Poules et classements
+Points, différences de sets et jeux, départages sur les équipes encore à égalité et validation du tirage au sort final sont conservés. Les poules de classement des formules 9 à 12 sont ajoutées. Le podium et le classement final restent conditionnés aux résultats validés.
+
+18. Formats de 4 à 8 équipes
+Conservés sur la base de l’étape 3 :
+4 : 6 matchs ; 5 : 10 ; 6 : 11 ; 7 : 10 ; 8 : 12.
+TS1 exemptée à sept, TS séparées, poules et matchs de classement selon la formule d’origine.
+
+19. Formules 9 à 12 équipes
+Avant : tableau générique élargi, différent de l’étape 4.
+Après :
+9 : premier tour, quarts, tableau 1–4 et poule de cinq 5–9 ; 19 matchs.
+10 : deux premiers tours, quarts, tableau 1–4, deux poules de trois et matchs 5/7/9 ; 19 matchs.
+11 : trois premiers tours, quarts, tableaux 1–4 et 5–8, poule de trois 9–11 ; 18 matchs.
+12 : quatre premiers tours, quarts, tableaux 1–4, 5–8 et 9–12 ; 20 matchs.
+Trois matchs minimum par paire dans ces formules. Exemptions attribuées aux équipes les mieux classées. La préparation/publication au-delà des douze équipes prévues est renvoyée au juge-arbitre.
+
+20. Formats de score
+Le format 3 hors finale distincte et le format 4 en finale distincte restent la référence de l’étape 3, selon la consigne initiale. La finale tout au format 3 de certaines évolutions de l’étape 4 n’est donc pas copiée silencieusement.
+
+21. Terrains et repos
+Six terrains, réglables par épreuve, sont conservés : le nombre de deux terrains des sites Suzini n’est pas recopié. Horaires prévisionnels, absence de chevauchement sur le même terrain et repos entre tours sont vérifiés. Les repos de 30 / 60 minutes restent dans la programmation et les contrôles de lancement.
+
+22. Tirage et publication
+Brouillon, placement des têtes de série, préparation du tirage, vérification puis publication sont conservés. Les équipes restent verrouillées après préparation du tirage. Un tirage sans résultat peut être réinitialisé.
+
+23. Espace Club
+Avant : suite d’onglets sans l’accueil Club des modèles Suzini.
+Après : accueil de gestion avec cartes Équipes, Tirage, Matchs, Restauration, Infos et Terrains ; thème jaune Club et retour public par le logo.
+
+24. Gestion des équipes
+Ajout direct, édition et import CSV conservés. Une corbeille avec restauration est ajoutée ; les versions précédentes sont également conservées côté serveur. Les suppressions ne sont pas rendues irréversibles.
+
+25. Édition des informations
+Accès, contacts et informations de restauration sont éditables depuis Club et publiés après enregistrement. L’API publique ne renvoie que les champs d’information autorisés ; les données de corbeille et l’historique de gestion ne sont pas exposés.
+
+26. Protection des données et concurrence
+Base Guyane Nihon indépendante, droits administrateur existants et contrôle de révision conservés. Le mode démo reste isolé dans le navigateur. Les tests de données ont été annulés ou réalisés en démo ; aucune équipe réelle n’a été créée pour tester.
+
+DIFFÉRENCES VOLONTAIRES
+- Guyane Nihon / Don Bosco / 6 décembre / deux épreuves et six terrains.
+- Aucun parcours d’inscription, paiement, partenaire ou liste d’attente public, conformément à la nouvelle consigne.
+- Aucun copier-coller des contacts, du groupe WhatsApp ou de la restauration de Suzini.
+- Les états « tournoi terminé » et vainqueurs des anciens sites ne sont pas copiés sur le nouveau tournoi.
+- La structure technique reste indépendante ; les anciens appels de données Suzini ne sont pas réutilisés pour Guyane Nihon.
+
+FONCTIONS AVANCÉES QUI RESTENT DISTINCTES ET À REVOIR ENSEMBLE
+Ces fonctions ne sont pas présentées comme déjà identiques :
+- La reconnaissance/import automatique des classements FFT depuis les PDF des modèles Suzini ; les classements sont actuellement saisis avec les équipes ou importés par CSV.
+- Le suivi fin point par point, le service et l’historique détaillé d’arbitrage de l’étape 4 ; le nouveau site gère actuellement lancement, scores par sets, WO, corrections et classements.
+- Les invitations de gestionnaires et les niveaux de droits Club/Admin/arbitre ; l’accès reste limité aux administrateurs déjà autorisés, sans ouvrir de nouveaux droits.
+- La gestion du mot de passe et des comptes n’est pas recopiée dans cette intervention.
+- Les fonctions de paiement, rapprochement automatique des e-mails et réception ne sont pas reprises, le parcours d’inscription public ayant été retiré.
+- Le texte sportif adapté doit être validé par Boris ; les éventuelles consignes de convocation, le suppléant et le comité peuvent être complétés depuis Club.
+
+VÉRIFICATIONS
+Contrôles syntaxiques JavaScript ; simulations des formules 4 à 12 ; tests des nombres de matchs 9 à 12, des exemptions, des trois matchs minimum, des classements et des repos ; tests de formatage +594/+33 et d’échappement des textes ; vérification que l’API publique ne renvoie pas les notes privées ni la corbeille ; contrôles visuels mobile/public/Club et menu après déploiement.
+
+RÉFÉRENCES
+Dépôts JulyanaBT/vendredis-bt-suzini-etape-3-2026 et JulyanaBT/vendredis-bt-suzini-etape-4-2026 : navigation, infos, contacts, règlement, formules, cartes équipes, accueil Club et programme.
+Fichiers Guyane Nihon du dépôt JulyanaBT/julyanabt.github.io.
+Affiche officielle du tournoi fournie dans la conversation.
+Menu « beach guyane nihon (2).pdf », une page, fourni le 5 décembre 2026.
