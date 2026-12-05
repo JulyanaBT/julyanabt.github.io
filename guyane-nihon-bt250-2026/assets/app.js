@@ -1,6 +1,6 @@
-import {mountScoreEditor,setTitle} from './scoring.js?v=20261205-restauration-1';
-import {practicalView,infoEditor,cateringView,infoData} from './practical.js?v=20261205-restauration-1';
-import {LABELS,name,emptyState,formula,prepareDraw,fixtures,tournament,ranking,refLabel,time,schedule,scoreResult,canCorrect,demoState,randomize} from './tournament.js?v=20261205-restauration-1';
+import {mountScoreEditor,setTitle} from './scoring.js?v=20261205-gps-1';
+import {practicalView,infoEditor,cateringView,infoData} from './practical.js?v=20261205-gps-1';
+import {LABELS,name,emptyState,formula,prepareDraw,fixtures,tournament,ranking,refLabel,time,schedule,scoreResult,canCorrect,demoState,randomize} from './tournament.js?v=20261205-gps-1';
 import * as api from './api.js';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(text,action,cls='light',attrs='')=>`<button class="button ${cls}" data-action="${action}" ${attrs}>${text}</button>`;
