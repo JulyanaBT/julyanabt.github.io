@@ -239,3 +239,5 @@ body.has-install-offer .flyer-panel img{max-height:calc(100dvh - 305px - var(--s
 .catering-tabs{grid-template-columns:repeat(3,minmax(0,1fr))}.catering-tabs a{min-width:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 5px;line-height:1.2}.refreshments-card{max-width:680px;margin:12px auto}.refreshments-card h1{font-size:clamp(28px,6vw,40px)}.refreshments-card>p:last-child{font-size:18px;line-height:1.6;margin-bottom:0}
 
 .sponsor-grid{grid-template-columns:repeat(8,minmax(0,1fr));column-gap:8px}.sponsor-grid>.sponsor-logo{grid-column:span 2}.sponsor-grid>.sponsor-logo:nth-child(5){grid-column:2/span 2}.sponsor-grid>.sponsor-logo:nth-child(6){grid-column:4/span 2}.sponsor-grid>.sponsor-logo:nth-child(7){grid-column:6/span 2}.sponsor-6 svg{max-width:45px}.prize-partner{margin-top:18px;padding:16px;border-radius:12px;background:#edf5f4}.prize-partner a{text-decoration:underline;text-underline-offset:3px}
+
+.sponsor-grid>.sponsor-logo:nth-child(n){grid-column:span 2}.sponsor-6 svg{max-width:57px}.sponsor-7 svg{max-width:142px}
