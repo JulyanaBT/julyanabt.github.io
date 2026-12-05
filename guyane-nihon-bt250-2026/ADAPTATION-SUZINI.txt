@@ -25,7 +25,7 @@ Après : partenaires sur deux lignes de trois logos ; suppression de l’heure e
 5. Logos partenaires
 Avant : les logos renvoyaient à l’affiche entière.
 Après : agrandissement du logo en fenêtre, selon le principe Suzini.
-Limite : les visuels sont issus de l’affiche fournie ; des fichiers de logos séparés amélioreraient la netteté. La CTG est identifiée par son nom abrégé.
+Mise à jour : logos ANS, Pass’Sport et CTG remplacés par des fichiers distincts plus nets ; Guyane Nihon utilise le logo original ; Ligue et Vanky sont isolés depuis l’affiche par des masques SVG. Le titre du bandeau sponsors a été supprimé.
 
 6. Accueil mobile
 Le cadre sans défilement, l’image en fond, les accès rapides, les zones sûres iPhone et le bandeau partenaires sont conservés. Le bouton principal présente désormais le programme. Les accès rapides sont Équipes, Matchs, Restauration et Infos. Le suivi du tournoi n’est pas transformé en page de clôture avant les résultats.
@@ -138,3 +138,6 @@ Menu « beach guyane nihon (2).pdf », une page, fourni le 5 décembre 2026.
 
 MISE À JOUR SCORES — SAISIE SUZINI
 Compteurs + et − pour les jeux. Validation du set 1, puis du set 2, puis super tie-break si nécessaire. Confirmation finale du résultat. Aucun comptage 15/30/40. Correction d’un set : les suivants sont à revalider. Matchs dépendants commencés : correction verrouillée.
+
+MISE À JOUR ACCUEIL
+Fond photographique dérivé de l’affiche, sans ses inscriptions, avec voile plus léger. Nouvelle icône installable BT250 - GN - 2026. Vérification en 375 × 667 et 320 × 489 : accueil sans défilement, informations et sponsors visibles.

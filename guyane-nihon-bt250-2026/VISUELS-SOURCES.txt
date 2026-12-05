@@ -1,0 +1,13 @@
+VISUELS — ACCUEIL GUYANE NIHON
+
+Fond et icône : visuels dérivés de l’affiche fournie, retouchés pour le site.
+
+Logos et sources :
+- Ligue Guyane de tennis : extrait original de l’affiche, isolé par masque SVG.
+- Guyane Nihon : logo original fourni par l’organisateur.
+- Vanky Academy : extrait original de l’affiche, fond éliminé par filtre SVG.
+- Agence nationale du Sport : https://www.logotheque-vectorielle.fr/logos/logo-vectoriel-agence-nationale-du-sport/
+- Pass’Sport : https://www.pass.sports.gouv.fr/v2/structures
+- CTG : https://www.ctguyane.fr/la-collectivite/le-logo/
+
+L’icône installable utilise le nom BT250 - GN - 2026 et des fichiers dédiés 180, 192 et 512 pixels.

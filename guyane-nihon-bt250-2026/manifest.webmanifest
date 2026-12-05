@@ -1,7 +1,7 @@
 {
   "id": "/guyane-nihon-bt250-2026/",
-  "name": "Guyane Nihon · Open BT250",
-  "short_name": "Guyane Nihon",
+  "name": "BT250 - GN - 2026",
+  "short_name": "BT250 - GN - 2026",
   "lang": "fr",
   "start_url": "./?source=homescreen",
   "scope": "./",
@@ -10,13 +10,13 @@
   "theme_color": "#073b50",
   "icons": [
     {
-      "src": "assets/icon-192.png",
+      "src": "assets/bt250-gn-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "assets/icon-512.png",
+      "src": "assets/bt250-gn-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"

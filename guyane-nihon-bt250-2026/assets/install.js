@@ -1,4 +1,4 @@
-const BUILD='20261205-decembre-1';
+const BUILD='20261205-accueil-1';
 const PREFIX='nihon-2026-install-';
 const offered=document.getElementById('install-offer');
 const guide=document.getElementById('install-guide');
