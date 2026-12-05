@@ -1,4 +1,4 @@
-const BUILD='20261205-suzini-5';
+const BUILD='20261205-points-1';
 const PREFIX='nihon-2026-install-';
 const offered=document.getElementById('install-offer');
 const guide=document.getElementById('install-guide');
@@ -52,3 +52,4 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden){sync();ch
 window.addEventListener('online',checkVersion);
 setInterval(checkVersion,60000);
 checkVersion();
+
