@@ -309,3 +309,12 @@ body[data-page=equipes] main#main{padding-top:7px}.public-teams-list{display:gri
 .club-navigation .club-tabs,.club-navigation .division-tabs{position:static}
 .club-navigation .division-tabs{margin-bottom:0}
 .court-timeline-head{top:var(--division-sticky-height,0px)}
+
+/* Denser two-court schedule, with names and scores kept readable. */
+.public-court-timeline .court-time-match{padding:5px 4px;gap:2px}
+.public-court-timeline .court-match-matchup{gap:2px}
+.public-court-timeline .compact-pair-name{display:inline;font-size:clamp(11px,3vw,14px);line-height:1.2}
+.public-court-timeline .court-match-team .pair-seed{display:inline-block;margin:0 0 0 3px;padding:1px 3px;font-size:8px;vertical-align:middle}
+.public-court-timeline .court-match-top small{font-size:8px;line-height:1.15}
+.public-court-timeline .court-match-hours{font-size:10px;line-height:1.2}
+.public-court-timeline .court-time-grid{margin-top:5px}
