@@ -318,3 +318,11 @@ body[data-page=equipes] main#main{padding-top:7px}.public-teams-list{display:gri
 .public-court-timeline .court-match-top small{font-size:8px;line-height:1.15}
 .public-court-timeline .court-match-hours{font-size:10px;line-height:1.2}
 .public-court-timeline .court-time-grid{margin-top:5px}
+
+/* Men's courts retain the same lane design with their own colors. */
+.public-court-timeline[data-division="H"] .court-timeline-head .lane-0{background:#21834b;border-color:#176137;color:#fff}
+.public-court-timeline[data-division="H"] .court-timeline-head .lane-1{background:#2165ad;border-color:#174c85;color:#fff}
+.public-court-timeline[data-division="H"] .court-time-match.lane-0{background:#dff3e5;border-color:#6db486}
+.public-court-timeline[data-division="H"] .court-time-match.lane-1{background:#deedfc;border-color:#74a6d9}
+.public-court-timeline[data-division="H"] .court-time-track.lane-0{background:#e5f4e966}
+.public-court-timeline[data-division="H"] .court-time-track.lane-1{background:#e4effb66}
