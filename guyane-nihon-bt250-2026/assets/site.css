@@ -421,3 +421,6 @@ body[data-page=administrateur] .club-tabs{grid-template-columns:repeat(4,minmax(
 }
 
 @media(max-height:650px) and (max-width:600px){body[data-page=infos][data-info-section=access] .access-card .eyebrow{display:none}}
+
+/* Twelve partners, six on each of the two rows. */
+.sponsor-grid>.sponsor-logo:nth-child(n){grid-column:span 2}
