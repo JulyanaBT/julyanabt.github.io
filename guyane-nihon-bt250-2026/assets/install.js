@@ -1,4 +1,4 @@
-const BUILD='20261206-chrono-rangs-1';
+const BUILD='20261206-rangs-corriges-1';
 const PREFIX='nihon-2026-install-';
 const offered=document.getElementById('install-offer');
 const guide=document.getElementById('install-guide');
