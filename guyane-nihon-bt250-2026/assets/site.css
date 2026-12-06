@@ -326,3 +326,61 @@ body[data-page=equipes] main#main{padding-top:7px}.public-teams-list{display:gri
 .public-court-timeline[data-division="H"] .court-time-match.lane-1{background:#deedfc;border-color:#74a6d9}
 .public-court-timeline[data-division="H"] .court-time-track.lane-0{background:#e5f4e966}
 .public-court-timeline[data-division="H"] .court-time-track.lane-1{background:#e4effb66}
+
+/* Compact raised selectors throughout the public views. */
+body[data-space=public] :is(.division-tabs,.subtabs,.practical-nav,.rules-controls) :is(button,a){min-height:32px;padding:6px 5px;font-size:11px;line-height:1.15}
+body[data-space=public] :is(.division-tabs,.subtabs,.practical-nav,.rules-controls) :is([aria-pressed=true],[aria-current=page]){color:#ffe16b;background:linear-gradient(180deg,#236279,#073b50);border:1px solid #477f8d;box-shadow:0 3px 0 #032b3a,0 5px 8px #073b5024,inset 0 1px 0 #ffffff35;transform:translateY(-1px)}
+body[data-space=public] .division-tabs{padding:3px 0 6px;margin-bottom:6px}
+body[data-space=public] .match-view-tabs{margin-top:4px;margin-bottom:6px}
+.info-nav-shell{display:block;margin-bottom:7px;padding:3px 0 5px}
+.info-nav-shell>.info-scroll-arrow{display:none}
+.info-nav-shell .info-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;overflow:visible!important;padding:4px}
+.info-nav-shell .info-tabs>:nth-child(5){grid-column:1 / 3}
+.info-nav-shell .info-tabs>:nth-child(6){grid-column:3 / 5}
+.info-nav-shell .info-tabs :is(a,button){min-width:0;width:auto;white-space:normal}
+body[data-page=administrateur] .main-nav{display:none}
+.access-layout{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.access-layout .card{margin:0;padding:14px}
+.access-layout .access-card h1{font-size:25px;margin:3px 0 7px}
+.access-layout address{font-size:14px;line-height:1.35}
+.access-layout .eyebrow{font-size:9px;margin:0}
+.access-layout .contact-actions{margin-top:10px;display:flex;flex-wrap:nowrap;gap:6px}
+.access-layout .contact-actions .button{flex:1;min-height:34px;padding:7px 5px;font-size:12px}
+.access-layout h2{font-size:16px;margin:0 0 5px}
+.access-layout .info-multiline{font-size:12px;line-height:1.35;margin:0}
+.access-layout .access-facts{margin-top:9px;gap:5px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.access-layout .access-facts span{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:7px 5px;font-size:10px;gap:2px}
+.access-layout .access-facts strong{font-size:11px}
+.partner-visual>img{max-width:100%;max-height:100%;object-fit:contain}
+@media(max-width:600px){
+ .access-layout{grid-template-columns:1fr;gap:7px}
+ .access-layout .card{padding:10px 12px}
+ .access-layout .access-card h1{font-size:23px;margin:2px 0 4px}
+ .access-layout address{font-size:13px}
+ .access-layout .contact-actions{margin-top:7px}
+ .access-layout .access-facts span{font-size:9px;padding:6px 4px}
+ .access-layout .access-facts strong{font-size:10px}
+ .access-layout h2{font-size:14px}
+}
+@media(max-height:650px) and (max-width:600px){
+ body[data-page=infos][data-info-tab=access] main#main{padding-top:4px;padding-bottom:4px}
+ body[data-page=infos][data-info-tab=access] .access-layout .card{padding:7px 10px}
+ body[data-page=infos][data-info-tab=access] .access-layout .access-card h1{font-size:20px}
+ body[data-page=infos][data-info-tab=access] .access-layout .info-multiline{font-size:11px}
+ body[data-page=infos][data-info-tab=access] .access-layout .access-facts{margin-top:5px}
+}
+.sponsor-grid{grid-template-columns:repeat(12,minmax(0,1fr));column-gap:5px}
+.sponsor-grid>.sponsor-logo:nth-child(n){grid-column:span 2}
+.sponsor-grid>.sponsor-logo:nth-child(7){grid-column:2/span 2}
+.sponsor-grid>.sponsor-logo:nth-child(8){grid-column:4/span 2}
+.sponsor-grid>.sponsor-logo:nth-child(9){grid-column:6/span 2}
+.sponsor-grid>.sponsor-logo:nth-child(10){grid-column:8/span 2}
+.sponsor-grid>.sponsor-logo:nth-child(11){grid-column:10/span 2}
+@media(max-height:650px) and (max-width:600px){
+ body[data-page=infos][data-info-tab=access] .access-layout h1{line-height:1.1}
+ body[data-page=infos][data-info-tab=access] .access-layout h2{line-height:1.2}
+ body[data-page=infos][data-info-tab=access] .access-layout .access-facts span{line-height:1.15;padding:5px 4px}
+ body[data-page=infos][data-info-tab=access] .access-layout .contact-actions .button{min-height:30px;padding:5px}
+}
+
+body[data-page=administrateur] .club-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
