@@ -1,4 +1,4 @@
-import * as api from './api.js?v=20261206-club-faq-1';
+import * as api from './api.js?v=20261206-urban-link-1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let managerWatch;
 export async function accessManager(backend,main,isCurrent,logout){
