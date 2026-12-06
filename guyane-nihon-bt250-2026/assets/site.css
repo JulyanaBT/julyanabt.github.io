@@ -384,3 +384,22 @@ body[data-page=administrateur] .main-nav{display:none}
 }
 
 body[data-page=administrateur] .club-tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* Sponsor descriptions and direct social contacts. */
+.partner-card>div>p{text-align:justify;hyphens:auto;overflow-wrap:break-word}
+.partner-card .sponsor-contacts{display:flex;flex-direction:column;align-items:flex-start;gap:7px;min-width:0}
+.partner-card .sponsor-contacts .button{max-width:100%;font-size:12px;padding:8px 10px;min-height:36px}
+.partner-card .sponsor-whatsapp{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;background:#128c4a;color:#fff;border:1px solid #087438;border-radius:9px;font-weight:750;box-shadow:0 2px 0 #096d3a}
+.partner-card .sponsor-whatsapp:hover{background:#087438}
+.partner-card .sponsor-whatsapp svg{width:20px;height:20px;flex-shrink:0}
+.partner-card .sponsor-whatsapp span{white-space:nowrap}
+.partner-card .sponsor-instagram{overflow-wrap:anywhere;white-space:normal;text-align:left}
+@media(max-width:420px){.partner-card .sponsor-contacts .button{font-size:11px;padding:8px}.partner-card .sponsor-whatsapp{gap:5px}}
+@media(max-width:600px){
+ .partner-card{grid-template-columns:1fr;gap:10px}
+ .partner-card .partner-visual{width:100%;height:72px;max-width:180px;margin:0 auto}
+ .partner-card>div{min-width:0}
+ .partner-card .sponsor-contacts{align-items:stretch}
+ .partner-card .sponsor-contacts .button{width:100%;font-size:12px;justify-content:center;text-align:center}
+ .partner-card p{font-size:13px;line-height:1.55}
+}
