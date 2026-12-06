@@ -1,9 +1,9 @@
-import {movePlannedMatch} from './planning.js?v=20261206-sponsors-1';
-import {courtTimeline} from './court-timeline.js?v=20261206-sponsors-1';
-import {mountScoreEditor,setTitle} from './scoring.js?v=20261206-sponsors-1';
-import {practicalView,infoEditor,cateringView,infoData} from './practical.js?v=20261206-sponsors-1';
-import {LABELS,name,emptyState,formula,prepareDraw,fixtures,tournament,ranking,refLabel,time,schedule,scoreResult,canCorrect,demoState,randomize} from './tournament.js?v=20261206-sponsors-1';
-import * as api from './api.js?v=20261206-sponsors-1';
+import {movePlannedMatch} from './planning.js?v=20261206-sponsors-2';
+import {courtTimeline} from './court-timeline.js?v=20261206-sponsors-2';
+import {mountScoreEditor,setTitle} from './scoring.js?v=20261206-sponsors-2';
+import {practicalView,infoEditor,cateringView,infoData} from './practical.js?v=20261206-sponsors-2';
+import {LABELS,name,emptyState,formula,prepareDraw,fixtures,tournament,ranking,refLabel,time,schedule,scoreResult,canCorrect,demoState,randomize} from './tournament.js?v=20261206-sponsors-2';
+import * as api from './api.js?v=20261206-sponsors-2';
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const button=(text,action,cls='light',attrs='')=>`<button class="button ${cls}" data-action="${action}" ${attrs}>${text}</button>`;
 let live=emptyState(),revision=0,demo=null,division='H',page='accueil',matchTab='chrono',adminTab='equipes',loaded=false,busy=false,error='',manager=false,personal=false,timer,toastTimer;

@@ -403,3 +403,9 @@ body[data-page=administrateur] .club-tabs{grid-template-columns:repeat(4,minmax(
  .partner-card .sponsor-contacts .button{width:100%;font-size:12px;justify-content:center;text-align:center}
  .partner-card p{font-size:13px;line-height:1.55}
 }
+
+/* Instagram identity and complete sponsor marks. */
+.partner-card .sponsor-instagram{color:#fff;background:linear-gradient(115deg,#f9a539 0%,#e33975 42%,#9f36b8 72%,#6358d5 100%);border:1px solid #b33794;border-radius:9px;font-weight:750;box-shadow:0 2px 0 #85348a;text-shadow:0 1px 1px #0005}
+.partner-card .sponsor-instagram:hover{filter:brightness(.94)}
+.sponsor-grid .sponsor-10{padding:1px 2px;overflow:visible}
+.sponsor-grid .sponsor-10 svg{min-width:0;max-width:100%;max-height:100%;overflow:visible;flex:0 1 auto}
