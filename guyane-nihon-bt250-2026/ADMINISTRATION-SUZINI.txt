@@ -18,3 +18,5 @@ Matchs/paiements/infos : fonctionnalités du tournoi maintenues dans l’adminis
 Sauvegardes : export complet JSON, export des équipes CSV, import contrôlé d’une sauvegarde et restauration des 25 versions précédentes. Confirmation avant remplacement du tournoi.
 
 Contrôles effectués : séparation administrateur/gestionnaire/visiteur, suspension serveur, lecture/écriture des gestionnaires invités, activation d’un nouveau compte, rattachement d’un compte existant, usage unique du lien, protection des fonctions de mot de passe initial, maintenance et restauration. Tests de données annulés en transaction ; tests d’interface dans une copie locale.
+
+Correction demandée ensuite : l’accès organisateur standard est de nouveau accessible par le mot de passe club seul et mémorisé par appareil. L’accès administrateur reste personnel par e-mail/mot de passe et réservé au compte autorisé. Les comptes personnels invités restent une option, avec connexion dédiée #organisation/compte. La suspension de l’espace Club et les limites des droits organisateurs sont appliquées aux deux modes.

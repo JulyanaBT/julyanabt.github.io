@@ -1,4 +1,4 @@
-import * as api from './api.js?v=20261206-admin-2';
+import * as api from './api.js?v=20261206-club-password-1';
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let managerWatch;
 export async function accessManager(backend,main,isCurrent,logout){
@@ -26,7 +26,7 @@ export async function accessManager(backend,main,isCurrent,logout){
  row.querySelector('[data-toggle]').onclick=()=>run({action:'update',user_id:a.user_id,event_ids:['20261206-0000-4000-8000-000000000006'],enabled:!a.enabled});
  const remove=row.querySelector('[data-delete]');remove.textContent=a.auth_user_id?'Supprimer le compte':'Supprimer l’invitation';remove.disabled=!!a.protected;
  remove.onclick=()=>{const message=a.auth_user_id?'Supprimer définitivement le compte '+(a.email||a.display_name)+' et tous ses accès JulyanaBT ? Son e-mail sera libéré. Cette action est irréversible.':'Supprimer cette invitation en attente ?';if(confirm(message))run(a.auth_user_id?{action:'delete_account',auth_user_id:a.auth_user_id,confirm:true}:{action:'delete',user_id:a.user_id});};
- const b=row.querySelector('[data-share]');if(b)b.onclick=async()=>{if(a.activated_at){const area=document.createElement('div');row.append(area);const link=document.createElement('a');link.className='button';link.target='_blank';link.rel='noopener';link.textContent='Partager Mon compte sur WhatsApp ↗';link.href='https://wa.me/?text='+encodeURIComponent('Ton espace Mon compte pour Guyane Nihon – Open BT250 2026 : https://julyanabt.fr/guyane-nihon-bt250-2026/#organisation');area.append(link);return;}b.disabled=true;try{const r=await backend.access({action:'renew_simple',user_id:a.user_id});const area=document.createElement('div');row.append(area);share(r,area);}catch(e){row.querySelector('[role="status"]').textContent=e.message;}finally{b.disabled=false;}};
+ const b=row.querySelector('[data-share]');if(b)b.onclick=async()=>{if(a.activated_at){const area=document.createElement('div');row.append(area);const link=document.createElement('a');link.className='button';link.target='_blank';link.rel='noopener';link.textContent='Partager Mon compte sur WhatsApp ↗';link.href='https://wa.me/?text='+encodeURIComponent('Ton espace Mon compte pour Guyane Nihon – Open BT250 2026 : https://julyanabt.fr/guyane-nihon-bt250-2026/#organisation/compte');area.append(link);return;}b.disabled=true;try{const r=await backend.access({action:'renew_simple',user_id:a.user_id});const area=document.createElement('div');row.append(area);share(r,area);}catch(e){row.querySelector('[role="status"]').textContent=e.message;}finally{b.disabled=false;}};
  });
 
 

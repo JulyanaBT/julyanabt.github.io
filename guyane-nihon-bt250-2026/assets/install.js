@@ -1,4 +1,4 @@
-const BUILD='20261206-admin-2';
+const BUILD='20261206-club-password-1';
 const PREFIX='nihon-2026-install-';
 const offered=document.getElementById('install-offer');
 const guide=document.getElementById('install-guide');
