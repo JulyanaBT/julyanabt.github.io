@@ -424,3 +424,13 @@ body[data-page=administrateur] .club-tabs{grid-template-columns:repeat(4,minmax(
 
 /* Twelve partners, six on each of the two rows. */
 .sponsor-grid>.sponsor-logo:nth-child(n){grid-column:span 2}
+
+/* Thirteen partners on two centered rows. */
+.sponsor-grid{grid-template-columns:repeat(14,minmax(0,1fr))}
+.sponsor-grid>.sponsor-logo:nth-child(n){grid-column:span 2}
+.sponsor-grid>.sponsor-logo:nth-child(8){grid-column:2/span 2}
+.sponsor-grid>.sponsor-logo:nth-child(9){grid-column:4/span 2}
+.sponsor-grid>.sponsor-logo:nth-child(10){grid-column:6/span 2}
+.sponsor-grid>.sponsor-logo:nth-child(11){grid-column:8/span 2}
+.sponsor-grid>.sponsor-logo:nth-child(12){grid-column:10/span 2}
+.sponsor-grid>.sponsor-logo:nth-child(13){grid-column:12/span 2}
