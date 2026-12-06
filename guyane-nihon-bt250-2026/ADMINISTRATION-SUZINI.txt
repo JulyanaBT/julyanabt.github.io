@@ -1,0 +1,20 @@
+Administration Guyane Nihon — adaptation Suzini étapes 3 et 4
+6 décembre 2026
+
+Accès discret : logo Jul’Yana dans Infos → Accès. Le logo d’en-tête public renvoie à JulyanaBT. Bandeau administrateur rouge ; espace organisateur distinct.
+
+Gestionnaires : modèle Suzini avec invitations personnelles utilisables une fois, expiration 7 jours, nom de suivi, partage/copie, activation par e-mail, rattachement d’un compte JulyanaBT existant sans changement de son mot de passe, suspension/réactivation, suppression et protection du compte administrateur. Suivi d’ouverture, activation, activité et historique disponible. La création d’un lien n’envoie aucun message automatiquement.
+
+Mon compte : connexion par e-mail/mot de passe, session mémorisée, modification de l’e-mail et du mot de passe avec vérification du mot de passe actuel.
+
+Maintenance : masquage par rubrique publique et suspension de l’espace organisateur ; prévisualisation pour les comptes autorisés. Contrôle serveur des droits et de la suspension.
+
+Tirages : préparation, publication/masquage et réinitialisation d’une épreuve avec confirmation explicite. Résultats/horaires retirés uniquement après confirmation. Les équipes et paiements restent présents ; historique récupérable.
+
+Équipes : modification des identités, classements de décembre et licences ; ajout/import après retrait du tirage ; retrait en corbeille et restauration ; publication/masquage.
+
+Matchs/paiements/infos : fonctionnalités du tournoi maintenues dans l’administration. Quatre terrains 1–2 messieurs et 3–4 dames, horaires fixes sans lancement. Les adaptations sportives validées priment sur les formules Suzini.
+
+Sauvegardes : export complet JSON, export des équipes CSV, import contrôlé d’une sauvegarde et restauration des 25 versions précédentes. Confirmation avant remplacement du tournoi.
+
+Contrôles effectués : séparation administrateur/gestionnaire/visiteur, suspension serveur, lecture/écriture des gestionnaires invités, activation d’un nouveau compte, rattachement d’un compte existant, usage unique du lien, protection des fonctions de mot de passe initial, maintenance et restauration. Tests de données annulés en transaction ; tests d’interface dans une copie locale.

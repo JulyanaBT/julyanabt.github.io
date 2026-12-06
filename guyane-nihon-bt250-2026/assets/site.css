@@ -475,3 +475,38 @@ body[data-page=administrateur] .club-tabs{grid-template-columns:repeat(4,minmax(
 .payment-row>div:first-child{min-width:0}.payment-row strong{font-size:12px;overflow-wrap:anywhere}
 .payment-row small{font-size:10px}
 @media(max-width:420px){.payment-card{padding:10px}.payment-row{gap:5px}.payment-methods button{min-height:32px;padding:5px 6px;font-size:10px}.payment-controls{gap:4px}.payment-controls .euro-dot{width:28px;height:28px;min-height:28px;flex-basis:28px}.match-list-card>header{font-size:9px}}
+
+/* Personal administration follows the Suzini red identity. */
+html[data-header-theme=admin] .site-header{background:#a51d31;border-color:#7a1222;color:#fff}
+html[data-header-theme=admin] .brand-row{background:linear-gradient(120deg,#89162a,#bd253d)}
+html[data-header-theme=admin] .brand,html[data-header-theme=admin] .brand strong{color:#fff}
+html[data-header-theme=admin] .brand span{color:#ffe0a6}
+html[data-header-theme=admin] .site-header .julyana,html[data-header-theme=admin] .organizer-logo{background:#fff;border-radius:50%}
+.access-layout .access-admin-link{display:flex;justify-content:center;align-items:center;width:27px;height:24px;min-height:24px;justify-self:end;margin-left:auto;padding:2px;border:0;background:transparent;opacity:.65;border-radius:4px}
+.access-layout .access-admin-link:hover,.access-layout .access-admin-link:focus-visible{opacity:1;outline:1px solid #5b8074}
+.access-admin-link img{display:block;width:23px;height:20px;object-fit:contain}
+.full-admin-tabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px}
+.full-admin-tabs button{min-width:0;min-height:32px;padding:6px 2px;font-size:11px;line-height:1.2}
+.full-admin-tabs button[aria-pressed=true]{background:#a51d31;color:#fff;border-color:#8a1425}
+.admin-card{margin:0 0 10px;padding:15px;min-width:0}
+.admin-card h1,.admin-card h2{font-size:21px;margin:0 0 9px}
+.admin-card p{font-size:13px;line-height:1.45}
+.admin-tools-actions,.admin-card-title,.admin-actions{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0 12px}
+.admin-tools-actions .button,.admin-actions button,.admin-card button,.organizer-logout button{font-size:12px;min-height:34px;padding:7px 10px}
+.admin-card button,.organizer-logout button{border:1px solid #becfc8;border-radius:8px;background:#fff;color:var(--navy);font-weight:750;cursor:pointer}
+.admin-card button.danger,.admin-card .danger{color:#a51d31;border-color:#d3979f}
+.maintenance-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;border:0;padding:0;margin:10px 0}
+.maintenance-tile{display:flex;align-items:center;gap:8px;padding:11px 8px;border:1px solid #c9d8d1;border-radius:9px;font-size:13px;margin:6px 0;cursor:pointer}
+.maintenance-tile:has(input:checked){background:#ffe5e8;border-color:#cb7f8e}
+.maintenance-tile input{width:17px;height:17px;accent-color:#a51d31}
+.manager-list{display:grid;gap:10px}.manager-item{padding:12px;border:1px solid #c5d8ce;border-radius:11px;background:#fff;min-width:0}
+.manager-item h2{font-size:16px;margin:0 0 5px;overflow-wrap:anywhere}.manager-item p{margin:6px 0;overflow-wrap:anywhere}.manager-heading{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap}
+.manager-state{font-size:10px;padding:3px 6px;border-radius:8px;background:#fff0bf}.manager-state.ready{background:#dff0e5;color:#226441}
+.manager-item summary{font-size:12px}.manager-item dl{display:grid;grid-template-columns:1fr 1fr;font-size:11px;gap:4px}.manager-item dd{margin:0}
+#admin-access-panel input:not([type=checkbox]){width:100%;max-width:100%;min-height:38px;border:1px solid #b5c8bf;border-radius:7px;padding:7px;font-size:13px}
+#simple-invite label{display:grid;gap:6px;margin:10px 0}#simple-invite small{font-size:12px}#invite-result{overflow-wrap:anywhere}#invite-result>*{margin-bottom:8px}
+.history-list{display:grid;gap:8px}.history-list article{display:flex;justify-content:space-between;align-items:center;gap:8px;border-bottom:1px solid #dfe9e3;padding:8px 0}
+.history-list small{display:block;font-size:11px;margin-top:3px}.history-list .button{font-size:11px;padding:6px 8px;min-height:32px}
+.club-toolbar>div{display:flex;gap:5px}.maintenance-notice>span{font-size:36px}
+@media(max-height:650px) and (max-width:600px){body[data-page=infos][data-info-section=access] .access-layout .access-admin-link{min-height:24px;padding:2px;width:27px}}
+.club-team-actions{display:flex;align-items:center;gap:4px;flex-shrink:0}.club-team-actions .button{font-size:11px;padding:5px 8px;min-height:31px}.club-team-actions details{position:relative}.club-team-actions summary{padding:1px 5px;font-size:20px;line-height:24px;list-style:none;cursor:pointer}.club-team-actions details[open]>.button{position:absolute;right:0;top:30px;z-index:3;box-shadow:0 3px 8px #0002;background:#fff;color:#a51d31}
