@@ -7,7 +7,7 @@ Démonstration sans effet sur les vraies données : #demo.
 
 ACCÈS
 Le nouveau mot de passe organisateur fourni séparément est actif, vérifié côté serveur et mémorisé par appareil pendant 30 jours. Les anciens appareils doivent se reconnecter. Aucun mot de passe n’est écrit dans les fichiers publics.
-L’administration utilise votre compte personnel JulyanaBT existant. Les gestionnaires personnels de cet événement s’invitent depuis Administration > Accès. L’invitation expire après sept jours et ne s’utilise qu’une fois. Aucun message n’est envoyé automatiquement.
+L’administration utilise uniquement votre compte personnel JulyanaBT existant. L’organisation utilise un seul mot de passe partagé. Les invitations personnelles de gestionnaires sont retirées. Bandeau jaune en organisation, rouge en administration.
 
 AVANT LA SOIRÉE
 Les inscriptions du public arrivent dans Joueurs, sans présence et sans paiement confirmé.
@@ -19,7 +19,7 @@ SUR PLACE
 2. À partir de quatre présents, préparer les deux premiers tours dans Matchs.
 3. Commencer les rencontres puis saisir les scores. La validation recalcule le classement.
 4. Après au moins un nouveau résultat, préparer le tour suivant.
-5. En cas d’arrivée ou de départ, adapter la présence. Si nécessaire, réorganiser les tours entièrement en attente ; les tours déjà commencés restent conservés.
+5. En cas d’arrivée ou de départ, adapter la présence. Les arrivants tardifs reçoivent un crédit de répartition égal à la moyenne des présents depuis le début : ils ne rattrapent pas leurs matchs manqués. Ce crédit ne crée aucun résultat, point ou bonus. Pour adapter une composition en attente, échanger automatiquement les joueurs entre terrains et banc. Les matchs commencés restent conservés.
 6. À la fin, terminer tous les matchs puis clôturer la soirée.
 
 RÈGLES CONSERVÉES
@@ -29,10 +29,18 @@ Victoire 2 points match, défaite 1. Dix meilleurs résultats retenus par points
 
 SAUVEGARDES ET ÉDITIONS
 Corbeille avec restauration pour les joueurs sans historique. Un joueur déjà programmé est conservé : signalez son départ.
-Administration : export JSON, joueurs CSV, historique des 25 versions, restauration et maintenance par rubrique. Une réinitialisation conserve joueurs et paiements.
-Un conflit d’enregistrement entre appareils est bloqué : actualisez avant de recommencer. Une saisie ouverte n’est pas écrasée par l’actualisation automatique.
+Administration : export JSON, joueurs CSV, historique des 25 versions, restauration et maintenance par rubrique. Les remises à zéro (matchs, présences, joueurs, paramètres ou tout) sont réservées à l’administrateur, avec confirmation et version récupérable. Supprimer les joueurs exige d’abord une programmation vide.
+Les changements sont diffusés en direct, avec actualisation de secours. Un conflit d’enregistrement entre appareils est bloqué : actualisez avant de recommencer. Une saisie ouverte n’est pas écrasée par l’actualisation automatique.
 Le mode installé nécessite toujours Internet pour les données partagées. Il ne conserve pas de résultats périmés en cache.
 
 PRÉSENTATION ÉTAPE 5
 Cadre inspiré de l’étape 4 avec les couleurs turquoise et orange, 5 cerclé et nouvelle icône Suzini ⑤. Le bandeau des sponsors reste fixe en bas ; les longues rubriques défilent au-dessus. Les contacts WhatsApp sont réunis sur une page, avec Eliana au +33 7 67 99 65 24.
 Sur un raccourci iPhone déjà installé, l’ancienne icône peut rester mémorisée : retirez le raccourci puis ajoutez à nouveau le site depuis Safari pour obtenir le logo de l’étape 5.
+
+NAVIGATION ET LECTURE
+Inscription et Paiement : deux sous-onglets, paiement accessible après inscription ou au retour.
+Matchs : Programme / Classement / Statistiques occupent toute la largeur. Programme : en cours et à venir, puis terminés.
+Classement : cartes dès l’inscription, victoires et défaites côte à côte, marqués/encaissés, bonus et différence, médailles pendant la soirée, ex æquo conservés.
+Statistiques : quatre compteurs globaux, sélection d’un joueur, taux de participation et taux de victoires distincts, tableau avec/contre.
+Infos : six boutons sur deux lignes, dont Restauration. Règlement détaillé FR/PT, résumé/complet, paragraphes justifiés.
+Pas de case d’acceptation d’affichage : la mention et le droit d’opposition auprès de l’organisation figurent dans le règlement.

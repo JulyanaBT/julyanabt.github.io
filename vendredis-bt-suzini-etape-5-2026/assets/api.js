@@ -14,3 +14,6 @@ export async function initPersonal(){let remembered=false;try{remembered=!!local
 export async function signup(email,password){const c=await auth();const {data,error}=await c.auth.signUp({email,password,options:{emailRedirectTo:location.origin+location.pathname}});if(error)throw Error(error.message);return !!data.session;}
 
 export const mail=(action='status',data={})=>call(action,data,null,'americano_e5_mail_manage');
+
+let realtimeClient=null;
+export async function subscribe(onChange,onStatus){const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/+esm');realtimeClient=createClient(BASE,KEY,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false}});const channel=realtimeClient.channel('americano-e5-live').on('postgres_changes',{event:'UPDATE',schema:'public',table:'americano_e5_changes'},onChange).subscribe(onStatus);return ()=>realtimeClient.removeChannel(channel);}

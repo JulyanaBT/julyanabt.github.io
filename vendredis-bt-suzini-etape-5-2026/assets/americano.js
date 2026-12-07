@@ -11,9 +11,35 @@ export function history(players,matches){const stats=new Map(players.map(p=>[p.i
  for(const team of [m.teamA,m.teamB]){const k=pair(...team);partners.set(k,(partners.get(k)||0)+1);}
  for(const a of m.teamA)for(const b of m.teamB){const k=pair(a,b);opponents.set(k,(opponents.get(k)||0)+1);}}
  return {stats,partners,opponents};}
-export function buildRound(state,number,rng=Math.random){const {stats,partners,opponents}=history(state.players,state.matches);
+// Le crédit de rotation sert uniquement à répartir les places sur les terrains.
+export function initializeRotation(s){
+ const first=rounds(s.matches)[0],initialIds=new Set(first?[...first.bench,...first.matches.flatMap(m=>[...m.teamA,...m.teamB])]:s.players.filter(p=>p.active).map(p=>p.id));
+ for(const p of s.players)if(initialIds.has(p.id)&&p.rotationInitial===undefined){p.rotationInitial=true;p.rotationOffset=0;p.rotationEntered=true;}
+}
+export function setPresence(s,id,active){const p=s.players.find(x=>x.id===id);if(!p)throw Error('Joueur introuvable.');
+ if(active&&!p.active){initializeRotation(s);if(s.matches.length){const h=history(s.players,s.matches),cohort=s.players.filter(x=>x.id!==id&&x.active&&x.rotationInitial),reference=cohort.length?cohort:s.players.filter(x=>x.id!==id&&x.active);
+ const mean=reference.length?reference.reduce((n,x)=>n+h.stats.get(x.id).played+(Number(x.rotationOffset)||0),0)/reference.length:0;
+ p.rotationOffset=Math.max(Number(p.rotationOffset)||0,mean-(h.stats.get(id)?.played||0));p.rotationInitial=p.rotationInitial===true;p.rotationEntered=true;}
+ else {p.rotationOffset=0;p.rotationEntered=true;p.rotationInitial=true;}}
+ p.active=active;
+}
+export function nicknameKey(v){return String(v||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+export function suggestedNickname(players,first,last,exceptId=''){const name=String(first||'').trim().replace(/\s+/g,' '),surname=String(last||'').trim();if(!name||!surname)return '';const base=name.charAt(0).toLocaleUpperCase('fr')+name.slice(1)+' '+surname.charAt(0).toLocaleUpperCase('fr');let candidate=base,n=2;const used=new Set(players.filter(p=>p.id!==exceptId).map(p=>nicknameKey(p.nickname)));while(used.has(nicknameKey(candidate)))candidate=base+' '+n++;return candidate;}
+export function swapComposition(s,id,chosen){const target=s.matches.find(m=>m.id===id);if(!target||target.status!=='pending')throw Error('Cette rencontre a déjà commencé.');const tour=s.matches.filter(m=>m.round===target.round),pool=new Set([...tour.flatMap(m=>[...m.teamA,...m.teamB]),...target.bench]);
+ if(chosen.length!==4||new Set(chosen).size!==4||chosen.some(x=>!pool.has(x)))throw Error('Choisissez quatre joueurs différents de ce tour, terrains ou banc.');
+ for(let slot=0;slot<4;slot++){const old=[...target.teamA,...target.teamB][slot],replacement=chosen[slot];if(old===replacement)continue;
+ if(tour.some(m=>m.status!=='pending'&&[...m.teamA,...m.teamB].some(x=>x===old||x===replacement)))throw Error('Cet échange toucherait un match déjà commencé.');
+ const swap=x=>x===old?replacement:x===replacement?old:x;for(const m of tour){m.teamA=m.teamA.map(swap);m.teamB=m.teamB.map(swap);m.bench=m.bench.map(swap);}}
+ validateState(s);
+}
+export function playerStatistics(s,id){const rows=ranking(s),row=rows.find(p=>p.id===id);if(!row)return null;const counts=new Map(s.players.filter(p=>p.id!==id).map(p=>[p.id,{id:p.id,nickname:p.nickname,with:0,against:0}]));
+ for(const m of s.matches){const side=m.teamA.includes(id)?m.teamA:m.teamB.includes(id)?m.teamB:null;if(!side)continue;for(const p of side)if(counts.has(p))counts.get(p).with++;for(const p of side===m.teamA?m.teamB:m.teamA)if(counts.has(p))counts.get(p).against++;}
+ return {...row,participation:row.activeTurns?Math.round(row.matches/row.activeTurns*100):0,relations:[...counts.values()].sort((a,b)=>a.nickname.localeCompare(b.nickname,'fr',{numeric:true,sensitivity:'base'}))};
+}
+export function resetRotationState(s){for(const p of s.players){delete p.rotationInitial;delete p.rotationOffset;delete p.rotationEntered;}}
+export function buildRound(state,number,rng=Math.random){initializeRotation(state);for(const p of state.players.filter(p=>p.active&&!p.rotationEntered)){p.active=false;setPresence(state,p.id,true);}const {stats,partners,opponents}=history(state.players,state.matches);
  // Shuffle before stable sorting: equal-priority players have a fair random order.
- const active=shuffled(state.players.filter(p=>p.active),rng).sort((a,b)=>stats.get(a.id).played-stats.get(b.id).played||stats.get(b.id).bench-stats.get(a.id).bench);
+ const active=shuffled(state.players.filter(p=>p.active),rng).sort((a,b)=>(stats.get(a.id).played+(Number(a.rotationOffset)||0))-(stats.get(b.id).played+(Number(b.rotationOffset)||0))||stats.get(b.id).bench-stats.get(a.id).bench);
  const count=Math.min((state.settings.courts||2)*4,Math.floor(active.length/4)*4);
  if(count<4)throw Error('Il faut au moins 4 joueurs présents pour préparer les rotations.');
  const selected=active.slice(0,count).map(p=>p.id),bench=active.slice(count).map(p=>p.id);
@@ -40,7 +66,7 @@ export function ranking(s){const map=new Map(s.players.map(p=>[p.id,{id:p.id,nic
  const rows=[...map.values()];for(const r of rows){const best=[...r.results].sort((a,b)=>b.points-a.points||b.diff-a.diff||b.scored-a.scored).slice(0,10);r.counted=best.length;r.points=best.reduce((n,x)=>n+x.points,0);r.scored=best.reduce((n,x)=>n+x.scored,0)+r.bonus;r.conceded=best.reduce((n,x)=>n+x.conceded,0);r.diff=r.scored-r.conceded;r.rate=r.matches?Math.round(r.wins/r.matches*100):0;}
  rows.sort((a,b)=>b.points-a.points||b.diff-a.diff||b.scored-a.scored||a.nickname.localeCompare(b.nickname,'fr',{sensitivity:'base',numeric:true}));
  let rank=0;rows.forEach((r,i)=>{const prev=rows[i-1];if(!prev||r.points!==prev.points||r.diff!==prev.diff||r.scored!==prev.scored)rank=i+1;r.rank=rank;});return rows;}
-export function validateState(s){if(s.event!==EVENT||!Array.isArray(s.players)||!Array.isArray(s.matches)||!s.settings||!Array.isArray(s.trash))throw Error('Ce fichier ne correspond pas à cet Americano.');const ids=new Set(),nicks=new Set();for(const p of s.players){if(!p.id||ids.has(p.id)||!p.nickname||nicks.has(p.nickname.toLocaleLowerCase('fr')))throw Error('Joueur ou surnom invalide / en double.');ids.add(p.id);nicks.add(p.nickname.toLocaleLowerCase('fr'));}
+export function validateState(s){if(s.event!==EVENT||!Array.isArray(s.players)||!Array.isArray(s.matches)||!s.settings||!Array.isArray(s.trash))throw Error('Ce fichier ne correspond pas à cet Americano.');const ids=new Set(),nicks=new Set();for(const p of s.players){if(!p.id||ids.has(p.id)||!p.nickname||nicks.has(nicknameKey(p.nickname)))throw Error('Joueur ou surnom invalide / en double.');ids.add(p.id);nicks.add(nicknameKey(p.nickname));}
  for(const r of rounds(s.matches)){const playing=r.matches.flatMap(m=>[...m.teamA,...m.teamB]);if(new Set(playing).size!==playing.length||r.bench.some(id=>playing.includes(id)))throw Error('Un joueur apparaît plusieurs fois dans le même tour.');if(new Set(r.matches.map(m=>m.court)).size!==r.matches.length)throw Error('Deux matchs sur le même terrain.');for(const id of [...playing,...r.bench])if(!ids.has(id))throw Error('Un joueur du programme est introuvable.');}
  for(const m of s.matches)if(m.status==='completed')validateScore(m.scoreA,m.scoreB);return true;}
 export function demoState(){const s=emptyState();s.players=['Mango','Ti Punch','Lagon','Soleil','Papaye','Colibri','Maracuja','Coco','Hibiscus','Awara','Touloulou','Wassaï'].map((nickname,i)=>({id:uid(),nickname,firstName:'Démo',lastName:String(i+1),active:true,paid:i%3===0,paymentMethod:i%3===0?'cash':'',source:'demo'}));generateInitial(s);for(const m of s.matches.filter(m=>m.round===1))setScore(s,m.id,8,4);return s;}
