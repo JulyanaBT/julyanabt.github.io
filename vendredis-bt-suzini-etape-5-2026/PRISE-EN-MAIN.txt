@@ -1,0 +1,34 @@
+AMERICANO · ÉTAPE 5 · VENDREDI 11 DÉCEMBRE 2026
+
+Site : https://julyanabt.fr/vendredis-bt-suzini-etape-5-2026/
+Organisation : même adresse suivie de #organisation (ou logo TC Suzini en haut à droite).
+Administration personnelle : #administrateur (ou logo Jul’Yana dans Infos > Accès).
+Démonstration sans effet sur les vraies données : #demo.
+
+ACCÈS
+Le mot de passe organisateur reprend celui du tournoi Guyane Nihon du 6 décembre, vérifié côté serveur et mémorisé par appareil pendant 30 jours. Aucun mot de passe n’est écrit dans les fichiers publics.
+L’administration utilise votre compte personnel JulyanaBT existant. Les gestionnaires personnels de cet événement s’invitent depuis Administration > Accès. L’invitation expire après sept jours et ne s’utilise qu’une fois. Aucun message n’est envoyé automatiquement.
+
+AVANT LA SOIRÉE
+Les inscriptions du public arrivent dans Joueurs, sans présence et sans paiement confirmé.
+Le joueur règle 10 € via la boutique SumUp du TC Suzini ou sur place. L’organisation confirme le paiement avec CB, Espèces ou En ligne après contrôle.
+Le groupe WhatsApp, l’adresse et les contacts reprennent Suzini étape 4. La restauration est Breizh Kayenn au Passing Shot Kafé, dès 19 h. Les matchs commencent à 18 h, heure de Guyane.
+
+SUR PLACE
+1. Signaler Présent pour les joueurs arrivés.
+2. À partir de quatre présents, préparer les deux premiers tours dans Matchs.
+3. Commencer les rencontres puis saisir les scores. La validation recalcule le classement.
+4. Après au moins un nouveau résultat, préparer le tour suivant.
+5. En cas d’arrivée ou de départ, adapter la présence. Si nécessaire, réorganiser les tours entièrement en attente ; les tours déjà commencés restent conservés.
+6. À la fin, terminer tous les matchs puis clôturer la soirée.
+
+RÈGLES CONSERVÉES
+Deux terrains. Partenaires changeants. Priorité au moindre nombre de matchs programmés, puis au plus grand nombre de passages au banc. Pondérations historiques : répétition de partenaire 1000, adversaire 120. Recherche de 1500 compositions.
+Un set de 12 points, sans score nul enregistré. Contrôle du score de 0 à 99 comme dans l’ancien Americano.
+Victoire 2 points match, défaite 1. Dix meilleurs résultats retenus par points match, différence puis points marqués. Bonus historique de 2 points de jeu par tour actif programmé, banc compris, ajouté après la sélection des dix résultats. Aucun bonus aux points match.
+
+SAUVEGARDES ET ÉDITIONS
+Corbeille avec restauration pour les joueurs sans historique. Un joueur déjà programmé est conservé : signalez son départ.
+Administration : export JSON, joueurs CSV, historique des 25 versions, restauration et maintenance par rubrique. Une réinitialisation conserve joueurs et paiements.
+Un conflit d’enregistrement entre appareils est bloqué : actualisez avant de recommencer. Une saisie ouverte n’est pas écrasée par l’actualisation automatique.
+Le mode installé nécessite toujours Internet pour les données partagées. Il ne conserve pas de résultats périmés en cache.

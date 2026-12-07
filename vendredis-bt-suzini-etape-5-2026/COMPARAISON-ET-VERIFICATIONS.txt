@@ -1,0 +1,24 @@
+COMPARAISON ET VÉRIFICATIONS — 7 DÉCEMBRE 2026
+
+Sources comparées : dépôt actuel JulyanaBT/portesouvertes2026 (Americano de la rentrée), Suzini étapes 3 et 4, site Guyane Nihon du 6 décembre et ses adaptations validées.
+
+CONSERVÉ DE L’AMERICANO
+Inscription individuelle avec surnom, arrivées et départs, deux terrains, banc, deux premiers tours préparés ensemble, génération suivante après un résultat supplémentaire, pondérations de partenaires/adversaires, classement et statistiques individuels, bonus et dix meilleurs résultats, lien de paiement SumUp.
+
+ADAPTÉ DES DERNIERS TOURNOIS
+Navigation mobile avec accès rapides ; accueil compact ; restauration distincte ; sous-onglets Accès/Règlement/Flyer/Contacts/Partenaires ; règlement français/portugais résumé/complet ; agrandissement des logos et affiches ; ajout à l’écran d’accueil et mise à jour ; accès organisateur par logo et mot de passe mémorisé ; compte administrateur personnel ; invitations de gestionnaires ; suivi CB/espèces/en ligne ; corbeille ; FAQ/Tuto contextuel ; import CSV ; sauvegardes/historique/restauration ; maintenance ; contrôle des écritures simultanées ; séparation données publiques/privées ; démo locale sans données réelles.
+
+NON TRANSFÉRÉ CAR INCOMPATIBLE
+Paires fixes, doubles hommes/dames séparés, têtes de série FFT, classements de décembre et licences obligatoires, tableaux de finales et matchs de poules, formats en plusieurs sets, repos 30/60 minutes, horaire fixe à 8 h et quatre terrains. Pas de liste d’attente pour une soirée sans limite de places. Aucun sponsor ou lot du tournoi Guyane Nihon transféré sans pertinence pour Suzini.
+
+VÉRIFICATIONS
+9 tests automatisés du moteur : compositions uniques, nombre de terrains, banc, équilibre de jeu à 20 joueurs, génération conditionnée, arrivée/départ et réorganisation, lancement sans chevauchement, bonus et dix meilleurs résultats, égalités et correction de score.
+Tests en base annulés en transaction : inscription, anti-doublon, idempotence, non-exposition des noms/paiements, refus d’écriture anonyme, compte administrateur existant, appareil club, déconnexion, gestionnaire invité, usage unique et suspension, conflit de révision, sauvegarde/restauration, maintenance. Aucun joueur test ni résultat conservé en production.
+Navigateur : accueil petit écran et ordinateur, absence de débordement horizontal sur téléphone, chargement des images, formulaire d’inscription, règlement portugais, restauration, saisie de score et génération de tour en démo, suivi CB en démo, aucune erreur console observée.
+Boutique SumUp : produit BT Americano - Inscription affiché à 10,00 €. Aucune commande ni transaction effectuée.
+Données de l’événement vierges avant publication. Anciennes éditions et tournoi Guyane Nihon conservés.
+
+LIMITES CONNUES
+La boutique ne notifie pas automatiquement ce nouveau site : l’organisation confirme les paiements en ligne après contrôle, comme annoncé dans le parcours.
+Le classement reprend volontairement le bonus historique des tours déjà programmés, même encore en attente.
+L’installation sur iPhone se confirme manuellement après ajout via le menu Partager de Safari.
