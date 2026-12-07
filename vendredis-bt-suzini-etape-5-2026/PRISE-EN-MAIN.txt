@@ -44,3 +44,6 @@ Classement : cartes dès l’inscription, victoires et défaites côte à côte,
 Statistiques : quatre compteurs globaux, sélection d’un joueur, taux de participation et taux de victoires distincts, tableau avec/contre.
 Infos : six boutons sur deux lignes, dont Restauration. Règlement détaillé FR/PT, résumé/complet, paragraphes justifiés.
 Pas de case d’acceptation d’affichage : la mention et le droit d’opposition auprès de l’organisation figurent dans le règlement.
+
+JOUEURS — PRÉSENTATION PUBLIQUE
+Une ligne compacte par joueur : surnom à gauche, badge € avec pastille verte (réglé) ou orange (à régler), puis ▶ vert (actif) ou ⏸ gris (non actif). Les noms complets et moyens de paiement restent réservés à l’organisation. Le bouton Voir l’affiche est retiré de l’accueil ; le flyer reste disponible dans Infos.
