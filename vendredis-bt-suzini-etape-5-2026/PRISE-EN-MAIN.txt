@@ -51,3 +51,6 @@ Une ligne compacte par joueur : surnom à gauche, badge € avec pastille verte 
 SIMULATION DE CONTRÔLE 40 JOUEURS / 100 TOURS
 Accès : ?simulation=100#matchs/classement
 Choisir les vues 10, 25, 50, 75, 100 ou en cours avec le volet Changer de tour. Le bilan décrit les contrôles et les chiffres réels/retentus. Essayer la gestion agit uniquement dans la mémoire de cet onglet : le rechargement remet la simulation initiale. Aucun appel de lecture/écriture au tournoi réel n’est effectué depuis ce mode. Revenir au vrai tournoi retire ce mode.
+
+RETOUCHES DE LECTURE
+Filtre public Actifs. Terrains : Lisa de Los Pimentos (rouge, piments) et Manon Queen Bee (jaune, abeilles). Banc visible avant les matchs de chaque tour. Accès condensé, affiches adaptées à la hauteur disponible. Règlement : Résumé / Complet / drapeau FR / drapeau BR sur une ligne. Contacts : groupe WhatsApp en haut ; sections Organisation et Support technique exclusives ; mini-cartes prénom et WhatsApp ; e-mails préremplis.
