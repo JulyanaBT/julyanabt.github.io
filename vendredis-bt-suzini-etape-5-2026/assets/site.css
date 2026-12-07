@@ -164,3 +164,10 @@ body[data-page=inscriptions] #view{max-width:680px;margin:0 auto}.signup-layout{
 .sponsor-grid button{min-width:0}
 .sponsor-grid button[data-title='Barbosa Vivier Guyane Architectes'] img{width:100%;height:auto;max-height:37px}
 @media(max-width:760px){.sponsor-grid{gap:5px}.sponsor-grid button[data-title='Barbosa Vivier Guyane Architectes'] img{max-height:28px}}
+
+/* Descriptions justifiées et pictogrammes des liens partenaires. */
+.partner-description p{text-align:justify;text-justify:inter-word;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.partner-actions .button{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+.partner-actions .button .link-icon{width:20px;height:20px;flex:0 0 20px;display:block}
+.partner-actions .button.facebook{background:#0866ff;color:#fff;border-color:#0866ff}
+.partner-actions .button.linkedin{background:#0a66c2;color:#fff;border-color:#0a66c2}
