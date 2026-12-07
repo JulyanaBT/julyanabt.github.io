@@ -47,3 +47,7 @@ Pas de case d’acceptation d’affichage : la mention et le droit d’oppositio
 
 JOUEURS — PRÉSENTATION PUBLIQUE
 Une ligne compacte par joueur : surnom à gauche, badge € avec pastille verte (réglé) ou orange (à régler), puis ▶ vert (actif) ou ⏸ gris (non actif). Les noms complets et moyens de paiement restent réservés à l’organisation. Le bouton Voir l’affiche est retiré de l’accueil ; le flyer reste disponible dans Infos.
+
+SIMULATION DE CONTRÔLE 40 JOUEURS / 100 TOURS
+Accès : ?simulation=100#matchs/classement
+Choisir les vues 10, 25, 50, 75, 100 ou en cours avec le volet Changer de tour. Le bilan décrit les contrôles et les chiffres réels/retentus. Essayer la gestion agit uniquement dans la mémoire de cet onglet : le rechargement remet la simulation initiale. Aucun appel de lecture/écriture au tournoi réel n’est effectué depuis ce mode. Revenir au vrai tournoi retire ce mode.
