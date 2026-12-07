@@ -24,7 +24,7 @@ SUR PLACE
 
 RÈGLES CONSERVÉES
 Deux terrains. Partenaires changeants. Priorité au moindre nombre de matchs programmés, puis au plus grand nombre de passages au banc. Pondérations historiques : répétition de partenaire 1000, adversaire 120. Recherche de 1500 compositions.
-Un set de 12 points, sans score nul enregistré. Contrôle du score de 0 à 99 comme dans l’ancien Americano.
+Tie-break : premier à 12 avec deux points d’écart. À 11–11, continuer jusqu’à 13–11, 14–12, etc. Les scores incomplets ou poursuivis après la fin sont refusés.
 Victoire 2 points match, défaite 1. Dix meilleurs résultats retenus par points match, différence puis points marqués. Bonus historique de 2 points de jeu par tour actif programmé, banc compris, ajouté après la sélection des dix résultats. Aucun bonus aux points match.
 
 SAUVEGARDES ET ÉDITIONS
@@ -47,10 +47,6 @@ Pas de case d’acceptation d’affichage : la mention et le droit d’oppositio
 
 JOUEURS — PRÉSENTATION PUBLIQUE
 Une ligne compacte par joueur : surnom à gauche, badge € avec pastille verte (réglé) ou orange (à régler), puis ▶ vert (actif) ou ⏸ gris (non actif). Les noms complets et moyens de paiement restent réservés à l’organisation. Le bouton Voir l’affiche est retiré de l’accueil ; le flyer reste disponible dans Infos.
-
-SIMULATION DE CONTRÔLE 40 JOUEURS / 100 TOURS
-Accès : ?simulation=100#matchs/classement
-Choisir les vues 10, 25, 50, 75, 100 ou en cours avec le volet Changer de tour. Le bilan décrit les contrôles et les chiffres réels/retentus. Essayer la gestion agit uniquement dans la mémoire de cet onglet : le rechargement remet la simulation initiale. Aucun appel de lecture/écriture au tournoi réel n’est effectué depuis ce mode. Revenir au vrai tournoi retire ce mode.
 
 RETOUCHES DE LECTURE
 Filtre public Actifs. Terrains : Lisa de Los Pimentos (rouge, piments) et Manon Queen Bee (jaune, abeilles). Banc visible avant les matchs de chaque tour. Accès condensé, affiches adaptées à la hauteur disponible. Règlement : Résumé / Complet / drapeau FR / drapeau BR sur une ligne. Contacts : groupe WhatsApp en haut ; sections Organisation et Support technique exclusives ; mini-cartes prénom et WhatsApp ; e-mails préremplis.
