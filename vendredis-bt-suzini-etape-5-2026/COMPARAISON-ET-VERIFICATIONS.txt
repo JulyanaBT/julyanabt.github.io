@@ -19,6 +19,6 @@ Boutique SumUp : produit BT Americano - Inscription affiché à 10,00 €. Aucun
 Données de l’événement vierges avant publication. Anciennes éditions et tournoi Guyane Nihon conservés.
 
 LIMITES CONNUES
-La boutique ne notifie pas automatiquement ce nouveau site : l’organisation confirme les paiements en ligne après contrôle, comme annoncé dans le parcours.
+Contrôle automatique SumUp actif toutes les cinq minutes, premier accès à la boîte réussi. Tests transactionnels annulés : nom accentué/inversé, anti-doublon, homonymes, inscription après paiement, achat groupé, mauvais article et confirmation non authentifiée. Les cas ambigus restent à attribuer par l’organisation. Aucun achat réel effectué pendant les tests.
 Le classement reprend volontairement le bonus historique des tours déjà programmés, même encore en attente.
 L’installation sur iPhone se confirme manuellement après ajout via le menu Partager de Safari.

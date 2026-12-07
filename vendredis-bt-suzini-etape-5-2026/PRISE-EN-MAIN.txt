@@ -6,12 +6,12 @@ Administration personnelle : #administrateur (ou logo Jul’Yana dans Infos > Ac
 Démonstration sans effet sur les vraies données : #demo.
 
 ACCÈS
-Le mot de passe organisateur reprend celui du tournoi Guyane Nihon du 6 décembre, vérifié côté serveur et mémorisé par appareil pendant 30 jours. Aucun mot de passe n’est écrit dans les fichiers publics.
+Le nouveau mot de passe organisateur fourni séparément est actif, vérifié côté serveur et mémorisé par appareil pendant 30 jours. Les anciens appareils doivent se reconnecter. Aucun mot de passe n’est écrit dans les fichiers publics.
 L’administration utilise votre compte personnel JulyanaBT existant. Les gestionnaires personnels de cet événement s’invitent depuis Administration > Accès. L’invitation expire après sept jours et ne s’utilise qu’une fois. Aucun message n’est envoyé automatiquement.
 
 AVANT LA SOIRÉE
 Les inscriptions du public arrivent dans Joueurs, sans présence et sans paiement confirmé.
-Le joueur règle 10 € via la boutique SumUp du TC Suzini ou sur place. L’organisation confirme le paiement avec CB, Espèces ou En ligne après contrôle.
+Le joueur règle 10 € via la boutique SumUp du TC Suzini ou sur place. Les confirmations SumUp authentifiées sont contrôlées automatiquement toutes les cinq minutes : un paiement de 10 € au même prénom et nom qu’un seul inscrit marque celui-ci réglé en ligne. Les noms inversés et accents sont pris en compte. Un paiement reçu avant l’inscription est rapproché au contrôle suivant. Les achats groupés, payeurs tiers, homonymes et doublons restent à vérifier dans Organisation > Paiements. Le bouton Contrôler maintenant relance la lecture. Les règlements sur place restent saisis CB ou Espèces. Les e-mails restent intacts.
 Le groupe WhatsApp, l’adresse et les contacts reprennent Suzini étape 4. La restauration est Breizh Kayenn au Passing Shot Kafé, dès 19 h. Les matchs commencent à 18 h, heure de Guyane.
 
 SUR PLACE
