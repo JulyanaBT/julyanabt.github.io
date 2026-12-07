@@ -4,7 +4,7 @@ export const information=()=>({...DEFAULT_INFO});
 export const safeURL=(v,fallback='#')=>{try{const u=new URL(v);return u.protocol==='https:'?u.href:fallback;}catch{return fallback;}};
 export const money=n=>new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR',maximumFractionDigits:0}).format(n);
 export const icons={accueil:'⌂',joueurs:'♧',matchs:'▦',restauration:'♨',infos:'ⓘ',inscriptions:'✎'};
-export const partners=[['julyana','Jul’Yana Beach Tennis'],['suzini','Tennis Club de Suzini'],['ligue','Ligue Guyane de tennis'],['bricorama','Bricorama'],['psk','Passing Shot Kafé'],['breizh','Breizh Kayenn']];
+export const partners=[['bricorama','Bricorama'],['julyana','Jul’Yana Beach Tennis'],['suzini','Tennis Club de Suzini'],['ligue','Ligue Guyane de tennis'],['psk','Passing Shot Kafé'],['breizh','Breizh Kayenn']];
 export const whatsappIcon=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.6a8.5 8.5 0 0 1-12.6 7.5L3 20.5l1.4-4.8a8.5 8.5 0 1 1 16.1-4.1Z"/><path d="M8 7c-.8 1.8.8 4.3 2.5 5.9 1.8 1.6 4.3 2.5 5.5 1l-2.2-1.6-1.1.7c-1.5-.6-2.7-1.8-3.3-3.2l.6-1.1Z"/></svg>`;
 const directory=[
 {id:'julyana',name:'Jul’Yana Beach Tennis',description:'Les événements beach tennis en Guyane, leurs inscriptions et leurs résultats. Jul’Yana réalise le mini-site et assure son assistance technique.',whatsapp:'594694406099',site:'https://julyanabt.fr/'},
