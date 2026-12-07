@@ -32,3 +32,7 @@ Corbeille avec restauration pour les joueurs sans historique. Un joueur déjà p
 Administration : export JSON, joueurs CSV, historique des 25 versions, restauration et maintenance par rubrique. Une réinitialisation conserve joueurs et paiements.
 Un conflit d’enregistrement entre appareils est bloqué : actualisez avant de recommencer. Une saisie ouverte n’est pas écrasée par l’actualisation automatique.
 Le mode installé nécessite toujours Internet pour les données partagées. Il ne conserve pas de résultats périmés en cache.
+
+PRÉSENTATION ÉTAPE 5
+Cadre inspiré de l’étape 4 avec les couleurs turquoise et orange, 5 cerclé et nouvelle icône Suzini ⑤. Le bandeau des sponsors reste fixe en bas ; les longues rubriques défilent au-dessus. Les contacts WhatsApp sont réunis sur une page, avec Eliana au +33 7 67 99 65 24.
+Sur un raccourci iPhone déjà installé, l’ancienne icône peut rester mémorisée : retirez le raccourci puis ajoutez à nouveau le site depuis Safari pour obtenir le logo de l’étape 5.
