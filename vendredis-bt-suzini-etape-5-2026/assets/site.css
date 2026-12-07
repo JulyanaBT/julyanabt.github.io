@@ -81,3 +81,32 @@ body.administrator .site-header{background:linear-gradient(110deg,#8b172b,#ad243
 @media(max-width:370px){.main-nav a{font-size:11px}.rank-identity small{font-size:.65rem}.rank-points strong{font-size:1.5rem}.rank-stats{gap:5px}.individual-metrics span{font-size:.7rem}}
 
 .score-stepper .button{background:#24556a;color:#fff;border-color:#24556a;font-size:1.6rem;font-weight:750}.score-stepper .button:hover{background:#153e50}
+/* Photo originale : groupe visible, texte dégagé au-dessus et au-dessous sur mobile. */
+.home-watermark:before{background-image:url('groupe-original.webp');background-size:auto 100%;background-position:right center;opacity:.94}
+.home-watermark:after{background:linear-gradient(90deg,#e9f8fc 0%,#e9f8fcfa 27%,#e9f8fcd9 38%,#e9f8fc22 56%,#e9f8fc0a 100%)}
+.home-step4.home-watermark .home-copy{width:44%;padding:24px;gap:12px;max-width:470px}
+.home-step4.home-watermark .home-copy h1{font-size:clamp(28px,3vw,40px);line-height:1.04}
+@media(max-width:760px){
+ .home-step4.home-watermark .home-copy{width:100%;max-width:none;height:100%;padding:15px 16px;gap:7px;justify-content:flex-start}
+ .home-watermark:before{background-size:100% auto;background-position:center 45%;opacity:.94}
+ .home-watermark:after{background:linear-gradient(180deg,#e9f8fc 0%,#e9f8fcf5 18%,#e9f8fc22 37%,#e9f8fc08 56%,#e9f8fcdd 73%,#e9f8fc 87%)}
+ .home-step4.home-watermark .home-copy h1{font-size:25px;line-height:1.02;letter-spacing:-.7px}
+ .home-watermark .home-topline{min-height:25px}.home-watermark .home-event-logo{width:42px;height:42px}
+ .home-step4.home-watermark .home-copy .home-date{font-size:12px;margin:0;font-weight:750}
+ .home-step4.home-watermark .home-copy .home-motto{margin:auto 0 0;max-width:100%;font-size:12px;line-height:1.4;display:block;font-weight:600}
+ .home-step4.home-watermark .home-copy .actions{grid-template-columns:1fr 1fr;gap:7px;margin:0}
+ .home-step4.home-watermark .home-copy .actions .button{font-size:12px;min-height:44px}
+ .home-watermark .home-details{font-size:12px;line-height:1.3;margin:0}
+ .home-watermark .home-poster-link{top:63%;bottom:auto;right:9px;min-height:28px;padding:5px 7px;font-size:10px;background:#ffffffed}
+}
+@media(max-width:760px) and (max-height:720px){
+ body.home #view{grid-template-rows:minmax(325px,1fr) 106px}
+ .home-step4.home-watermark .home-copy{padding:10px 12px;gap:5px}
+ .home-step4.home-watermark .home-copy h1{font-size:22px}
+ .home-step4.home-watermark .home-copy .home-motto{display:none}
+ .home-step4.home-watermark .home-copy .home-details{margin-top:auto}
+ .home-watermark:before{background-size:auto 82%;background-position:center 49%}
+ .home-watermark:after{background:linear-gradient(180deg,#e9f8fc 0%,#e9f8fcf5 22%,#e9f8fc18 42%,#e9f8fc08 60%,#e9f8fcdd 80%,#e9f8fc 96%)}
+ .home-watermark .home-poster-link{top:69%}
+}
+@media(min-width:761px){.home-watermark:before{background-size:auto 115%}.home-watermark:after{background:linear-gradient(90deg,#e9f8fc 0%,#e9f8fc 38%,#e9f8fce6 43%,#e9f8fc40 55%,#e9f8fc0a 70%,#e9f8fc08 100%)}}
