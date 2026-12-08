@@ -236,3 +236,16 @@ main{padding-top:12px}.club-player-card{flex-direction:row!important;text-align:
 .club-player-card>div:first-child{flex:1 1 auto;width:auto!important}
 .club-player-card .player-actions{width:auto!important;flex:0 0 auto!important;align-self:center;justify-content:flex-end}
 @media(max-width:760px) and (max-height:650px){body.home .home-watermark:before{background-position:center bottom}}
+
+/* Accueil mobile : texte à gauche, vraie photo dégagée à droite. */
+@media(max-width:760px){
+ body.home .home-watermark:before{inset:0 0 52px 39%;background-size:cover;background-position:center center;opacity:1}
+ body.home .home-watermark:after{background:linear-gradient(90deg,#e9f8fc 0%,#e9f8fc 35%,#e9f8fc55 43%,transparent 50%)}
+ body.home .home-step4.home-watermark .home-copy{padding:10px;gap:4px}
+ body.home .home-watermark .home-copy h1{max-width:60%;font-size:clamp(20px,5.1vw,24px);line-height:1.04}
+ body.home .home-watermark .home-copy .home-date{max-width:40%;font-size:11px;line-height:1.4}
+ body.home .home-watermark .home-copy .home-details{max-width:40%;font-size:11px;line-height:1.4;margin-top:0;gap:4px}
+ body.home .home-watermark .home-copy .home-motto{max-width:48%;margin:0;font-size:11px}
+ body.home .home-watermark .home-copy .actions{margin-top:auto;position:relative}
+ body.home .home-watermark .home-event-logo{width:36px;height:36px;top:8px;right:8px}
+}
