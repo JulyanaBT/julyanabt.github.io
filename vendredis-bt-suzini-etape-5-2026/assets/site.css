@@ -171,3 +171,5 @@ body[data-page=inscriptions] #view{max-width:680px;margin:0 auto}.signup-layout{
 .partner-actions .button .link-icon{width:20px;height:20px;flex:0 0 20px;display:block}
 .partner-actions .button.facebook{background:#0866ff;color:#fff;border-color:#0866ff}
 .partner-actions .button.linkedin{background:#0a66c2;color:#fff;border-color:#0a66c2}
+
+.signup-intro .signup-audience{font-weight:700;color:var(--ink)}
