@@ -123,10 +123,6 @@ body.administrator .site-header{background:linear-gradient(110deg,#8b172b,#ad243
 .activity-badge{width:37px;font-size:15px}.activity-badge.is-active{background:#e1f4ec;border-color:#b3dac9;color:#177447}.activity-badge.is-inactive{background:#edf1f3;border-color:#d5dfe3;color:#697c87}
 .player-legend{display:flex;flex-wrap:wrap;gap:8px 15px;align-items:center;padding:0 2px 13px;font-size:.75rem;color:#526c77}.player-legend>span{display:inline-flex;align-items:center;gap:5px}.legend-active{color:#177447}.legend-inactive{color:#697c87}
 @media(max-width:760px){.compact-players .player-card{min-height:50px;padding:7px 11px}.player-status{gap:7px}.payment-badge,.activity-badge{height:32px}.player-legend{gap:7px 12px;font-size:.72rem}.compact-players .player-card h2{font-size:.95rem}}
-
-.simulation-mode .brand>span:after{content:' · SIMULATION';color:#ffca73;font-weight:850}.simulation-review{background:#fff1cf;border:1px solid #e6bf67;border-radius:12px;padding:12px;margin-bottom:12px;color:#614713}.simulation-review>div:first-child{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.simulation-review strong{font-size:.875rem}.simulation-review a{color:#24556a;font-size:.8rem;font-weight:750}.simulation-review p{font-size:.8rem;margin:7px 0 10px}.simulation-review nav{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}.simulation-review nav a{padding:9px 5px;text-align:center;background:#fff9e9;border:1px solid #dfc58e;border-radius:8px;text-decoration:none}.simulation-review nav a[aria-current=page]{background:#24556a;color:#fff;border-color:#24556a}.simulation-links{display:flex;gap:20px;flex-wrap:wrap;margin-top:10px}.simulation-report{margin-bottom:20px}.simulation-report h1{font-size:1.6rem}.simulation-report h2{margin-top:24px}.simulation-report p,.simulation-report li{line-height:1.65}.simulation-report .metric-grid{gap:12px;margin:20px 0}.simulation-report .metric-grid article{background:#e8f5f9;padding:12px;border-radius:10px;text-align:center}.simulation-report .metric-grid strong{display:block;font-size:1.6rem}.simulation-report td small{display:block;font-size:.7rem;white-space:nowrap;margin-top:5px}.simulation-mode.home #view{display:flex;flex-direction:column}.simulation-mode.home .home-watermark{min-height:450px;flex:none}.simulation-mode.home .quick-links{flex:none;min-height:120px}@media(max-width:760px){.simulation-review nav{grid-template-columns:repeat(3,1fr)}.simulation-mode.home .home-watermark{min-height:475px}.simulation-mode.home .quick-links{min-height:132px}.simulation-review{padding:10px}.simulation-report li{font-size:.9rem}.simulation-report .metric-grid{grid-template-columns:1fr 1fr}.simulation-mode .brand>span:after{font-size:.58rem}}
-
-.simulation-review p{margin-bottom:8px}.simulation-options summary{font-size:.8rem;font-weight:750;color:#24556a;cursor:pointer;min-height:26px}.simulation-options[open] summary{margin-bottom:10px}.simulation-mode .simulation-review{margin-bottom:10px}
 /* Terrains Suzini : piments rouges et abeilles dorées. */
 .match-card.court-1{background:#fff8f6;border-color:#dba29e}.match-card.court-2{background:#fffdf1;border-color:#dfc45d}
 .match-card.court-1>header{position:relative;overflow:hidden;background:linear-gradient(115deg,#a92534,#d74342);border-bottom:3px solid #7d1825;color:#fff}
@@ -173,3 +169,70 @@ body[data-page=inscriptions] #view{max-width:680px;margin:0 auto}.signup-layout{
 .partner-actions .button.linkedin{background:#0a66c2;color:#fff;border-color:#0a66c2}
 
 .signup-intro .signup-audience{font-weight:700;color:var(--ink)}
+
+/* Affinage validé par Jules : accueil, gestion et écrans compacts. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{overscroll-behavior:none}
+input,textarea,select,.signup-card input{font-size:16px!important}
+.site-header{flex-shrink:0;transform:none}.site-footer{transform:none}
+body.home #view{grid-template-rows:minmax(0,1fr) 34px 100px;gap:8px;min-height:0}
+.home-whatsapp{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;background:#08754f;color:white;font-size:13px;font-weight:700;text-decoration:none;min-height:32px}
+.home-whatsapp svg{width:19px;height:19px;flex:none}
+.home-step4.home-watermark{min-height:0}.home-step4.home-watermark .home-copy{min-height:0}
+.sponsor-strip{padding-top:5px}.sponsor-grid button{height:44px;min-height:44px}.sponsor-grid img{max-height:39px}
+.sync-status{position:absolute;right:13px;top:3px;font-size:10px;color:#527480;pointer-events:none;z-index:2}main{position:relative;padding-top:16px}.sync-status[data-offline=true]{color:#a24521}
+.main-nav.private-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;gap:5px}
+.main-nav.private-nav a{min-height:39px;text-align:center;font-size:13px;justify-content:center}
+.main-nav.private-nav a[aria-current=page]{background:#ffcc42;color:#332500}
+.administrator .main-nav.private-nav a[aria-current=page]{background:#a3262b;color:#fff}
+.organizer .site-header{border-bottom-color:#f8bf27}.administrator .site-header{border-bottom-color:#b52f35}
+.club-context{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;padding:3px 4px 9px;margin-bottom:8px;border-bottom:1px solid #d5b44e;color:#725400}
+.administrator .club-context{color:#a3262b;border-color:#d29c9c}
+.club-context .faq-toggle{padding:4px;white-space:nowrap;min-height:32px}.club-summary{display:flex;gap:12px;align-items:center;font-size:13px;margin:6px 0 10px}
+.club-player-list{display:grid;gap:7px}.club-player-card{padding:9px 11px;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:62px}
+.club-player-card h3,.club-payment-card h3{margin:0;font-size:15px}.club-player-card small,.club-payment-card small{font-size:11px;color:#506a73}
+.player-actions{display:flex;gap:5px;flex:none}.player-actions .icon-button,.payment-actions .icon-button{width:38px;min-height:38px;height:38px;padding:3px;border:1px solid #b5cfd7;border-radius:9px;background:#f4fafb;font-size:20px}
+.player-actions .is-active{background:#e5f4ec;color:#137442}.player-actions .is-inactive{color:#78888e}
+.club-payment-card{border:1px solid #c5dce2;border-radius:12px;padding:10px;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.club-payment-card p{font-size:11px;margin:4px 0 0}.club-payment-card.manual-online{background:#eaf1ff;border-color:#b6c8ed}
+.payment-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:220px}.payment-actions .button{padding:6px 8px;min-height:36px;font-size:12px}
+.payment-heading{display:flex;justify-content:space-between;align-items:center}.payment-public .field{margin-bottom:14px}.payment-summary{font-size:13px;margin:5px 0 10px}
+.mail-review{margin:12px 0;padding:12px;background:#fff4db;border-radius:12px}.mail-order{padding:12px 0;border-bottom:1px solid #ddcfac}.mail-order p{font-size:12px}
+.organizer-links h2{font-size:20px}.share-link-card{padding-top:14px;margin-top:12px;border-top:1px solid #d2e3e7}.share-link-card h3{font-size:16px}.organizer-share svg{width:20px;height:20px}.registration-qr{max-width:270px;margin:15px auto}.registration-qr svg{display:block;width:100%;height:auto}
+.activity-list article{padding:10px 0;border-bottom:1px solid #d1e2e8;display:grid;gap:3px}.activity-list span{font-size:13px}.activity-list small{font-size:11px;color:#637e89}
+.programme-clock{display:flex;align-items:center;gap:9px;justify-content:space-between;background:#dff3f8;border-radius:10px;padding:9px 10px;margin-bottom:12px;font-size:12px}
+.programme-clock time{font:700 17px ui-monospace,monospace}.court-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.round-bench{margin-top:9px;margin-bottom:18px}
+.match-card .match-time{font-size:11px;margin:0 0 7px}.match-time time{font-family:ui-monospace,monospace;font-weight:700}.match-alert{padding:7px;background:#fff1cf;color:#7a3d08;font-size:12px;border-radius:8px}
+.match-card .names{overflow-wrap:anywhere;line-height:1.45}.match-card .match-body{padding:10px}.match-card .actions{gap:5px}.match-card .actions .button{min-height:34px;padding:5px 7px;font-size:12px}
+.completed-rounds>summary{padding:12px;border:1px solid #b9d6df;background:white;border-radius:10px;font-weight:700;margin-bottom:12px;cursor:pointer}.match-cancelled{opacity:.65}
+.rank-scope{font-size:11px;color:#537484;padding:0 13px;margin:8px 0}.counted-font{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}.counted-results{padding:0 13px 10px;font-size:12px}.counted-results summary{cursor:pointer}.counted-results p{margin:6px 0}.result-counted{font-weight:700;color:#07536c}.result-other{font-family:inherit;font-style:italic;color:#60737d}
+.poster-zoom{position:relative}.poster-hint{position:absolute;right:12px;top:10px;padding:5px 9px;background:#07536ce8;color:#fff;border-radius:8px;font-size:12px}.large-image{max-height:80dvh;width:100%;object-fit:contain;touch-action:pinch-zoom}
+@media(max-width:760px){
+ body.home #view{grid-template-rows:minmax(0,1fr) 32px 88px;gap:6px}
+ body.home .home-step4.home-watermark .home-copy{padding:8px 11px;gap:4px}
+ body.home .home-step4.home-watermark .home-copy h1{font-size:24px}
+ .home-step4.home-watermark .home-copy .home-motto{display:none}
+ .quick-links a{padding:5px;gap:3px}.quick-links a strong{font-size:11px}
+ .sponsor-grid button{height:38px;min-height:38px}.sponsor-grid img{max-height:32px}
+ .main-nav.private-nav a{font-size:12px;min-height:36px;padding:6px 4px}
+ .organizer .brand-row,.administrator .brand-row{height:65px}.organizer .julyana,.organizer .organizer-logo,.administrator .julyana,.administrator .organizer-logo{height:52px}
+ .club-context{font-size:12px}.club-payment-card{align-items:flex-start;flex-direction:column}.payment-actions{max-width:none;align-self:stretch;justify-content:flex-start}
+ .court-grid{gap:6px}.court-title small{font-size:9px}.court-title span{font-size:12px}.match-card header{padding:8px 6px;flex-wrap:wrap;gap:4px}.match-card .match-body{padding:7px}.match-card .names{font-size:12px}.match-card .score{font-size:22px}.match-card .actions{display:grid;grid-template-columns:1fr}.match-card .actions .button{font-size:11px;white-space:normal}
+ .keyboard-open .site-footer{display:none}.keyboard-open{padding-bottom:0}.keyboard-open .brand-row{display:none}.keyboard-open .main-nav{padding-top:5px}.keyboard-open main{padding-bottom:30px}
+}
+@media(max-height:500px){
+ .brand-row{height:55px}.julyana,.organizer-logo{height:48px}.main-nav a{min-height:34px;padding:5px}.main-nav{padding-bottom:4px}
+ body[data-page=infos][data-info-tab=restauration] #view,body[data-page=infos][data-info-tab=flyer] #view{height:auto;min-height:100%}
+ .poster-only{flex:none;height:55dvh;min-height:180px}
+ body.home main{overflow:auto}body.home #view{min-height:365px}
+}
+
+/* Derniers réglages de densité et de contraste. */
+.sync-status{position:static;display:block;text-align:right;font-size:9px;line-height:11px;height:11px;margin:0 3px 1px;pointer-events:none}
+main{padding-top:12px}.club-player-card{flex-direction:row!important;text-align:left!important}.club-player-card>div:first-child{min-width:0}.club-player-card h3{overflow-wrap:anywhere}
+.player-actions .icon-button,.payment-actions .icon-button{color:#07536c}
+.match-options{grid-column:1/-1;width:100%;margin-top:3px}.match-options>summary{padding:7px;border:1px solid #b7d3dd;background:#f8fcfd;border-radius:8px;font-size:12px;text-align:center;cursor:pointer}.match-options>div{display:grid;gap:5px;margin-top:6px}
+@media(max-width:760px){.match-card .actions{grid-template-columns:repeat(2,minmax(0,1fr))}.match-card .actions>.button:only-child{grid-column:1/-1}.club-player-card{min-height:62px;padding:8px 10px}.player-actions{gap:4px}.player-actions .icon-button{width:34px;min-height:36px;font-size:18px}}
+@media(max-width:760px) and (max-height:650px){body.home .home-step4.home-watermark .home-copy h1{font-size:20px}.home-step4.home-watermark .home-copy .home-date{font-size:12px}.home-step4.home-watermark .home-copy .actions .button{min-height:38px}.home-step4.home-watermark .home-copy{gap:3px}}
+.club-player-card>div:first-child{flex:1 1 auto;width:auto!important}
+.club-player-card .player-actions{width:auto!important;flex:0 0 auto!important;align-self:center;justify-content:flex-end}
+@media(max-width:760px) and (max-height:650px){body.home .home-watermark:before{background-position:center bottom}}
