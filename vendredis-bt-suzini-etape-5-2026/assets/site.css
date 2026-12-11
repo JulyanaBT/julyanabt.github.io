@@ -251,3 +251,12 @@ body.demo-public,body.demo-manager{grid-template-rows:auto auto minmax(0,1fr)}
 /* Matchs : une ligne par terrain et par équipe, sans doublon du numéro de tour. */
 .match-card>header{display:grid;grid-template-columns:minmax(0,1fr);gap:6px;align-items:start}.match-card>header .court-title{width:100%;min-width:0}.match-card>header .court-title>span{white-space:nowrap;font-size:15px;line-height:1.3}.match-card>header .tag{justify-self:start}.match-card .match-side{min-width:0}.match-card .match-side .names{display:block;white-space:nowrap;overflow-x:auto;overflow-wrap:normal;min-width:0;flex:1;scrollbar-width:thin}.match-card .match-side .names>span{white-space:nowrap}.match-card .score{flex:none;min-width:22px}.match-card .actions{grid-template-columns:1fr 1fr}.match-card .actions>.button{width:100%}
 @media(max-width:760px){.match-card>header .court-title>span{font-size:clamp(10px,2.8vw,13px)}.match-card .match-side{gap:4px}.match-card .match-side .names{font-size:12px}.match-card .match-side .score{min-width:18px}}
+
+/* Pas de zoom au double appui sur +/− ; les autres gestes de zoom restent disponibles. */
+[data-action="step-score"]{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.manager-tools{grid-template-rows:auto auto minmax(0,1fr)}
+#demo-context{background:linear-gradient(110deg,#5d347c,#b44f8c);color:#fff4fb;border-bottom-color:#da80b6;min-height:44px}
+#demo-context a{color:#fff4fb}.manager-shortcuts{display:flex;gap:8px;align-items:center}
+#demo-context .tool-button{min-height:32px;padding:5px 16px;border:1px solid #e6a8ce;background:#ffffff18;color:#fff4fb;font-size:13px;font-weight:750;border-radius:8px}
+#demo-context .tool-button[aria-pressed="true"]{background:#ffcfeb;color:#57205f;border-color:#ffe8f6;box-shadow:0 0 0 2px #f7a5d340,inset 0 -2px #da69ad}
+@media(max-width:760px){#demo-context{gap:5px 10px;padding:5px 8px;font-size:11px}.manager-shortcuts{gap:6px}#demo-context .tool-button{padding:5px 13px}}
