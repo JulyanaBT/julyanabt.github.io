@@ -1,0 +1,31 @@
+/* Noël à Suzini : même structure, habillage propre à l’étape 6. */
+:root{--ink:#58202b;--deep:#6e1020;--teal:#a4162b;--gold:#eac67b;--paper:#fff8f6;--line:#ead4d7;--muted:#715c62}
+body{background:#fff8f6;color:#58202b}
+body:not(.organizer):not(.administrator):not(.demo-public) .site-header{background:linear-gradient(115deg,#851225,#bd2339 65%,#a4162b);border-bottom-color:#edcd8c;isolation:isolate}
+.site-header:before{content:'';position:absolute;inset:0;pointer-events:none;z-index:-1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='80' viewBox='0 0 140 80'%3E%3Cg fill='none' stroke='white' stroke-opacity='.18' stroke-width='1.5'%3E%3Cpath d='M23 7v26M10 20h26M14 11l18 18M14 29l18-18M104 43v22M93 54h22M96 46l16 16M96 62l16-16'/%3E%3C/g%3E%3C/svg%3E");background-size:140px 80px}
+body:not(.organizer):not(.administrator) .brand strong,body:not(.organizer):not(.administrator) .brand>span{color:#fff8f4}
+.julyana img{height:64px;width:86px}.brand .stage-badge{border-color:#f5dc9e;background:#fff9f3;color:#a4162b}
+body:not(.organizer):not(.administrator):not(.demo-public) .main-nav{background:transparent}
+body:not(.organizer):not(.administrator):not(.demo-public) .main-nav a{background:#fff6f3;color:#8f1830;border-color:#ffe4df}
+body:not(.organizer):not(.administrator):not(.demo-public) .main-nav a[aria-current=page]{background:#e8c67f;color:#5a1321;box-shadow:inset 0 -3px #fff3d4,0 0 0 1px #ffe4af}
+.button,.subnav a[aria-current=page]{background:#a4162b;border-color:#a4162b;color:#fff}.button.light,.subnav a{background:#fff3f1;color:#8b2033;border-color:#e2bfc4}.button.yellow{background:#b91e36;color:#fff;border-color:#b91e36}.button:hover{filter:brightness(.97)}
+.card,.contact-section,.player-card{border-color:#ead3d8}.tag{background:#fce7eb;color:#8c1f33}.signup-intro{background:#fff0ee;border-color:#dfbcc2}.signup-intro strong,.signup-audience{color:#8f1830}
+.home-step4.home-watermark{background:#fff8f5;border-color:#debcc1;box-shadow:0 6px 24px #8512250c}
+.home-watermark:before{background-image:url('joueuses-noel.webp');background-size:auto 110%;background-position:right center;opacity:1}
+.home-watermark:after{background:linear-gradient(90deg,#fff8f5 0%,#fff8f5 36%,#fff8f5e0 43%,#fff8f540 57%,transparent 72%)}
+.home-kicker,.home-step4 .home-copy .home-date,.home-step4 .home-copy h1{color:#7b1830}.home-step4 .home-copy h1 em{color:#bc263b}.home-kicker .stage-badge{background:#b91e36;color:#fff;border-color:#e7c37d}.home-step4 .home-copy .home-motto{color:#73535e}.home-details span+span{border-color:#d6aeb8}.home-event-logo{border:2px solid #e6c07b;border-radius:50%;background:#a4162b}
+.quick-links a{border-color:#e2bdc5;background-color:#fff2ef}.quick-links a:before{background-image:url('flyer.webp')}.quick-links strong{color:#7c1c30}.quick-links small{color:#755961}
+.sponsor-strip{border-color:#d5aeb6;background:#fffdfb}.sync-status{color:#7d4d59}.poster-download{background:#a4162b;color:#fff}
+.christmas-catering{margin:auto;max-width:620px;width:100%;text-align:center;padding:clamp(24px,6dvh,60px);background:radial-gradient(circle at 90% 10%,#f4dfb866,transparent 55%),#fff8f5;border:1px solid #e2bec5}.christmas-catering>span{display:block;font-size:42px;margin-bottom:16px}.christmas-catering h2{color:#8f1830}.christmas-catering p{font-size:clamp(24px,5vw,36px);font-weight:800;color:#a4162b;margin:14px 0}.christmas-catering small{color:#785862}
+.contact-section>summary{background:#fff0ee;color:#8c1e32}.contact-section[open]>summary{background:#a4162b;color:#fff}.contact-email-link{background:#fff4f1;border-color:#e5c4ca;color:#8c1e32}.contact-mini{border-color:#e7ccd2}
+@media(max-width:760px){.home-step4.home-watermark .home-copy{width:100%;padding:14px 15px;gap:6px}.home-step4.home-watermark .home-copy h1{font-size:27px}.home-watermark:before{background-size:auto 88%;background-position:right 70%}.home-watermark:after{background:linear-gradient(180deg,#fff8f5 0%,#fff8f5f5 24%,#fff8f515 43%,#fff8f500 65%,#fff8f5dd 82%,#fff8f5 96%)}.home-step4.home-watermark .home-copy .home-motto{margin-top:auto;max-width:100%;font-size:12px}.home-watermark .home-details{font-size:12px}.christmas-catering{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:0}.christmas-catering>span{font-size:35px}}
+@media(max-width:760px) and (max-height:720px){.home-step4.home-watermark .home-copy{padding:9px 12px;gap:4px}.home-step4.home-watermark .home-copy h1{font-size:23px}.home-step4.home-watermark .home-copy .home-motto{display:none}.home-step4.home-watermark .home-details{margin-top:auto}.home-watermark:before{background-size:auto 85%;background-position:right 66%}}
+
+@media(max-width:760px){.julyana img{width:48px;height:48px}.sponsor-grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:760px){.home-watermark:before{background-size:auto calc(100% - 115px);background-position:right 122px}.home-watermark:after{background:linear-gradient(180deg,#fff8f5 0%,#fff8f5f5 22%,#fff8f530 32%,#fff8f500 65%,#fff8f5d9 82%,#fff8f5 96%)}}
+@media(max-width:760px) and (max-height:720px){.home-watermark:before{background-size:auto calc(100% - 92px);background-position:right 98px}.home-watermark:after{background:linear-gradient(180deg,#fff8f5 0%,#fff8f5f5 23%,#fff8f520 37%,#fff8f500 65%,#fff8f5dd 82%,#fff8f5 96%)}}
+body.demo-public .brand .stage-badge{background:transparent;color:#fff1f9;border-color:#fff1f9}
+body.organizer .brand .stage-badge{background:transparent;color:#06394e;border-color:#06394e}
+body.administrator .brand .stage-badge{background:transparent;color:#fff3e5;border-color:#fff3e5}
+.home-watermark:before{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%)}
+.quick-links a:nth-child(3){background:#fff1ee url('flyer.webp') right 60%/cover no-repeat;background-blend-mode:screen}
