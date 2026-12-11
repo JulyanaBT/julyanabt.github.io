@@ -18,3 +18,15 @@ test('échange du banc refusé si les deux jouent sur des terrains différents, 
 test('la contrainte suit les identifiants réels même après modification des surnoms',()=>{
  const s=fixture(9);s.players[0].id='6d9028f1-a9fb-412e-9982-83e80142ae8a';s.players[0].nickname='Nouveau A';s.players[1].id='05d1af7c-a349-4b8a-a297-ab479c56bc54';s.players[1].nickname='Nouveau B';generateInitial(s);for(const r of rounds(s.matches)){const ids=r.matches.flatMap(m=>[...m.teamA,...m.teamB]);assert(!(ids.includes(s.players[0].id)&&ids.includes(s.players[1].id)));}
 });
+
+test('équité sur 100 tours : mêmes quotas pour le couple et les autres quand la capacité le permet',()=>{
+ for(const n of [8,16,17,20,24,40])for(let seed=1;seed<=5;seed++){
+  const s=fixture(n);let x=seed;const rng=()=>{x=(1664525*x+1013904223)>>>0;return x/2**32;};
+  for(let turn=1;turn<=100;turn++){const matches=buildRound(s,turn,rng);s.matches.push(...matches);for(const m of matches)setScore(s,m.id,12,8);const counts=[...history(s.players,s.matches).stats.values()].map(p=>p.played);assert(Math.max(...counts)-Math.min(...counts)<=1,'n='+n+' tour='+turn);}
+  const counts=[...history(s.players,s.matches).stats.values()].map(p=>p.played);if([8,16,20,40].includes(n))assert.equal(new Set(counts).size,1,'quota final n='+n);
+ }
+});
+test('petit effectif : limite de cinquante tours pour chacun sans présence simultanée',()=>{
+ const s=fixture(12);for(let turn=1;turn<=100;turn++){const matches=buildRound(s,turn);s.matches.push(...matches);for(const m of matches)setScore(s,m.id,12,8);}
+ const stats=history(s.players,s.matches).stats;assert.equal(stats.get('s0').played,50);assert.equal(stats.get('s1').played,50);assert(s.players.slice(2).every(p=>stats.get(p.id).played===70));
+});

@@ -63,8 +63,9 @@ export function resultFor(m,id){const side=m.teamA.includes(id)?'A':'B',scored=m
  return {id:m.id,round:m.round,court:m.court,points:win?2:1,scored,conceded,diff:scored-conceded,win,loss};}
 export function resetRotationState(s){for(const p of s.players){delete p.rotationInitial;delete p.rotationOffset;delete p.rotationEntered;}}
 export function buildRound(state,number,rng=Math.random){initializeRotation(state);for(const p of state.players.filter(p=>p.active&&!p.rotationEntered)){p.active=false;setPresence(state,p.id,true);}const {stats,partners,opponents}=history(state.players,state.matches);
- // Shuffle before stable sorting: equal-priority players have a fair random order.
- const active=shuffled(state.players.filter(p=>p.active),rng).sort((a,b)=>(stats.get(a.id).played+(Number(a.rotationOffset)||0))-(stats.get(b.id).played+(Number(b.rotationOffset)||0))||stats.get(b.id).bench-stats.get(a.id).bench);
+ // Lowest rotation count first. At equal count, schedule the constrained pair early
+ // so their alternating availability does not leave either behind; then compare bench time.
+ const active=shuffled(state.players.filter(p=>p.active),rng).sort((a,b)=>(stats.get(a.id).played+(Number(a.rotationOffset)||0))-(stats.get(b.id).played+(Number(b.rotationOffset)||0))||Number(separationRole(b)>=0)-Number(separationRole(a)>=0)||stats.get(b.id).bench-stats.get(a.id).bench);
  // Keep the first compatible players in fairness order; a blocked player stays active on the bench.
  const roles=new Set(),eligible=[];for(const player of active){const role=separationRole(player);if(role>=0&&roles.size&&!roles.has(role))continue;eligible.push(player);if(role>=0)roles.add(role);}
  const count=Math.min((state.settings.courts||2)*4,Math.floor(eligible.length/4)*4);
