@@ -11,10 +11,10 @@ body:not(.organizer):not(.administrator):not(.demo-public) .main-nav a[aria-curr
 .button,.subnav a[aria-current=page]{background:#a4162b;border-color:#a4162b;color:#fff}.button.light,.subnav a{background:#fff3f1;color:#8b2033;border-color:#e2bfc4}.button.yellow{background:#b91e36;color:#fff;border-color:#b91e36}.button:hover{filter:brightness(.97)}
 .card,.contact-section,.player-card{border-color:#ead3d8}.tag{background:#fce7eb;color:#8c1f33}.signup-intro{background:#fff0ee;border-color:#dfbcc2}.signup-intro strong,.signup-audience{color:#8f1830}
 .home-step4.home-watermark{background:#fff8f5;border-color:#debcc1;box-shadow:0 6px 24px #8512250c}
-.home-watermark:before{background-image:url('joueuses-noel.webp');background-size:auto 110%;background-position:right center;opacity:1}
+.home-watermark:before{background-image:url('joueuses-noel-v7.webp');background-size:auto 110%;background-position:right center;opacity:1}
 .home-watermark:after{background:linear-gradient(90deg,#fff8f5 0%,#fff8f5 36%,#fff8f5e0 43%,#fff8f540 57%,transparent 72%)}
 .home-kicker,.home-step4 .home-copy .home-date,.home-step4 .home-copy h1{color:#7b1830}.home-step4 .home-copy h1 em{color:#bc263b}.home-kicker .stage-badge{background:#b91e36;color:#fff;border-color:#e7c37d}.home-step4 .home-copy .home-motto{color:#73535e}.home-details span+span{border-color:#d6aeb8}.home-event-logo{border:2px solid #e6c07b;border-radius:50%;background:#a4162b}
-.quick-links a{border-color:#e2bdc5;background-color:#fff2ef}.quick-links a:before{background-image:url('flyer.webp')}.quick-links strong{color:#7c1c30}.quick-links small{color:#755961}
+.quick-links a{border-color:#e2bdc5;background-color:#fff2ef}.quick-links a:before{background-image:url('flyer-v7.webp')}.quick-links strong{color:#7c1c30}.quick-links small{color:#755961}
 .sponsor-strip{border-color:#d5aeb6;background:#fffdfb}.sync-status{color:#7d4d59}.poster-download{background:#a4162b;color:#fff}
 .christmas-catering{margin:auto;max-width:620px;width:100%;text-align:center;padding:clamp(24px,6dvh,60px);background:radial-gradient(circle at 90% 10%,#f4dfb866,transparent 55%),#fff8f5;border:1px solid #e2bec5}.christmas-catering>span{display:block;font-size:42px;margin-bottom:16px}.christmas-catering h2{color:#8f1830}.christmas-catering p{font-size:clamp(24px,5vw,36px);font-weight:800;color:#a4162b;margin:14px 0}.christmas-catering small{color:#785862}
 .contact-section>summary{background:#fff0ee;color:#8c1e32}.contact-section[open]>summary{background:#a4162b;color:#fff}.contact-email-link{background:#fff4f1;border-color:#e5c4ca;color:#8c1e32}.contact-mini{border-color:#e7ccd2}
@@ -28,6 +28,6 @@ body.demo-public .brand .stage-badge{background:transparent;color:#fff1f9;border
 body.organizer .brand .stage-badge{background:transparent;color:#06394e;border-color:#06394e}
 body.administrator .brand .stage-badge{background:transparent;color:#fff3e5;border-color:#fff3e5}
 .home-watermark:before{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%)}
-.quick-links a:nth-child(3){background:#fff1ee url('flyer.webp') right 60%/cover no-repeat;background-blend-mode:screen}
+.quick-links a:nth-child(3){background:#fff1ee url('flyer-v7.webp') right 60%/cover no-repeat;background-blend-mode:screen}
 .site-footer{background:#fff5f2}
 @media(min-width:761px){.home-watermark:before{background-size:54% auto;background-position:right top}.home-watermark:after{background:linear-gradient(90deg,#fff8f5 0%,#fff8f5 38%,#fff8f5e6 45%,#fff8f540 59%,#fff8f508 72%,#fff8f508 100%)}}
