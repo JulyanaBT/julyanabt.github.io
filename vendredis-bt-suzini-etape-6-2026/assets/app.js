@@ -1,9 +1,9 @@
-import {cleanName,normalizeIdentity,registrationAttempt,csvRows,localTime,elapsed} from './ui-tools.js?v=20261211-e6-3';
-import {emptyState,uid,rounds,ranking,generateInitial,generateNext,setPresence,swapComposition,suggestedNickname,nicknameKey,playerStatistics,startMatch,setScore,validateScore,finishWithdrawal,cancelMatch,isTerminal,inactivePlayers,validateState,demoState} from './americano.js?v=20261211-e6-3';
-import {esc,information,DEFAULT_INFO,partners,practicalView,cateringView,faqView,money,safeURL,whatsappIcon} from './content.js?v=20261211-e6-3';
-import * as remoteApi from './api.js?v=20261211-e6-3';
-import {readDemo,readPausedDemo,writeDemo,pauseDemo,clearDemo,guardDemoApi} from './demo-session.js?v=20261211-e6-3';
-import {createDemo,demoSetup,DEMO_SETUP_KEY} from './demo-setup.js?v=20261211-e6-3';
+import {cleanName,normalizeIdentity,registrationAttempt,csvRows,localTime,elapsed} from './ui-tools.js?v=20261211-e6-4';
+import {emptyState,uid,rounds,ranking,generateInitial,generateNext,setPresence,swapComposition,suggestedNickname,nicknameKey,playerStatistics,startMatch,setScore,validateScore,finishWithdrawal,cancelMatch,isTerminal,inactivePlayers,validateState,demoState} from './americano.js?v=20261211-e6-4';
+import {esc,information,DEFAULT_INFO,partners,practicalView,cateringView,faqView,money,safeURL,whatsappIcon} from './content.js?v=20261211-e6-4';
+import * as remoteApi from './api.js?v=20261211-e6-4';
+import {readDemo,readPausedDemo,writeDemo,pauseDemo,clearDemo,guardDemoApi} from './demo-session.js?v=20261211-e6-4';
+import {createDemo,demoSetup,DEMO_SETUP_KEY} from './demo-setup.js?v=20261211-e6-4';
 const $=s=>document.querySelector(s),button=(label,action,cls='light',attrs='')=>`<button type="button" class="button ${cls}" data-action="${action}" ${attrs}>${label}</button>`;
 // Compatible avec une page HTML antérieure encore conservée en cache.
 
@@ -209,7 +209,7 @@ async function showInstall(){if(deferredInstall){await deferredInstall.prompt();
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
  modal(`<h2>Votre Americano sur l’écran d’accueil</h2><p>${ios?'Dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil » et « Ajouter ».':'Dans le menu de votre navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».'}</p><p>Le raccourci donne accès au programme et aux résultats. Une connexion internet reste nécessaire pour les données en direct.</p><button class="button" id="install-done">J’ai ajouté le raccourci</button>`);$('#install-done').onclick=()=>{try{localStorage.setItem('americano-e6-install','added');}catch{}$('#install-offer').hidden=true;closeModal();};}
 window.addEventListener('appinstalled',()=>{try{localStorage.setItem('americano-e6-install','added');}catch{}$('#install-offer').hidden=true;});
-let versionCheck=0;async function checkVersion(){if(Date.now()-versionCheck<60000)return;versionCheck=Date.now();try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=await r.json();if(v.version!=='20261211-e6-3'&&!$('#modal').open&&!document.activeElement?.matches('input,textarea,select')){let last='';try{last=sessionStorage.getItem('americano-e6-reloaded')||'';}catch{}if(last!==v.version){try{sessionStorage.setItem('americano-e6-reloaded',v.version);}catch{}location.reload();}}}catch{}}
+let versionCheck=0;async function checkVersion(){if(Date.now()-versionCheck<60000)return;versionCheck=Date.now();try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=await r.json();if(v.version!=='20261211-e6-4'&&!$('#modal').open&&!document.activeElement?.matches('input,textarea,select')){let last='';try{last=sessionStorage.getItem('americano-e6-reloaded')||'';}catch{}if(last!==v.version){try{sessionStorage.setItem('americano-e6-reloaded',v.version);}catch{}location.reload();}}}catch{}}
 window.addEventListener('hashchange',route);window.addEventListener('online',()=>refresh(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();checkVersion();}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 await route();installOffer();api.subscribe(queueUpdate,status=>{realtimeReady=status==='SUBSCRIBED';$('#main').dataset.realtime=realtimeReady?'connected':'reconnecting';if(realtimeReady)queueUpdate();}).catch(()=>{});setInterval(()=>refresh(),20000);

@@ -31,3 +31,24 @@ body.administrator .brand .stage-badge{background:transparent;color:#fff3e5;bord
 .quick-links a:nth-child(3){background:#fff1ee url('flyer-v7.webp') right 60%/cover no-repeat;background-blend-mode:screen}
 .site-footer{background:#fff5f2}
 @media(min-width:761px){.home-watermark:before{background-size:54% auto;background-position:right top}.home-watermark:after{background:linear-gradient(90deg,#fff8f5 0%,#fff8f5 38%,#fff8f5e6 45%,#fff8f540 59%,#fff8f508 72%,#fff8f508 100%)}}
+/* Mobile : les deux visages occupent le centre de l'encart, pas une vignette à droite. */
+@media(max-width:760px){
+ .home-watermark:before{background-size:100% auto;background-position:center 112px}
+ .home-watermark:after{background:linear-gradient(180deg,#fff8f5 0px,#fff8f5 100px,#fff8f530 137px,#fff8f500 165px,#fff8f500 65%,#fff8f5ed 84%,#fff8f5 100%)}
+ .home-step4.home-watermark .home-copy .home-motto{max-width:100%;text-shadow:0 1px 5px #fff8f5,0 0 9px #fff8f5}
+ .home-watermark .home-details{position:relative;background:#fff8f5e8;border-radius:5px;padding:3px 4px;margin-left:-4px}
+}
+@media(max-width:760px) and (max-height:720px){
+ .home-watermark:before{background-size:100% auto;background-position:center 90px}
+ .home-watermark:after{background:linear-gradient(180deg,#fff8f5 0px,#fff8f5 80px,#fff8f52b 113px,#fff8f500 136px,#fff8f500 64%,#fff8f5de 83%,#fff8f5 100%)}
+}
+@media(max-width:760px){.home-step4.home-watermark .home-copy .home-date{position:relative;background:#fff8f5f2;border-radius:4px;padding:2px 4px;margin-left:-4px}}
+@media(max-width:760px) and (max-height:620px){
+ body.home #view{grid-template-rows:minmax(0,1fr) 32px 84px;gap:6px}
+ .home-step4.home-watermark .home-copy h1{font-size:20px;line-height:1.12;letter-spacing:-.6px}
+ .home-step4.home-watermark .home-copy h1 br{display:none}
+ .home-step4.home-watermark .home-copy h1 em:before{content:' '}
+ .home-watermark:before{background-position:center 65px}
+ .home-watermark:after{background:linear-gradient(180deg,#fff8f5 0px,#fff8f5 58px,#fff8f52b 86px,#fff8f500 110px,#fff8f500 65%,#fff8f5d9 85%,#fff8f5 100%)}
+ .home-step4.home-watermark .home-copy .home-date{font-size:11px}
+}
