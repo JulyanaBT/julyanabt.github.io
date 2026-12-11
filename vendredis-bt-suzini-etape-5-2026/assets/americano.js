@@ -24,8 +24,12 @@ export function setPresence(s,id,active,reason=""){const p=s.players.find(x=>x.i
  if(p.active!==active){p.presenceLog=[...(p.presenceLog||[]),{at:new Date().toISOString(),active,reason:reason||(active?"arrivee":"pause")}];}p.active=active;
 }
 export function nicknameKey(v){return String(v||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');}
+const SEPARATE_PLAYERS=[{id:'6d9028f1-a9fb-412e-9982-83e80142ae8a',nickname:'perruchette'},{id:'05d1af7c-a349-4b8a-a297-ab479c56bc54',nickname:'qs'}];
+function separationRole(p){return SEPARATE_PLAYERS.findIndex(rule=>p.id===rule.id||nicknameKey(p.nickname)===rule.nickname);}
+export function assertRoundSeparation(s,matches){const roles=new Set(matches.filter(m=>m.status!=='cancelled').flatMap(m=>[...m.teamA,...m.teamB]).map(id=>separationRole(s.players.find(p=>p.id===id)||{})).filter(role=>role>=0));if(roles.size>1)throw Error('Perruchette et Qs ne peuvent pas jouer pendant le même tour, même sur des terrains différents.');}
 export function suggestedNickname(players,first,last,exceptId=''){const name=String(first||'').trim().replace(/\s+/g,' '),surname=String(last||'').trim();if(!name||!surname)return '';const base=name.charAt(0).toLocaleUpperCase('fr')+name.slice(1)+' '+surname.charAt(0).toLocaleUpperCase('fr');let candidate=base,n=2;const used=new Set(players.filter(p=>p.id!==exceptId).map(p=>nicknameKey(p.nickname)));while(used.has(nicknameKey(candidate)))candidate=base+' '+n++;return candidate;}
-export function swapComposition(s,id,chosen){
+export function swapComposition(s,id,chosen){const draft=structuredClone(s);applyComposition(draft,id,chosen);for(const match of s.matches){const next=draft.matches.find(m=>m.id===match.id);Object.assign(match,next);}}
+function applyComposition(s,id,chosen){
  const target=s.matches.find(m=>m.id===id);if(!target||target.status!=='pending')throw Error('Cette rencontre a déjà commencé.');
  const tour=s.matches.filter(m=>m.round===target.round),pool=new Set([...tour.flatMap(m=>[...m.teamA,...m.teamB]),...target.bench]);
  if(chosen.length!==4||new Set(chosen).size!==4||chosen.some(x=>!s.players.some(p=>p.id===x&&(pool.has(x)||p.active))))throw Error('Choisissez quatre joueurs différents du tour ou actuellement actifs.');
@@ -61,9 +65,11 @@ export function resetRotationState(s){for(const p of s.players){delete p.rotatio
 export function buildRound(state,number,rng=Math.random){initializeRotation(state);for(const p of state.players.filter(p=>p.active&&!p.rotationEntered)){p.active=false;setPresence(state,p.id,true);}const {stats,partners,opponents}=history(state.players,state.matches);
  // Shuffle before stable sorting: equal-priority players have a fair random order.
  const active=shuffled(state.players.filter(p=>p.active),rng).sort((a,b)=>(stats.get(a.id).played+(Number(a.rotationOffset)||0))-(stats.get(b.id).played+(Number(b.rotationOffset)||0))||stats.get(b.id).bench-stats.get(a.id).bench);
- const count=Math.min((state.settings.courts||2)*4,Math.floor(active.length/4)*4);
- if(count<4)throw Error('Il faut au moins 4 joueurs présents pour préparer les rotations.');
- const selected=active.slice(0,count).map(p=>p.id),bench=active.slice(count).map(p=>p.id);
+ // Keep the first compatible players in fairness order; a blocked player stays active on the bench.
+ const roles=new Set(),eligible=[];for(const player of active){const role=separationRole(player);if(role>=0&&roles.size&&!roles.has(role))continue;eligible.push(player);if(role>=0)roles.add(role);}
+ const count=Math.min((state.settings.courts||2)*4,Math.floor(eligible.length/4)*4);
+ if(count<4)throw Error(eligible.length<active.length?'Il faut au moins 4 joueurs compatibles : Perruchette et Qs doivent jouer sur des tours différents.':'Il faut au moins 4 joueurs présents pour préparer les rotations.');
+ const selected=eligible.slice(0,count).map(p=>p.id),bench=active.filter(p=>!selected.includes(p.id)).map(p=>p.id);
  const quality=ids=>{let score=0;for(let i=0;i<ids.length;i+=4){score+=1000*((partners.get(pair(ids[i],ids[i+1]))||0)**2+(partners.get(pair(ids[i+2],ids[i+3]))||0)**2);for(const a of ids.slice(i,i+2))for(const b of ids.slice(i+2,i+4))score+=120*(opponents.get(pair(a,b))||0)**2;}return score;};
  let best=selected,bestScore=Infinity;
  for(let t=0;t<1500;t++){const candidate=shuffled(selected,rng),q=quality(candidate);if(q<bestScore){bestScore=q;best=candidate;if(!q)break;}}
@@ -97,6 +103,6 @@ export function ranking(s){const map=new Map(s.players.map(p=>[p.id,{id:p.id,nic
  rows.sort((a,b)=>b.points-a.points||b.diff-a.diff||b.scored-a.scored||a.nickname.localeCompare(b.nickname,'fr',{sensitivity:'base',numeric:true}));
  let rank=0;rows.forEach((r,i)=>{const prev=rows[i-1];if(!prev||r.points!==prev.points||r.diff!==prev.diff||r.scored!==prev.scored)rank=i+1;r.rank=rank;});return rows;}
 export function validateState(s){if(s.event!==EVENT||!Array.isArray(s.players)||!Array.isArray(s.matches)||!s.settings||!Array.isArray(s.trash))throw Error('Ce fichier ne correspond pas à cet Americano.');const ids=new Set(),nicks=new Set();for(const p of s.players){if(!p.id||ids.has(p.id)||!p.nickname||nicks.has(nicknameKey(p.nickname)))throw Error('Joueur ou surnom invalide / en double.');ids.add(p.id);nicks.add(nicknameKey(p.nickname));}
- for(const r of rounds(s.matches)){const playing=r.matches.flatMap(m=>[...m.teamA,...m.teamB]);if(new Set(playing).size!==playing.length||r.bench.some(id=>playing.includes(id)))throw Error('Un joueur apparaît plusieurs fois dans le même tour.');if(new Set(r.matches.map(m=>m.court)).size!==r.matches.length)throw Error('Deux matchs sur le même terrain.');for(const id of [...playing,...r.bench])if(!ids.has(id))throw Error('Un joueur du programme est introuvable.');}
+ for(const r of rounds(s.matches)){assertRoundSeparation(s,r.matches);const playing=r.matches.flatMap(m=>[...m.teamA,...m.teamB]);if(new Set(playing).size!==playing.length||r.bench.some(id=>playing.includes(id)))throw Error('Un joueur apparaît plusieurs fois dans le même tour.');if(new Set(r.matches.map(m=>m.court)).size!==r.matches.length)throw Error('Deux matchs sur le même terrain.');for(const id of [...playing,...r.bench])if(!ids.has(id))throw Error('Un joueur du programme est introuvable.');}
  for(const m of s.matches){if(!['pending','playing','completed','cancelled'].includes(m.status))throw Error('Statut de rencontre invalide.');if(m.status==='completed')validateMatchResult(m);}return true;}
 export function demoState(){const s=emptyState();s.players=['Mango','Ti Punch','Lagon','Soleil','Papaye','Colibri','Maracuja','Coco','Hibiscus','Awara','Touloulou','Wassaï'].map((nickname,i)=>({id:uid(),nickname,firstName:'Démo',lastName:String(i+1),active:true,paid:i%3===0,paymentMethod:i%3===0?'cash':'',source:'demo'}));generateInitial(s);for(const m of s.matches.filter(m=>m.round===1))setScore(s,m.id,12,8);return s;}
