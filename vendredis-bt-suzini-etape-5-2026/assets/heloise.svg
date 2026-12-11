@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 180" role="img" aria-labelledby="title desc">
+  <title id="title">Héloïse</title><desc id="desc">Héloïse, bénévole de la première heure et championne. Signature turquoise et orange couronnée.</desc>
+  <path d="M139 46l-9-24 28 12 22-25 22 25 28-12-9 24z" fill="#ff9b43" stroke="#154b60" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M143 55h74" stroke="#154b60" stroke-width="4" stroke-linecap="round"/>
+  <text x="180" y="115" text-anchor="middle" font-family="Georgia,serif" font-weight="bold" font-style="italic" font-size="67" fill="#07536c">Héloïse</text>
+  <path d="M42 130q138 29 276-3" fill="none" stroke="#ff9b43" stroke-width="7" stroke-linecap="round"/>
+  <text x="180" y="166" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" font-weight="bold" letter-spacing="3" fill="#07536c">BÉNÉVOLE &amp; CHAMPIONNE</text>
+</svg>

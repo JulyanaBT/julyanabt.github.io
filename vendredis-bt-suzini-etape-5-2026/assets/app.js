@@ -1,7 +1,7 @@
-import {cleanName,normalizeIdentity,registrationAttempt,csvRows,localTime,elapsed} from './ui-tools.js?v=20261208-e5-24';
-import {emptyState,uid,rounds,ranking,generateInitial,generateNext,setPresence,swapComposition,suggestedNickname,nicknameKey,playerStatistics,startMatch,setScore,validateScore,finishWithdrawal,cancelMatch,isTerminal,inactivePlayers,validateState,demoState} from './americano.js?v=20261208-e5-24';
-import {esc,information,DEFAULT_INFO,partners,practicalView,cateringView,faqView,money,safeURL,whatsappIcon} from './content.js?v=20261208-e5-24';
-import * as api from './api.js?v=20261208-e5-24';
+import {cleanName,normalizeIdentity,registrationAttempt,csvRows,localTime,elapsed} from './ui-tools.js?v=20261211-e5-25';
+import {emptyState,uid,rounds,ranking,generateInitial,generateNext,setPresence,swapComposition,suggestedNickname,nicknameKey,playerStatistics,startMatch,setScore,validateScore,finishWithdrawal,cancelMatch,isTerminal,inactivePlayers,validateState,demoState} from './americano.js?v=20261211-e5-25';
+import {esc,information,DEFAULT_INFO,partners,practicalView,cateringView,faqView,money,safeURL,whatsappIcon} from './content.js?v=20261211-e5-25';
+import * as api from './api.js?v=20261211-e5-25';
 const $=s=>document.querySelector(s),button=(label,action,cls='light',attrs='')=>`<button type="button" class="button ${cls}" data-action="${action}" ${attrs}>${label}</button>`;
 // Compatible avec une page HTML antérieure encore conservée en cache.
 
@@ -182,7 +182,7 @@ document.addEventListener('submit',async e=>{const f=e.target;if(!f.matches('for
  if(f.id==='password-form'){const password=data.get('password');confirmAction('Changer le mot de passe organisateur ?','Tous les appareils utilisant le mot de passe club devront se reconnecter.',async()=>{await api.call('set_password',{password});toast('Mot de passe modifié.');return true;});return;}
  }catch(error){failed=true;formError(f,error);}finally{if(!failed)delete f.dataset.dirty;if(submit?.isConnected)submit.disabled=false;flushUpdates();}});
 $('#modal .modal-close').onclick=closeModal;$('#modal').addEventListener('click',e=>{if(e.target!==$('#modal'))return;const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeModal();});
-$('.sponsor-grid').innerHTML=partners.map(([id,n])=>`<button data-action="image" data-src="assets/${id}.webp" data-title="${esc(n)}" aria-label="Agrandir le logo ${esc(n)}"><img src="assets/${id}.webp" alt="${esc(n)}" loading="lazy"></button>`).join('');
+$('.sponsor-grid').innerHTML=partners.map(([id,n])=>`<button data-action="image" data-src="assets/${id}.${id==='heloise'?'svg':'webp'}" data-title="${esc(n)}" aria-label="Agrandir le logo ${esc(n)}"><img src="assets/${id}.${id==='heloise'?'svg':'webp'}" alt="${esc(n)}" loading="lazy"></button>`).join('');
 const sponsorFooter=$('.site-footer');new ResizeObserver(()=>document.documentElement.style.setProperty('--sponsors-height',sponsorFooter.getBoundingClientRect().height+'px')).observe(sponsorFooter);
 let deferredInstall=null;const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||navigator.standalone;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e;installOffer();});
@@ -191,7 +191,7 @@ async function showInstall(){if(deferredInstall){await deferredInstall.prompt();
  const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
  modal(`<h2>Votre Americano sur l’écran d’accueil</h2><p>${ios?'Dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil » et « Ajouter ».':'Dans le menu de votre navigateur, choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil ».'}</p><p>Le raccourci donne accès au programme et aux résultats. Une connexion internet reste nécessaire pour les données en direct.</p><button class="button" id="install-done">J’ai ajouté le raccourci</button>`);$('#install-done').onclick=()=>{try{localStorage.setItem('americano-e5-install','added');}catch{}$('#install-offer').hidden=true;closeModal();};}
 window.addEventListener('appinstalled',()=>{try{localStorage.setItem('americano-e5-install','added');}catch{}$('#install-offer').hidden=true;});
-let versionCheck=0;async function checkVersion(){if(Date.now()-versionCheck<60000)return;versionCheck=Date.now();try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=await r.json();if(v.version!=='20261208-e5-24'&&!$('#modal').open&&!document.activeElement?.matches('input,textarea,select')){let last='';try{last=sessionStorage.getItem('americano-e5-reloaded')||'';}catch{}if(last!==v.version){try{sessionStorage.setItem('americano-e5-reloaded',v.version);}catch{}location.reload();}}}catch{}}
+let versionCheck=0;async function checkVersion(){if(Date.now()-versionCheck<60000)return;versionCheck=Date.now();try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});const v=await r.json();if(v.version!=='20261211-e5-25'&&!$('#modal').open&&!document.activeElement?.matches('input,textarea,select')){let last='';try{last=sessionStorage.getItem('americano-e5-reloaded')||'';}catch{}if(last!==v.version){try{sessionStorage.setItem('americano-e5-reloaded',v.version);}catch{}location.reload();}}}catch{}}
 window.addEventListener('hashchange',route);window.addEventListener('online',()=>refresh(true));document.addEventListener('visibilitychange',()=>{if(!document.hidden){refresh();checkVersion();}});
 if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
 await route();installOffer();api.subscribe(queueUpdate,status=>{realtimeReady=status==='SUBSCRIBED';$('#main').dataset.realtime=realtimeReady?'connected':'reconnecting';if(realtimeReady)queueUpdate();}).catch(()=>{});setInterval(()=>refresh(),20000);
