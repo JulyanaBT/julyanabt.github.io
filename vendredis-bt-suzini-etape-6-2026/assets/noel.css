@@ -29,3 +29,5 @@ body.organizer .brand .stage-badge{background:transparent;color:#06394e;border-c
 body.administrator .brand .stage-badge{background:transparent;color:#fff3e5;border-color:#fff3e5}
 .home-watermark:before{-webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%);mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 100%)}
 .quick-links a:nth-child(3){background:#fff1ee url('flyer.webp') right 60%/cover no-repeat;background-blend-mode:screen}
+.site-footer{background:#fff5f2}
+@media(min-width:761px){.home-watermark:before{background-size:54% auto;background-position:right top}.home-watermark:after{background:linear-gradient(90deg,#fff8f5 0%,#fff8f5 38%,#fff8f5e6 45%,#fff8f540 59%,#fff8f508 72%,#fff8f508 100%)}}

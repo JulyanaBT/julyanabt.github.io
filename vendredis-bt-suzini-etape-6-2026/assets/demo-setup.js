@@ -1,4 +1,4 @@
-import {emptyState,uid,buildRound,setScore,validateState} from './americano.js?v=20261211-e6-1';
+import {emptyState,uid,buildRound,setScore,validateState} from './americano.js?v=20261211-e6-2';
 export const DEMO_SETUP_KEY='americano-e6-demo-setup-v1';
 export function demoSetup(storage){try{return JSON.parse(storage.getItem(DEMO_SETUP_KEY))||{participants:20,played:0};}catch{return {participants:20,played:0};}}
 export function createDemo({participants,played},rng=Math.random){
