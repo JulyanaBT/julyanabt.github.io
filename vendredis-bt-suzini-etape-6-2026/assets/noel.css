@@ -21,7 +21,7 @@ body.administrator .brand .stage-badge{background:transparent;color:#fff3e5;bord
 .site-footer{background:#fff5f2}
 /* Photo continue sur tout le grand encart, fondue derrière le texte. */
 .home-step4.home-watermark{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;grid-template:none;position:relative;isolation:isolate;overflow:hidden;min-height:0;background:#fff8f5;border-color:#debcc1;box-shadow:0 6px 24px #8512250c}
-.home-step4.home-watermark:before{content:'';display:block;position:absolute;inset:0;z-index:-2;background:url('accueil-nwel-v14.webp') 65% top/cover no-repeat;opacity:1;mask-image:none;-webkit-mask-image:none;pointer-events:none}
+.home-step4.home-watermark:before{content:'';display:block;position:absolute;inset:0;z-index:-2;background:url('accueil-nwel-terrains-v15.webp') 72% 80%/cover no-repeat;opacity:1;mask-image:none;-webkit-mask-image:none;pointer-events:none}
 .home-step4.home-watermark:after{content:'';display:block;position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fff8f5 0%,#fff8f5f5 28%,#fff8f5cc 40%,#fff8f545 51%,#fff8f500 61%);pointer-events:none}
 .home-step4.home-watermark .home-copy{display:flex;position:static;flex-direction:column;align-items:flex-start;justify-content:center;width:47%;max-width:510px;height:100%;padding:22px 24px;gap:10px;background:none;z-index:1}
 .home-watermark .home-topline{padding-right:0;min-height:28px}
@@ -38,7 +38,7 @@ body.administrator .brand .stage-badge{background:transparent;color:#fff3e5;bord
 .home-step4.home-watermark .home-copy .actions .button{min-height:42px;padding:10px 6px;font-size:12px}
 @media(max-width:760px){
  .home-step4.home-watermark .home-copy{width:100%;max-width:none;padding:15px 14px;gap:8px;justify-content:flex-start}
- .home-step4.home-watermark:before{background-position:60% center}
+ .home-step4.home-watermark:before{background-position:90% center}
  .home-step4.home-watermark:after{background:linear-gradient(90deg,#fff8f5fa 0%,#fff8f5e8 28%,#fff8f5a6 43%,#fff8f518 61%,transparent 75%),linear-gradient(0deg,#fff8f5 0%,#fff8f5e6 12%,transparent 35%)}
  .home-step4.home-watermark .home-copy h1{font-size:27px;line-height:1.06;width:48%;max-width:190px}
  .home-step4.home-watermark .home-copy h1 br{display:block}
