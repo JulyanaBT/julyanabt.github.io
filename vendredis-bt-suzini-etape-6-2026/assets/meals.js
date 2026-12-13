@@ -1,4 +1,4 @@
-import {esc,money} from './content.js?v=20261213-e6-9';
+import {esc,money} from './content.js?v=20261213-e6-10';
 export const REGISTRATION_CUTOFF='2026-12-16T03:00:00Z',MEAL_CLOSING='2026-12-17T03:00:00Z';
 export function mealTotals(b){const companions=b.companions||[];const adults=companions.filter(x=>x.category==='adult').length,children=companions.filter(x=>x.category==='child').length;return {adults,children,players:b.playerMeal||b.player_meal?1:0,count:adults+children+(b.playerMeal||b.player_meal?1:0),amount:adults*5};}
 export function mealDraftFrom(b,playerId=''){return {playerId:b?.player_id||playerId,contactName:b?.contact_name||'',playerMeal:b?!!b.player_meal:!!playerId,companions:(b?.companions||[]).map(x=>({...x}))};}
