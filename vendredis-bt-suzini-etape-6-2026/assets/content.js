@@ -1,4 +1,4 @@
-import {mealIntro} from './meals.js?v=20261215-e6-24';
+import {mealIntro} from './meals.js?v=20261215-e6-25';
 export const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const DEFAULT_INFO={venue:'Arena du Tennis Club de Suzini',address:'217 route de Suzini, 97354 Rémire-Montjoly',welcome:'À partir de 18 h, présentez-vous à l’organisation pour rejoindre les prochaines rotations. Prévenez-nous avant de partir.',parking:'Parking gratuit à proximité immédiate du club.',organizer:'Commission Beach Tennis · TC Suzini',email:'tcsuzini.beachtennis@gmail.com',quentin:'+33767996524',melanie:'+33613255475',lucas:'+594694372140',support:'+594694406099',supportEmail:'contact@julyanabt.fr',whatsapp:'https://chat.whatsapp.com/Kk8uAXuZplX1Tw0g2rHtp6',catering:'Couscous préparé par Myrmidon. Réservation avant mercredi 16 décembre à 23 h 59, heure de Guyane.',paymentUrl:'https://tennis-club-de-suzini.sumupstore.com/product/bt-americano-inscription'};
 export const information=()=>({...DEFAULT_INFO});
