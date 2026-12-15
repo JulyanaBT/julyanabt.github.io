@@ -1,6 +1,7 @@
 // Règles et pondérations issues du moteur de l’Americano de la rentrée.
+export const BEST_RESULTS=7;
 export const EVENT='suzini-americano-e6-2026';
-export const emptyState=()=>({event:EVENT,players:[],matches:[],trash:[],settings:{courts:2,best:10,lastGenerateCompletedCount:0,finished:false,start:'18:00'},info:{},announcement:''});
+export const emptyState=()=>({event:EVENT,players:[],matches:[],trash:[],settings:{courts:2,best:BEST_RESULTS,lastGenerateCompletedCount:0,finished:false,start:'18:00'},info:{},announcement:''});
 export const uid=()=>globalThis.crypto.randomUUID();
 const pair=(a,b)=>[a,b].sort().join('|');
 export function shuffled(list,rng=Math.random){const a=[...list];for(let i=a.length-1;i>0;i--){const j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
@@ -97,10 +98,10 @@ export function finishWithdrawal(s,id,player,kind='abandon'){const m=s.matches.f
 export function cancelMatch(s,id){const m=s.matches.find(x=>x.id===id);if(!m||m.status==='completed')throw Error('Une rencontre terminée ne peut pas être annulée.');Object.assign(m,{status:'cancelled',scoreA:null,scoreB:null,completedAt:new Date().toISOString()});delete m.withdrawnPlayer;delete m.resolution;delete m.scoreOverride;}
 export function ranking(s){const map=new Map(s.players.map(p=>[p.id,{id:p.id,nickname:p.nickname,matches:0,wins:0,losses:0,activeTurns:0,bench:0,bonus:0,scoredTotal:0,concededTotal:0,results:[]}]));
  // Historical bonus: +2 scored points per scheduled active round (bench included),
- // counted once per round and added after selecting the ten best match results.
+ // counted once per round and added after selecting the seven best match results.
  for(const r of rounds(s.matches)){if(r.matches.every(m=>m.status==='cancelled'))continue;const active=new Set([...r.bench,...r.matches.flatMap(m=>[...m.teamA,...m.teamB])]);for(const id of active){const row=map.get(id);if(row){row.activeTurns++;row.bonus+=2;if(r.bench.includes(id))row.bench++;}}}
  for(const m of s.matches.filter(m=>m.status==='completed'))for(const id of [...m.teamA,...m.teamB]){const r=map.get(id);if(!r)continue;const x=resultFor(m,id);r.matches++;r.wins+=Number(x.win);r.losses+=Number(x.loss);r.scoredTotal+=x.scored;r.concededTotal+=x.conceded;r.results.push(x);}
- const rows=[...map.values()];for(const r of rows){const best=[...r.results].sort((a,b)=>b.points-a.points||b.diff-a.diff||b.scored-a.scored).slice(0,10);const retained=new Set(best.map(x=>x.id));r.results=r.results.map(x=>({...x,counted:retained.has(x.id)}));r.counted=best.length;r.matchPoints=best.reduce((n,x)=>n+x.points,0);r.costumeBonus=Number(s.costumeAwards?.find(a=>a.id===r.id)?.bonus)||0;r.points=r.matchPoints+r.costumeBonus;r.scored=best.reduce((n,x)=>n+x.scored,0)+r.bonus;r.conceded=best.reduce((n,x)=>n+x.conceded,0);r.diff=r.scored-r.conceded;r.rate=r.matches?Math.round(r.wins/r.matches*100):0;}
+ const rows=[...map.values()];for(const r of rows){const best=[...r.results].sort((a,b)=>b.points-a.points||b.diff-a.diff||b.scored-a.scored).slice(0,BEST_RESULTS);const retained=new Set(best.map(x=>x.id));r.results=r.results.map(x=>({...x,counted:retained.has(x.id)}));r.counted=best.length;r.matchPoints=best.reduce((n,x)=>n+x.points,0);r.costumeBonus=Number(s.costumeAwards?.find(a=>a.id===r.id)?.bonus)||0;r.points=r.matchPoints+r.costumeBonus;r.scored=best.reduce((n,x)=>n+x.scored,0)+r.bonus;r.conceded=best.reduce((n,x)=>n+x.conceded,0);r.diff=r.scored-r.conceded;r.rate=r.matches?Math.round(r.wins/r.matches*100):0;}
  rows.sort((a,b)=>b.points-a.points||b.diff-a.diff||b.scored-a.scored||a.nickname.localeCompare(b.nickname,'fr',{sensitivity:'base',numeric:true}));
  let rank=0;rows.forEach((r,i)=>{const prev=rows[i-1];if(!prev||r.points!==prev.points||r.diff!==prev.diff||r.scored!==prev.scored)rank=i+1;r.rank=rank;});return rows;}
 export function validateState(s){if(s.event!==EVENT||!Array.isArray(s.players)||!Array.isArray(s.matches)||!s.settings||!Array.isArray(s.trash))throw Error('Ce fichier ne correspond pas à cet Americano.');const ids=new Set(),nicks=new Set();for(const p of s.players){if(!p.id||ids.has(p.id)||!p.nickname||nicks.has(nicknameKey(p.nickname)))throw Error('Joueur ou surnom invalide / en double.');ids.add(p.id);nicks.add(nicknameKey(p.nickname));}
