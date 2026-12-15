@@ -124,3 +124,5 @@ body[data-page=matchs][data-match-tab=classement] #main{overflow:clip;display:fl
 /* Presence bonus remains visible independently of the costume election. */
 .match-ranking-grid{grid-template-columns:minmax(0,1fr) 27px 24px 24px 35px 36px 40px;gap:4px}.with-costume-bonus .match-ranking-grid{grid-template-columns:minmax(0,1fr) 26px 22px 22px 33px 34px 29px 38px;gap:3px}.match-ranking-presence{width:32px;background:#fff2cf;color:#815016;font-size:11px}
 @media(max-width:350px){.match-ranking-grid{grid-template-columns:minmax(0,1fr) 23px 20px 20px 29px 29px 32px;gap:2px}.with-costume-bonus .match-ranking-grid{grid-template-columns:minmax(0,1fr) 22px 18px 18px 27px 28px 25px 30px;gap:2px}.match-ranking-head{font-size:8px}.match-ranking-presence{width:27px;font-size:10px}.match-ranking-detail{font-size:10px}.match-ranking-total{width:29px}.match-ranking-name{gap:1px}}
+
+.costume-table-medal.costume-last-label{font-size:9px;min-width:0;font-weight:650}
