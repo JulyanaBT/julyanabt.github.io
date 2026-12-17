@@ -128,3 +128,5 @@ body[data-page=matchs][data-match-tab=classement] #main{overflow:clip;display:fl
 .costume-table-medal.costume-last-label{font-size:9px;min-width:0;font-weight:650}
 
 .meal-management .button.meal-payment-settled{background:#dff3e5;color:#17663a;border:1px solid #78ba8e;box-shadow:none}.meal-management .button.meal-payment-settled:hover,.meal-management .button.meal-payment-settled:focus-visible{background:#c9eace;color:#104b2b}
+
+.meal-manager-group{margin:14px 0;padding:10px 12px;border:1px solid #e4c8ce;background:#fffaf6;border-radius:12px}.meal-manager-group>h3{display:flex;align-items:center;justify-content:space-between;margin:0 0 7px;font-size:15px;color:#8f1830}.meal-manager-group>h3>span{border-radius:20px;background:#f5e1e6;padding:3px 8px;font-size:12px}.meal-group-empty{font-size:12px;color:#715c62;margin:8px 0}.meal-manager-group .meal-manager-row{padding:10px 0}.meal-manager-group .meal-manager-row:last-child{padding-bottom:2px}
