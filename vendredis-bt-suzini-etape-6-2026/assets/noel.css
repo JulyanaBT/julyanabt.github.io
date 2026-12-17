@@ -126,3 +126,5 @@ body[data-page=matchs][data-match-tab=classement] #main{overflow:clip;display:fl
 @media(max-width:350px){.match-ranking-grid{grid-template-columns:minmax(0,1fr) 23px 20px 20px 29px 29px 32px;gap:2px}.with-costume-bonus .match-ranking-grid{grid-template-columns:minmax(0,1fr) 22px 18px 18px 27px 28px 25px 30px;gap:2px}.match-ranking-head{font-size:8px}.match-ranking-presence{width:27px;font-size:10px}.match-ranking-detail{font-size:10px}.match-ranking-total{width:29px}.match-ranking-name{gap:1px}}
 
 .costume-table-medal.costume-last-label{font-size:9px;min-width:0;font-weight:650}
+
+.meal-management .button.meal-payment-settled{background:#dff3e5;color:#17663a;border:1px solid #78ba8e;box-shadow:none}.meal-management .button.meal-payment-settled:hover,.meal-management .button.meal-payment-settled:focus-visible{background:#c9eace;color:#104b2b}
